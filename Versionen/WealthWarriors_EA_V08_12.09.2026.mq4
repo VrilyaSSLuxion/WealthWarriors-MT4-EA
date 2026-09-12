@@ -1,0 +1,3032 @@
+//+------------------------------------------------------------------+
+//|                          -WealthWarriors-EA-V.8-12.09.2026-.mq4  |
+//|  Risiko-Stufen-System (Leiter) nach dem Wealth Warriors           |
+//|  Trade Manager V3.0.12. Kapital + Stufenzahl + R:R erzeugen die   |
+//|  Leiter; der EA handelt sie ab und zeigt alles im Dashboard.      |
+//|                                                                  |
+//|  Dashboard-Layout uebernommen aus -SL+TP-Manager-EA-V.241-.       |
+//|                                                                  |
+//|  Formel der Leiter:                                              |
+//|      f  = (R+1)/R                Progressionsfaktor              |
+//|      G  = (f^N - 1)/(f - 1)      geometrische Summe              |
+//|      a1 = Kapital / G            Stufe 1                         |
+//|      an = a1 * f^(n-1)           jede weitere Stufe              |
+//|  Die Summe aller N Stufen ergibt genau das eingesetzte Kapital.  |
+//+------------------------------------------------------------------+
+#property copyright "-VrilyaSS-WealthWarriors-EA-V.8-"
+#property version   "8.00"
+#property description "-WealthWarriors-EA-V.8-12.09.2026-"
+#property description "Risiko-Leiter mit Stufen, Profit-Waechter und Dashboard"
+#property strict
+
+//==================================================================
+//  AUFZAEHLUNGEN - alle Auswahllisten sind durchnummeriert.
+//  Dieselbe Nummer steht spaeter im Dashboard.
+//==================================================================
+
+//--- Wie wird die Leiter erzeugt?
+enum ENUM_LADDER_SRC
+  {
+   LAD_KAPITAL   = 1, // 1 - aus Kapital (Kapital / N / R:R)
+   LAD_START     = 2, // 2 - aus Startbetrag (Stufe 1 fest)
+   LAD_MANUELL   = 3  // 3 - manuell (jede Stufe einzeln)
+  };
+
+//--- Chance-Risiko-Verhaeltnis
+enum ENUM_RR
+  {
+   RR_0_5 = 1, // 1 - 1 : 0.5  ( 50%)  Faktor 3.000
+   RR_1_0 = 2, // 2 - 1 : 1    (100%)  Faktor 2.000
+   RR_1_5 = 3, // 3 - 1 : 1.5  (150%)  Faktor 1.667
+   RR_2_0 = 4, // 4 - 1 : 2    (200%)  Faktor 1.500  Standard
+   RR_2_5 = 5, // 5 - 1 : 2.5  (250%)  Faktor 1.400
+   RR_3_0 = 6, // 6 - 1 : 3    (300%)  Faktor 1.333
+   RR_4_0 = 7, // 7 - 1 : 4    (400%)  Faktor 1.250
+   RR_5_0 = 8, // 8 - 1 : 5    (500%)  Faktor 1.200
+   RR_6_0 = 9  // 9 - 1 : 6    (600%)  Faktor 1.167
+  };
+
+//--- Handelsmodus
+enum ENUM_TRADE_MODE
+  {
+   TM_MANUELL = 1, // 1 - MANUELL (kein Auto-Handel, Knoepfe frei)
+   TM_AUTO    = 2  // 2 - AUTOMATIK (Knoepfe gesperrt)
+  };
+
+//--- Wie wandert die Stufe weiter?
+enum ENUM_AUTO_MODE
+  {
+   AM_RESET_WIN   = 1, // 1 - Reset nach Gewinn (Verlust = Stufe +1)
+   AM_DURCHLAUF   = 2, // 2 - Durchlauf 1..N, Ergebnis egal
+   AM_AUSGLEICH   = 3, // 3 - Ausgleich: Stufe steigt bis Defizit gedeckt
+   AM_ANTI        = 4, // 4 - Anti-Martingale (Stufe +1 nach GEWINN)
+   AM_FEST        = 5  // 5 - feste Stufe, kein Wechsel
+  };
+
+//--- Profit-Waechter
+enum ENUM_TP_MODE
+  {
+   TPM_ALLES_DECK  = 1, // 1 - Alles zu, sobald Defizit + Puffer gedeckt
+   TPM_TEIL_DECK   = 2, // 2 - Teil-Schluss: nur Deckung, Rest laeuft weiter
+   TPM_TEIL_CAP    = 3, // 3 - Teil-Schluss gedeckelt (Max % der Position)
+   TPM_NUR_TP      = 4, // 4 - nur fester TP, kein Zwischen-Schluss
+   TPM_GESAMTZIEL  = 5  // 5 - Gesamtziel: bei +X alles zu
+  };
+
+//--- Was passiert am Ende eines Durchgangs?
+enum ENUM_CYCLE_END
+  {
+   CE_NEUE_RUNDE   = 1, // 1 - neue Runde ab Stufe 1
+   CE_PAUSE        = 2, // 2 - Pause (EA stoppt)
+   CE_STOP_RUNDEN  = 3, // 3 - Stopp nach N Durchgaengen
+   CE_STOP_GESAMT  = 4, // 4 - Stopp bei Gesamtprofit >= X
+   CE_STOP_TAG     = 5  // 5 - Stopp bei Tagesprofit >= X
+  };
+
+//--- Woraus der Puffer ueber der reinen Deckung entsteht.
+//--- Achtung: OHNE Puffer endet jeder Ausgleichs-Durchgang bei genau
+//--- null - der Waechter schliesst ja, sobald das Defizit gedeckt ist.
+//--- Der Puffer IST der Gewinn des Durchgangs. Option 3 bildet das
+//--- Sheet exakt nach: dort ist der Gewinn je Durchgang konstant
+//--- Stufe1 x R (bei 3333/13/1:2 sind das 17.21).
+enum ENUM_PUFFER
+  {
+   PUF_BETRAG  = 1, // 1 - fester Betrag in Kontowaehrung
+   PUF_PROZENT = 2, // 2 - Prozent des Defizits
+   PUF_ZIEL    = 3  // 3 - Zielgewinn der Leiter (Stufe1 x R)  wie im Sheet
+  };
+
+//--- Spread-Filter: welcher Satz gilt?
+enum ENUM_SPREAD_PRESET
+  {
+   SPP_AUS   = 0, // 0 - Filter aus, jeder Spread wird gehandelt
+   SPP_AUTO  = 1, // 1 - automatisch nach Symbolnamen (BTC / XAU / GBP)
+   SPP_EIGEN = 2, // 2 - eigener Wert (Spread_Eigen)
+   SPP_BTC   = 3, // 3 - Preset Bitcoin
+   SPP_GBP   = 4, // 4 - Preset GBPUSD
+   SPP_GOLD  = 5  // 5 - Preset Gold
+  };
+
+//--- Einheit eines Spread-Wertes. Points ist der rohe Broker-Wert,
+//--- Pips beruecksichtigt die dritte bzw. fuenfte Nachkommastelle.
+enum ENUM_SPREAD_UNIT
+  {
+   SPU_POINTS = 1, // 1 - Points (roher Wert, wie MODE_SPREAD)
+   SPU_PIPS   = 2  // 2 - Pips
+  };
+
+//--- Worauf sich der Kapital-Stop bezieht.
+enum ENUM_STOP_BASIS
+  {
+   SB_KAPITAL = 1, // 1 - Initial Capital der Leiter (wie im Manager)
+   SB_KONTO   = 2  // 2 - Kontostand beim Start des EA
+  };
+
+//--- Einheit fuer Ziel- und Grenzangaben
+enum ENUM_UNIT
+  {
+   UNIT_GELD    = 1, // 1 - Betrag in Kontowaehrung
+   UNIT_PROZENT = 2  // 2 - Prozent
+  };
+
+//--- Verhalten, wenn das errechnete Lot unter dem Broker-Minimum liegt
+enum ENUM_MINLOT
+  {
+   ML_BLOCK     = 1, // 1 - Trade blockieren + Meldung
+   ML_WARN      = 2, // 2 - mit Min-Lot handeln + Warnung (Risiko steigt)
+   ML_AUF       = 3, // 3 - auf Min-Lot aufrunden (still)
+   ML_AB        = 4, // 4 - abrunden; wird es 0 dann blockieren
+   ML_SL_WEIT   = 5  // 5 - SL weiten, bis der Betrag mit Min-Lot passt
+  };
+
+//--- Zeiteinheit fuer ATR und Kerzen (unabhaengig vom Chart)
+enum ENUM_ATR_TF
+  {
+   ATF_CHART = 0,    // 0 - wie der Chart
+   ATF_M1    = 1,    // 1 - M1
+   ATF_M5    = 5,    // 2 - M5
+   ATF_M15   = 15,   // 3 - M15
+   ATF_M30   = 30,   // 4 - M30
+   ATF_H1    = 60,   // 5 - H1
+   ATF_H4    = 240,  // 6 - H4
+   ATF_D1    = 1440  // 7 - D1
+  };
+
+//--- Woran haengt der Stop-Loss?
+enum ENUM_SL_SRC
+  {
+   SLS_ATR    = 1, // 1 - Vielfaches des ATR
+   SLS_PIPS   = 2, // 2 - feste Pips
+   SLS_KERZE  = 3  // 3 - an der letzten Gegenkerze
+  };
+
+//--- Ankerpunkt beim Kerzen-SL
+enum ENUM_ANCHOR
+  {
+   ANC_DOCHT   = 1, // 1 - Docht (Tief/Hoch)
+   ANC_KOERPER = 2  // 2 - Kerzenkoerper (Open/Close)
+  };
+
+//==================================================================
+//  EINGABEN
+//==================================================================
+
+extern string Note_00 = "===== 01. ALLGEMEIN =====";                  // .
+extern int    Magic              = 232351;     // [ALLGEMEIN] Magic Number - nur eigene Trades werden angefasst. 23=W 23=W 5=E 1=A
+extern string OrderKommentar     = "WW-EA";    // [ALLGEMEIN] Kommentar an der Order
+extern int    Slippage           = 30;         // [ALLGEMEIN] erlaubte Abweichung in Points
+extern int    MaxRetries         = 3;          // [ALLGEMEIN] Wiederholungen bei Broker-Fehlern
+extern int    RetryWaitMs        = 300;        // [ALLGEMEIN] Wartezeit zwischen zwei Versuchen (ms)
+
+extern string Note_01 = "===== 02. HANDELSMODUS =====";               // .
+extern ENUM_TRADE_MODE HandelsModus = TM_MANUELL;   // [MODUS] 1 = MANUELL (Knoepfe frei) | 2 = AUTOMATIK
+extern ENUM_AUTO_MODE  AutoModus    = AM_AUSGLEICH; // [MODUS] Wie die Stufe weiterwandert
+
+extern string Note_02 = "===== 03. RISIKO-LEITER =====";              // .
+extern ENUM_LADDER_SRC LeiterQuelle = LAD_KAPITAL; // [LEITER] 1 = aus dem Kapital rechnen (wie der Manager) | 2 = aus dem Startbetrag | 3 = jede Stufe von Hand
+extern double  Kapital           = 3333.0;     // [LEITER] INITIAL CAPITAL - Gesamtbetrag, den die Leiter riskieren darf. Die Summe ALLER Stufen ergibt genau diesen Wert. Aenderung hier rechnet alle Stufen neu
+extern int     StufenAnzahl      = 13;         // [LEITER] TOTAL TRADES - Anzahl der Stufen (2 bis 20). Zugleich MAX LOSS LIMIT: so viele Verluste in Folge loeschen das Kapital
+extern ENUM_RR ChanceRisiko      = RR_2_0;     // [LEITER] PAYOUT % - Chance-Risiko-Verhaeltnis. 1:2 entspricht 200% Payout. Setzt Progressionsfaktor UND Take-Profit
+extern double  Startbetrag       = 8.61;       // [LEITER] NUR Quelle 2: Betrag der Stufe 1. Bei Quelle 1 rechnet der EA ihn selbst aus
+extern int     Leiter_Dezimalen  = 2;          // [LEITER] Nachkommastellen der Stufenbetraege (2 = glatte Cent-Betraege)
+extern double  Leiter_MaxDriftPct= 5.0;        // [LEITER] Erlaubte Abweichung der gerundeten Leiter von der exakten Rechnung in %. Darueber warnt der EA
+extern double  Mindest_Stufe1    = 1.0;        // [LEITER] Kleinster sinnvoller Einsatz auf Stufe 1. Daraus ergibt sich das MINDESTKAPITAL (im Manager die Zahl hinter Initial Capital, z.B. "387.24 min."). 0 = Pruefung aus
+
+extern string Note_03 = "===== 04. STUFEN EINZELN (0 = automatisch) ====="; // .
+extern double Stufe01_Betrag = 0;              // [STUFE 01] eigener Betrag statt der Rechnung
+extern double Stufe02_Betrag = 0;              // [STUFE 02] eigener Betrag statt der Rechnung
+extern double Stufe03_Betrag = 0;              // [STUFE 03] eigener Betrag statt der Rechnung
+extern double Stufe04_Betrag = 0;              // [STUFE 04] eigener Betrag statt der Rechnung
+extern double Stufe05_Betrag = 0;              // [STUFE 05] eigener Betrag statt der Rechnung
+extern double Stufe06_Betrag = 0;              // [STUFE 06] eigener Betrag statt der Rechnung
+extern double Stufe07_Betrag = 0;              // [STUFE 07] eigener Betrag statt der Rechnung
+extern double Stufe08_Betrag = 0;              // [STUFE 08] eigener Betrag statt der Rechnung
+extern double Stufe09_Betrag = 0;              // [STUFE 09] eigener Betrag statt der Rechnung
+extern double Stufe10_Betrag = 0;              // [STUFE 10] eigener Betrag statt der Rechnung
+extern double Stufe11_Betrag = 0;              // [STUFE 11] eigener Betrag statt der Rechnung
+extern double Stufe12_Betrag = 0;              // [STUFE 12] eigener Betrag statt der Rechnung
+extern double Stufe13_Betrag = 0;              // [STUFE 13] eigener Betrag statt der Rechnung
+extern double Stufe14_Betrag = 0;              // [STUFE 14] eigener Betrag statt der Rechnung
+extern double Stufe15_Betrag = 0;              // [STUFE 15] eigener Betrag statt der Rechnung
+extern double Stufe16_Betrag = 0;              // [STUFE 16] eigener Betrag statt der Rechnung
+extern double Stufe17_Betrag = 0;              // [STUFE 17] eigener Betrag statt der Rechnung
+extern double Stufe18_Betrag = 0;              // [STUFE 18] eigener Betrag statt der Rechnung
+extern double Stufe19_Betrag = 0;              // [STUFE 19] eigener Betrag statt der Rechnung
+extern double Stufe20_Betrag = 0;              // [STUFE 20] eigener Betrag statt der Rechnung
+
+extern string Note_04 = "===== 05. PROFIT-WAECHTER =====";            // .
+extern ENUM_TP_MODE TPModus        = TPM_TEIL_DECK; // [WAECHTER] Wie der Verlust zurueckgeholt wird
+extern ENUM_PUFFER  PufferArt      = PUF_ZIEL;      // [WAECHTER] Woraus der Puffer entsteht. OHNE Puffer endet jeder Durchgang bei genau null!
+extern double       PufferWert     = 10.0;          // [WAECHTER] Wert zu Art 1 und 2 (bei Art 3 ohne Wirkung)
+extern double       TeilMaxProzent = 50.0;          // [WAECHTER] NUR Modus 3: hoechstens so viel % der Position schliessen
+extern ENUM_UNIT    GesamtZielArt  = UNIT_GELD;     // [WAECHTER] NUR Modus 5: Einheit des Gesamtziels
+extern double       GesamtZielWert = 100.0;         // [WAECHTER] NUR Modus 5: bei diesem Profit wird alles geschlossen
+extern bool Waechter_ZyklusEndeBeiZiel   = true;    // [WAECHTER] Gilt der Durchgang als BEENDET, sobald das Ziel erreicht ist - auch wenn nur ein TEIL geschlossen wurde? Der Rest laeuft als Freilaeufer weiter
+extern bool Freilaeufer_ZaehltInsDefizit = false;   // [WAECHTER] Soll das Ergebnis eines Freilaeufers in das Defizit des NEUEN Durchgangs einfliessen? false = zaehlt nur in Gesamt und Statistik
+extern int  Freilaeufer_MaxOffen         = 3;       // [WAECHTER] Hoechstens so viele Freilaeufer gleichzeitig. Jeder Durchgang kann einen hinterlassen - ohne Grenze summiert sich das Risiko. 0 = unbegrenzt
+extern bool Freilaeufer_AeltestenSchliessen = true; // [WAECHTER] Ist die Grenze erreicht: den AELTESTEN Freilaeufer schliessen? false = es wird keiner mehr angelegt, der Rest bleibt Teil der Leiter
+
+extern string Note_05 = "===== 06. ZYKLUS-ENDE =====";                // .
+extern ENUM_CYCLE_END ZyklusEnde     = CE_NEUE_RUNDE; // [ZYKLUS] Was nach einem Durchgang passiert
+extern int            MaxDurchgaenge = 3;             // [ZYKLUS] NUR Aktion 3: Stopp nach so vielen Durchgaengen
+extern ENUM_UNIT      StopGesamtArt  = UNIT_GELD;     // [ZYKLUS] NUR Aktion 4: Einheit
+extern double         StopGesamtWert = 500.0;         // [ZYKLUS] NUR Aktion 4: Stopp bei Gesamtprofit groesser gleich X
+extern ENUM_UNIT      StopTagArt     = UNIT_GELD;     // [ZYKLUS] NUR Aktion 5: Einheit
+extern double         StopTagWert    = 100.0;         // [ZYKLUS] NUR Aktion 5: Stopp bei Tagesprofit groesser gleich X
+
+extern string Note_06 = "===== 07. SCHUTZ =====";                     // .
+extern bool      Schutz_KapitalStop_An   = true;        // [SCHUTZ] Bei Rueckgang alles schliessen und pausieren?
+extern ENUM_STOP_BASIS Schutz_KapitalStop_Basis = SB_KAPITAL; // [SCHUTZ] Worauf sich der Stop bezieht: 1 = Initial Capital der Leiter (wie im Manager) | 2 = Kontostand beim Start
+extern double    Schutz_KapitalStop_Pct  = 20.0;        // [SCHUTZ] Erlaubter Rueckgang in % (Manager: 20)
+extern bool      Schutz_TagesVerlust_An  = true;        // [SCHUTZ] Tagesverlust-Grenze aktiv?
+extern ENUM_UNIT Schutz_TagesVerlust_Art = UNIT_PROZENT;// [SCHUTZ] Einheit der Tagesverlust-Grenze
+extern double    Schutz_TagesVerlust_Wert= 10.0;        // [SCHUTZ] Grenze des Tagesverlusts
+extern bool      Schutz_Notbremse_An     = false;       // [SCHUTZ] Nach N Verlusten in Folge zurueck auf Stufe 1?
+extern int       Schutz_Notbremse_N      = 5;           // [SCHUTZ] Anzahl der Verluste in Folge
+
+extern string Note_06b = "===== 07b. SPREAD-FILTER =====";           // .
+extern ENUM_SPREAD_PRESET Spread_Preset = SPP_AUTO; // [SPREAD] Welcher Satz gilt? 1 = automatisch nach Symbolnamen
+extern double        Spread_Eigen         = 30;        // [SPREAD] Preset 2: eigener Hoechstwert
+extern ENUM_SPREAD_UNIT Spread_Eigen_Einheit = SPU_PIPS;   // [SPREAD] Einheit dazu
+extern double        Spread_BTC           = 1618;      // [SPREAD] Preset 3: Bitcoin
+extern ENUM_SPREAD_UNIT Spread_BTC_Einheit   = SPU_POINTS; // [SPREAD] Einheit dazu
+extern double        Spread_GBP           = 50;        // [SPREAD] Preset 4: GBPUSD
+extern ENUM_SPREAD_UNIT Spread_GBP_Einheit   = SPU_PIPS;   // [SPREAD] Einheit dazu
+extern double        Spread_GOLD          = 33;        // [SPREAD] Preset 5: Gold
+extern ENUM_SPREAD_UNIT Spread_GOLD_Einheit  = SPU_PIPS;   // [SPREAD] Einheit dazu
+
+extern string Note_07 = "===== 08. ATR =====";                        // .
+extern bool        ATR_An      = true;    // [ATR] ATR verwenden? Basis fuer SL, TP und alle Stufen
+extern ENUM_ATR_TF ATR_Zeit    = ATF_M5;  // [ATR] Zeiteinheit des ATR - darf vom Chart abweichen
+extern int         ATR_Periode = 14;      // [ATR] Periode (Standard 14)
+extern int         ATR_Schicht = 1;       // [ATR] 0 = laufende Kerze | 1 = letzte geschlossene (empfohlen)
+
+extern string Note_08 = "===== 09. STOP-LOSS / TAKE-PROFIT =====";    // .
+extern ENUM_SL_SRC SL_Quelle       = SLS_ATR; // [SL] Woran der Stop haengt
+extern double      SL_ATR_Mult     = 1.0;     // [SL] Vielfaches des ATR (1.0 = 1 R)
+extern double      SL_Pips         = 200;     // [SL] feste Pips (nur Quelle 2)
+extern bool        TP_An           = true;    // [TP] Take-Profit setzen?
+extern bool        TP_AusRR        = true;    // [TP] TP automatisch aus dem Chance-Risiko-Verhaeltnis? (empfohlen)
+extern double      TP_Mult_Manuell = 2.0;     // [TP] eigenes Vielfaches des SL-Abstands (nur wenn TP_AusRR = false)
+
+extern string Note_09 = "===== 10. KERZEN-SL =====";                  // .
+extern ENUM_ATR_TF Kerze_Zeit   = ATF_M5;    // [KERZEN-SL] Zeiteinheit der Kerzen
+extern int         Kerze_Anzahl = 1;         // [KERZEN-SL] 1 = naechste Gegenkerze | 2 = die davor
+extern ENUM_ANCHOR Kerze_Anker  = ANC_DOCHT; // [KERZEN-SL] Ankerpunkt
+extern double      Kerze_Puffer = 0;         // [KERZEN-SL] zusaetzlicher Abstand in Pips
+
+extern string Note_10 = "===== 11. LOT =====";                        // .
+extern ENUM_MINLOT MinLotRegel  = ML_WARN;  // [LOT] Verhalten bei Lot unter dem Broker-Minimum
+extern double      MaxLotGrenze = 0;        // [LOT] eigene Obergrenze (0 = nur die des Brokers)
+
+extern string Note_11 = "===== 12. OVERSHOOT-SCHUTZ =====";           // .
+extern bool   Overshoot_An       = true;  // [OVERSHOOT] Notbremse, wenn der Kurs den SL ueberspringt
+extern double Overshoot_ATR_Mult = 1.5;   // [OVERSHOOT] Vielfaches von 1 R, ab dem zwangsgeschlossen wird
+
+extern string Note_12 = "===== 13. DASHBOARD =====";                  // .
+extern bool   Dashboard_An        = true;        // [DASHBOARD] anzeigen?
+extern int    Dashboard_X         = 20;          // [DASHBOARD] Abstand vom linken Rand
+extern int    Dashboard_Y         = 20;          // [DASHBOARD] Abstand vom oberen Rand
+extern int    Dashboard_Breite    = 470;         // [DASHBOARD] Breite
+extern int    Dashboard_Hoehe     = 730;         // [DASHBOARD] Hoehe
+extern int    Dashboard_Zeile     = 14;          // [DASHBOARD] Zeilenhoehe. Der Manager V.241 nutzt ebenfalls 14 (Dashboard_RowHeight)
+extern color  Dashboard_BG        = C'10,10,10'; // [DASHBOARD] Hintergrund
+extern color  Dashboard_Rahmen    = clrGold;     // [DASHBOARD] Rahmen
+extern string Dashboard_Schrift   = "Consolas";  // [DASHBOARD] Schriftart
+extern int    Dashboard_Groesse   = 8;           // [DASHBOARD] Schriftgroesse
+extern bool   Dashboard_AutoHoehe = true;        // [DASHBOARD] Hoehe aus der Zahl der Zeilen rechnen? false = Dashboard_Hoehe gilt
+extern int    Dashboard_WertX     = 105;         // [DASHBOARD] Abstand Beschriftung -> Wert in Spalte 1
+extern int    Dashboard_Spalte2X  = 240;         // [DASHBOARD] Beginn der zweiten Spalte
+extern int    Dashboard_Wert2X    = 345;         // [DASHBOARD] Abstand Beschriftung -> Wert in Spalte 2
+extern int    Dashboard_KnopfH    = 18;          // [DASHBOARD] Hoehe der Knoepfe
+extern int    Dashboard_KnopfLuecke = 4;         // [DASHBOARD] Luecke zwischen zwei Knoepfen - gilt WAAGERECHT UND SENKRECHT gleichermassen
+extern int    Dashboard_KnopfSpalten= 5;         // [DASHBOARD] Wieviele Stufen-Knoepfe in einer Reihe stehen
+extern bool   Dashboard_ImmerVorn = true;        // [DASHBOARD] Panel vorn halten?
+extern int    Dashboard_VornSek   = 3;           // [DASHBOARD] Pruefabstand dafuer (Sekunden)
+
+extern string Note_12b = "===== 13b. EINHEITEN IM DASHBOARD =====";    // .
+extern bool   Zeige_Einheit    = true;   // [EINHEIT] Nachsatz hinter Betraegen und Prozentwerten anzeigen?
+extern string Einheit_Geld     = "-$";   // [EINHEIT] Nachsatz hinter Geldbetraegen, z.B. -$ oder -EUR. Leer = Kontowaehrung des Kontos
+extern string Einheit_Prozent  = "-%";   // [EINHEIT] Nachsatz hinter Prozentwerten
+extern string Einheit_Pips     = "-P";   // [EINHEIT] Nachsatz hinter Pip-Werten
+
+extern string Note_13 = "===== 14. FARBEN =====";                     // .
+extern color Farbe_Titel    = clrWhite;      // [FARBE] Ueberschrift
+extern color Farbe_Label    = clrWhite;      // [FARBE] Beschriftungen (die Werte dahinter bleiben farbig)
+extern color Farbe_Wert     = clrWhite;      // [FARBE] Werte
+extern color Farbe_Trenner  = C'60,60,60';   // [FARBE] Trennlinien
+extern color Farbe_Plus     = clrLimeGreen;  // [FARBE] Gewinn
+extern color Farbe_Minus    = clrTomato;     // [FARBE] Verlust
+extern color Farbe_Warnung  = clrGold;       // [FARBE] Warnung
+extern color Farbe_StufeAn  = C'0,140,70';   // [FARBE] aktive Stufe (Knopf)
+extern color Farbe_StufeAus = C'45,45,45';   // [FARBE] inaktive Stufe (Knopf)
+extern color Farbe_Buy      = C'0,110,200';  // [FARBE] BUY-Knopf
+extern color Farbe_Sell     = C'180,40,40';  // [FARBE] SELL-Knopf
+extern color Farbe_Gesperrt = C'35,35,35';   // [FARBE] gesperrter Knopf
+
+extern string Note_14 = "===== 15. RUECKFRAGEN =====";                // .
+extern bool Frage_Buy      = true;   // [RUECKFRAGE] vor dem Kauf nachfragen?
+extern bool Frage_Sell     = true;   // [RUECKFRAGE] vor dem Verkauf nachfragen?
+extern bool Frage_Stufe    = false;  // [RUECKFRAGE] vor dem Stufenwechsel nachfragen?
+extern bool Frage_Reset    = true;   // [RUECKFRAGE] vor dem Zuruecksetzen nachfragen?
+extern bool Frage_CloseAll = true;   // [RUECKFRAGE] vor dem Schliessen aller Trades nachfragen?
+extern bool Frage_Pause    = false;  // [RUECKFRAGE] vor PAUSE / WEITER nachfragen? Ab Werk aus - der Knopf soll schnell gehen
+extern bool Frage_Modus    = true;   // [RUECKFRAGE] vor dem Umschalten Hand/Automatik nachfragen?
+
+extern string Note_15 = "===== 16. PROTOKOLL =====";                  // .
+extern bool Log_An       = true;   // [PROTOKOLL] ins Journal schreiben?
+extern bool Log_Datei    = true;   // [PROTOKOLL] zusaetzlich in eine CSV-Datei?
+extern bool Log_Detail   = false;  // [PROTOKOLL] ausfuehrlich (jede Pruefung)?
+extern bool Report_Monat = true;   // [PROTOKOLL] Monatsbericht beim Beenden ausgeben?
+
+//==================================================================
+//  KONSTANTEN UND GLOBALE ZUSTAENDE
+//==================================================================
+#define WW_MAX_STUFEN   20
+#define WW_PRE          "WW_"      // Namensraum aller Chart-Objekte
+#define WW_MAX_HIST     512        // Ringpuffer fuer die Trade-Historie
+
+//--- Ein abgeschlossener Trade, wie ihn die Statistik braucht.
+struct WWTrade
+  {
+   int      ticket;
+   int      stufe;
+   int      durchgang;
+   int      typ;           // OP_BUY / OP_SELL
+   double   lots;
+   double   sollRisiko;    // was die Stufe riskieren sollte
+   double   istErgebnis;   // was wirklich herauskam (inkl. Kosten)
+   datetime zeitAuf;
+   datetime zeitZu;
+  };
+
+WWTrade  g_hist[WW_MAX_HIST];
+int      g_histAnz   = 0;      // belegte Plaetze im Ringpuffer
+int      g_histKopf  = 0;      // naechster Schreibplatz
+
+//--- Leiter
+double g_leiterDrift = 0.0;     // groesste Abweichung durch die Rundung in %
+double g_stufe[WW_MAX_STUFEN];  // Betraege der Stufen (1-basiert ueber Index-1)
+int    g_stufenN     = 10;      // wirksame Stufenzahl
+double g_faktor      = 1.5;     // (R+1)/R
+double g_rWert       = 2.0;     // R aus dem Dropdown
+
+//--- Laufender Zustand
+int    g_aktStufe    = 1;       // aktive Stufe
+int    g_letzteStufe = 0;       // zuletzt gehandelte Stufe
+int    g_durchgang   = 1;       // laufender Durchgang
+int    g_durchgAbg   = 0;       // abgeschlossene Durchgaenge
+double g_defizit     = 0.0;     // offener Verlust des Durchgangs (positiv = Schuld)
+double g_zyklusPL    = 0.0;     // realisiertes Ergebnis im laufenden Durchgang
+double g_gesamtPL    = 0.0;     // realisiertes Ergebnis seit Start
+double g_tagPL       = 0.0;     // realisiertes Ergebnis heute
+int    g_verlusteSerie = 0;     // Verluste in Folge
+bool   g_pause       = false;   // EA angehalten?
+string g_pauseGrund  = "";
+bool   g_zyklusHatteVerlust = false; // gab es in diesem Durchgang einen Verlust?
+                                     // Nur dann ist "Defizit gedeckt" ein Ereignis
+int    g_freilaeufer = 0;            // offene Positionen ausserhalb der Leiter
+int    g_zyklusTrades = 0;           // abgeschlossene Stufen im laufenden Durchgang
+
+//--- Letzter Trade (fuer die Soll/Ist-Anzeige)
+int    g_letztTicket = 0;
+double g_letztLots   = 0.0;
+double g_letztSoll   = 0.0;
+double g_letztIst    = 0.0;
+
+//--- Statistik
+int    g_anzTrades = 0, g_anzWins = 0, g_anzLoss = 0;
+double g_summeGewinn = 0.0, g_summeVerlust = 0.0;
+double g_peakEquity  = 0.0, g_maxDD = 0.0, g_maxDDPct = 0.0;
+double g_startBalance= 0.0;
+double g_startEquity = 0.0;
+
+//--- Technik
+datetime g_tagStempel   = 0;
+datetime g_letzteVorn   = 0;
+int      g_letzteObjAnz = 0;
+double   g_pip          = 0.0;
+int      g_digits       = 5;
+int      g_fileHandle   = INVALID_HANDLE;
+bool     g_initOK       = false;
+string   g_sym          = "";
+string   g_hinweis      = "";     // Kurzmeldung fuer das Dashboard
+color    g_hinweisFarbe = clrGold;
+int      g_offeneTickets[64];
+int      g_offeneAnz    = 0;
+
+//==================================================================
+//  TICKET-MERKDATEN
+//  Stehen bewusst VOR den Klassen: CHandel braucht die Freilaeufer-
+//  Pruefung, ist aber frueher deklariert als die Leiter-Maschine.
+//  Alles laeuft ueber GlobalVariables des Terminals und ueberlebt
+//  damit einen Neustart von MT4.
+//==================================================================
+string WW_TKey(int ticket, string was)
+  {
+   return "WW_" + IntegerToString(Magic) + "_T" + IntegerToString(ticket) + "_" + was;
+  }
+double WW_TGet(int ticket, string was, double vorgabe)
+  {
+   string k = WW_TKey(ticket, was);
+   if(!GlobalVariableCheck(k)) return vorgabe;
+   return GlobalVariableGet(k);
+  }
+void WW_TSet(int ticket, string was, double wert)
+  {
+   GlobalVariableSet(WW_TKey(ticket, was), wert);
+  }
+//--- FREILAEUFER: eine Position, die nach einem Teil-Schluss weiterlaeuft,
+//--- obwohl ihr Durchgang bereits als beendet gilt. Ihr Ergebnis zaehlt
+//--- in Gesamt und Statistik, aber nicht mehr in das Defizit der Leiter.
+bool WW_IstFreilaeufer(int ticket) { return (WW_TGet(ticket, "FR", 0.0) > 0.5); }
+
+//==================================================================
+//  MODUL: PROTOKOLL
+//==================================================================
+class CLogger
+  {
+public:
+   //--- Eine Zeile ins Journal und optional in die CSV-Datei.
+   void Schreib(string text)
+     {
+      if(!Log_An) return;
+      Print("[WW] ", text);
+      if(Log_Datei && g_fileHandle != INVALID_HANDLE)
+        {
+         FileWrite(g_fileHandle, TimeToString(TimeCurrent(), TIME_DATE|TIME_SECONDS), text);
+         FileFlush(g_fileHandle);
+        }
+     }
+   //--- Nur wenn der ausfuehrliche Modus an ist.
+   void Detail(string text)
+     {
+      if(Log_Detail) Schreib(text);
+     }
+   //--- CSV oeffnen. Ein Dateiname je Symbol und Magic, damit mehrere
+   //--- Instanzen sich nicht gegenseitig ueberschreiben.
+   void Oeffne()
+     {
+      if(!Log_Datei) return;
+      string name = "WW_EA_" + g_sym + "_" + IntegerToString(Magic) + ".csv";
+      g_fileHandle = FileOpen(name, FILE_CSV|FILE_READ|FILE_WRITE|FILE_SHARE_READ, ';');
+      if(g_fileHandle == INVALID_HANDLE)
+        {
+         Print("[WW] Protokolldatei konnte nicht geoeffnet werden: ", GetLastError());
+         return;
+        }
+      FileSeek(g_fileHandle, 0, SEEK_END);
+     }
+   void Schliesse()
+     {
+      if(g_fileHandle != INVALID_HANDLE)
+        {
+         FileClose(g_fileHandle);
+         g_fileHandle = INVALID_HANDLE;
+        }
+     }
+  };
+CLogger Log;
+
+//==================================================================
+//  MODUL: SYMBOL-HILFEN
+//  Alles, was von Digits, Point, Lotstufe und Tickwert abhaengt.
+//==================================================================
+class CSymbolHelper
+  {
+public:
+   //--- Ein Pip ist bei 3 und 5 Nachkommastellen das Zehnfache eines Points.
+   double PipSize()
+     {
+      int d = (int)MarketInfo(g_sym, MODE_DIGITS);
+      double pt = MarketInfo(g_sym, MODE_POINT);
+      if(d == 3 || d == 5) return pt * 10.0;
+      return pt;
+     }
+   double MinLot()  { return MarketInfo(g_sym, MODE_MINLOT); }
+   double MaxLot()
+     {
+      double m = MarketInfo(g_sym, MODE_MAXLOT);
+      if(MaxLotGrenze > 0 && MaxLotGrenze < m) return MaxLotGrenze;
+      return m;
+     }
+   double LotStep()
+     {
+      double s = MarketInfo(g_sym, MODE_LOTSTEP);
+      if(s <= 0) s = 0.01;
+      return s;
+     }
+   //--- Auf die Lotstufe des Brokers runden.
+   double NormLot(double lot)
+     {
+      double s = LotStep();
+      double r = MathFloor(lot / s + 0.0000001) * s;
+      int dig = (s >= 1.0 ? 0 : (s >= 0.1 ? 1 : 2));
+      return NormalizeDouble(r, dig);
+     }
+   //--- Mindestabstand des Brokers fuer SL und TP, in Kurspunkten.
+   double StopLevelPreis()
+     {
+      return MarketInfo(g_sym, MODE_STOPLEVEL) * MarketInfo(g_sym, MODE_POINT);
+     }
+   //--- Wieviel Geld ein Lot ueber eine Kursstrecke verliert bzw. gewinnt.
+   //--- Ueber TICKVALUE/TICKSIZE, damit es auf jedem Symbol stimmt.
+   double GeldProLot(double preisDistanz)
+     {
+      double tv = MarketInfo(g_sym, MODE_TICKVALUE);
+      double ts = MarketInfo(g_sym, MODE_TICKSIZE);
+      if(ts <= 0) ts = MarketInfo(g_sym, MODE_POINT);
+      if(ts <= 0 || tv <= 0) return 0.0;
+      return (preisDistanz / ts) * tv;
+     }
+   int Spread() { return (int)MarketInfo(g_sym, MODE_SPREAD); }
+
+   //--- Wieviele Points ist ein Pip auf diesem Symbol? 10 bei drei und
+   //--- fuenf Nachkommastellen, sonst 1.
+   double PointsProPip()
+     {
+      int d = (int)MarketInfo(g_sym, MODE_DIGITS);
+      return ((d == 3 || d == 5) ? 10.0 : 1.0);
+     }
+   //--- Einen Wert in die Einheit umrechnen, die MODE_SPREAD liefert.
+   double InPoints(double wert, ENUM_SPREAD_UNIT einheit)
+     {
+      if(einheit == SPU_PIPS) return wert * PointsProPip();
+      return wert;
+     }
+   //--- Welches Preset passt zum Symbol? Greift bei Auswahl 1.
+   ENUM_SPREAD_PRESET PresetAusName()
+     {
+      string u = g_sym;
+      StringToUpper(u);
+      if(StringFind(u, "BTC") >= 0 || StringFind(u, "BITCOIN") >= 0) return SPP_BTC;
+      if(StringFind(u, "XAU") >= 0 || StringFind(u, "GOLD")    >= 0) return SPP_GOLD;
+      if(StringFind(u, "GBP") >= 0)                                  return SPP_GBP;
+      return SPP_EIGEN;
+     }
+   //--- Hoechster erlaubter Spread in Points. 0 heisst: kein Filter.
+   double SpreadGrenze()
+     {
+      ENUM_SPREAD_PRESET p = Spread_Preset;
+      if(p == SPP_AUS)  return 0.0;
+      if(p == SPP_AUTO) p = PresetAusName();
+
+      switch(p)
+        {
+         case SPP_BTC:   return InPoints(Spread_BTC,   Spread_BTC_Einheit);
+         case SPP_GBP:   return InPoints(Spread_GBP,   Spread_GBP_Einheit);
+         case SPP_GOLD:  return InPoints(Spread_GOLD,  Spread_GOLD_Einheit);
+         case SPP_EIGEN: return InPoints(Spread_Eigen, Spread_Eigen_Einheit);
+        }
+      return 0.0;
+     }
+   //--- Klartext fuer das Dashboard, z.B. "1 - auto (Gold)".
+   string SpreadPresetText()
+     {
+      if(Spread_Preset == SPP_AUS) return "0 - aus";
+      string name = "";
+      ENUM_SPREAD_PRESET p = Spread_Preset;
+      if(p == SPP_AUTO)
+        {
+         p = PresetAusName();
+         name = "1 - auto ";
+        }
+      switch(p)
+        {
+         case SPP_BTC:   return name + (name == "" ? "3 - " : "") + "BTC";
+         case SPP_GBP:   return name + (name == "" ? "4 - " : "") + "GBP";
+         case SPP_GOLD:  return name + (name == "" ? "5 - " : "") + "Gold";
+         case SPP_EIGEN: return name + (name == "" ? "2 - " : "") + "eigen";
+        }
+      return "?";
+     }
+  };
+CSymbolHelper Sym;
+
+//==================================================================
+//  MODUL: LEITER
+//  Erzeugt die Stufenbetraege aus Kapital bzw. Startbetrag.
+//==================================================================
+class CLadder
+  {
+public:
+   //--- R-Wert des Dropdowns.
+   double RWert(ENUM_RR rr)
+     {
+      switch(rr)
+        {
+         case RR_0_5: return 0.5;
+         case RR_1_0: return 1.0;
+         case RR_1_5: return 1.5;
+         case RR_2_0: return 2.0;
+         case RR_2_5: return 2.5;
+         case RR_3_0: return 3.0;
+         case RR_4_0: return 4.0;
+         case RR_5_0: return 5.0;
+         case RR_6_0: return 6.0;
+        }
+      return 2.0;
+     }
+   //--- Klartext fuer das Dashboard, z.B. "1:2 (200%)".
+   string RText(ENUM_RR rr)
+     {
+      double r = RWert(rr);
+      string s = DoubleToString(r, (r == MathRound(r) ? 0 : 1));
+      return "1:" + s + " (" + DoubleToString(r * 100.0, 0) + "%)";
+     }
+   //--- Geometrische Summe (f^N - 1) / (f - 1).
+   //--- Genau die Zahl, die im Sheet als "387.24 min." steht.
+   double GeomSumme(double f, int n)
+     {
+      if(n <= 0) return 0.0;
+      if(MathAbs(f - 1.0) < 0.0000001) return (double)n;
+      return (MathPow(f, n) - 1.0) / (f - 1.0);
+     }
+   //--- Baut die Leiter neu auf. Wird bei Init und nach jeder
+   //--- Aenderung ueber das Dashboard gerufen.
+   void Baue()
+     {
+      g_rWert  = RWert(ChanceRisiko);
+      g_faktor = (g_rWert + 1.0) / g_rWert;
+
+      g_stufenN = StufenAnzahl;
+      if(g_stufenN < 2)             g_stufenN = 2;
+      if(g_stufenN > WW_MAX_STUFEN) g_stufenN = WW_MAX_STUFEN;
+
+      double a1 = 0.0;
+      if(LeiterQuelle == LAD_KAPITAL)
+        {
+         double G = GeomSumme(g_faktor, g_stufenN);
+         a1 = (G > 0.0 ? Kapital / G : 0.0);
+        }
+      else
+         a1 = Startbetrag;   // gilt auch als Basis im manuellen Modus
+
+      int dez = Leiter_Dezimalen;
+      if(dez < 0) dez = 0;
+      if(dez > 8) dez = 8;
+
+      //--- Jede Stufe entsteht aus dem UNGERUNDETEN a1. Gerundet wird
+      //--- erst der fertige Betrag - so pflanzt sich der Rundungsfehler
+      //--- nicht von Stufe zu Stufe fort.
+      g_leiterDrift = 0.0;
+
+      for(int i = 0; i < WW_MAX_STUFEN; i++)
+        {
+         double exakt = (i < g_stufenN ? a1 * MathPow(g_faktor, i) : 0.0);
+         double wert  = exakt;
+         double eigen = Override(i + 1);
+         if(eigen > 0.0) wert = eigen;
+         g_stufe[i] = NormalizeDouble(wert, dez);
+
+         //--- Wie weit liegt der gerundete Betrag von der exakten
+         //--- Rechnung weg? Der groesste Wert wird gemerkt.
+         if(i < g_stufenN && eigen <= 0.0 && exakt > 0.0)
+           {
+            double d = MathAbs(g_stufe[i] - exakt) / exakt * 100.0;
+            if(d > g_leiterDrift) g_leiterDrift = d;
+           }
+        }
+     }
+   //--- Eigener Betrag einer Stufe, 0 = keiner gesetzt.
+   double Override(int nr)
+     {
+      switch(nr)
+        {
+         case  1: return Stufe01_Betrag;
+         case  2: return Stufe02_Betrag;
+         case  3: return Stufe03_Betrag;
+         case  4: return Stufe04_Betrag;
+         case  5: return Stufe05_Betrag;
+         case  6: return Stufe06_Betrag;
+         case  7: return Stufe07_Betrag;
+         case  8: return Stufe08_Betrag;
+         case  9: return Stufe09_Betrag;
+         case 10: return Stufe10_Betrag;
+         case 11: return Stufe11_Betrag;
+         case 12: return Stufe12_Betrag;
+         case 13: return Stufe13_Betrag;
+         case 14: return Stufe14_Betrag;
+         case 15: return Stufe15_Betrag;
+         case 16: return Stufe16_Betrag;
+         case 17: return Stufe17_Betrag;
+         case 18: return Stufe18_Betrag;
+         case 19: return Stufe19_Betrag;
+         case 20: return Stufe20_Betrag;
+        }
+      return 0.0;
+     }
+   //--- Betrag einer Stufe (1-basiert).
+   double Betrag(int nr)
+     {
+      if(nr < 1 || nr > g_stufenN) return 0.0;
+      return g_stufe[nr - 1];
+     }
+   //--- Summe aller wirksamen Stufen.
+   double Summe()
+     {
+      double s = 0.0;
+      for(int i = 0; i < g_stufenN; i++) s += g_stufe[i];
+      return s;
+     }
+   //--- WIN PROFIT: konstanter Gewinn je Durchgang = Stufe1 * R.
+   //--- Im Manager das Feld "Win Profit" (Sheet: 17.21).
+   double Zielgewinn() { return Betrag(1) * g_rWert; }
+
+   //--- CAPITAL FINAL: Kapital nach einem erfolgreichen Durchgang.
+   double CapitalFinal() { return KapitalBasis() + Zielgewinn(); }
+
+   //--- ACCOUNT GAIN: Gewinn eines Durchgangs in Prozent des Kapitals.
+   double AccountGainPct()
+     {
+      double k = KapitalBasis();
+      if(k <= 0.0) return 0.0;
+      return Zielgewinn() / k * 100.0;
+     }
+
+   //--- Worauf sich alles bezieht. Bei Quelle 2 und 3 gibt der Nutzer kein
+   //--- Kapital vor - dann ist die Summe der Stufen die ehrliche Basis.
+   double KapitalBasis()
+     {
+      if(LeiterQuelle == LAD_KAPITAL && Kapital > 0.0) return Kapital;
+      return Summe();
+     }
+
+   //--- MINDESTKAPITAL. Die erste Stufe muss mindestens Mindest_Stufe1
+   //--- gross sein - das Erbe aus dem Binaeroptions-Handel, wo unter
+   //--- einem Dollar nichts geht. Weil Stufe1 = Kapital / G ist, folgt:
+   //---     Mindestkapital = G * Mindest_Stufe1
+   //--- Genau die Zahl, die im Manager hinter Initial Capital steht
+   //--- (bei 3333 / 13 / 1:2 sind das 387.24).
+   double MindestKapital()
+     {
+      if(Mindest_Stufe1 <= 0.0) return 0.0;
+      return GeomSumme(g_faktor, g_stufenN) * Mindest_Stufe1;
+     }
+   //--- Reicht das eingestellte Kapital dafuer?
+   bool KapitalReicht()
+     {
+      if(Mindest_Stufe1 <= 0.0) return true;
+      return (Betrag(1) >= Mindest_Stufe1 - 0.0000001);
+     }
+
+   //--- MIN. W/R: wie oft muss getroffen werden, damit die Leiter aufgeht?
+   //--- Ein Gewinn auf N Trades. Im Manager die Notiz "8% W/R".
+   double MinWinratePct()
+     {
+      if(g_stufenN <= 0) return 0.0;
+      return 100.0 / (double)g_stufenN;
+     }
+
+   //--- STOP LOSS: Kapitalstand, ab dem der Schutz greift.
+   double StopLossNiveau()
+     {
+      double basis = (Schutz_KapitalStop_Basis == SB_KAPITAL
+                      ? KapitalBasis() : g_startBalance);
+      return basis * (1.0 - Schutz_KapitalStop_Pct / 100.0);
+     }
+  };
+CLadder Leiter;
+
+//==================================================================
+//  MODUL: ZUSTAND SPEICHERN UND WIEDERHERSTELLEN
+//  Ueber GlobalVariables des Terminals, damit ein Neustart von MT4
+//  den Stand nicht verliert. Schluessel traegt Symbol und Magic,
+//  darum stoeren sich mehrere Instanzen nicht.
+//==================================================================
+class CState
+  {
+private:
+   //--- Schluesselname einer Groesse.
+   string Key(string was)
+     {
+      return "WW_" + IntegerToString(Magic) + "_" + g_sym + "_" + was;
+     }
+public:
+   void Speichere()
+     {
+      GlobalVariableSet(Key("STUFE"),    (double)g_aktStufe);
+      GlobalVariableSet(Key("LETZTST"),  (double)g_letzteStufe);
+      GlobalVariableSet(Key("DURCHG"),   (double)g_durchgang);
+      GlobalVariableSet(Key("DURCHGAB"), (double)g_durchgAbg);
+      GlobalVariableSet(Key("DEFIZIT"),  g_defizit);
+      GlobalVariableSet(Key("ZYKPL"),    g_zyklusPL);
+      GlobalVariableSet(Key("GESPL"),    g_gesamtPL);
+      GlobalVariableSet(Key("TAGPL"),    g_tagPL);
+      GlobalVariableSet(Key("TAGSTMP"),  (double)g_tagStempel);
+      GlobalVariableSet(Key("SERIE"),    (double)g_verlusteSerie);
+      GlobalVariableSet(Key("HATVRL"),   (g_zyklusHatteVerlust ? 1.0 : 0.0));
+      GlobalVariableSet(Key("ZYKTRD"),   (double)g_zyklusTrades);
+      GlobalVariableSet(Key("PAUSE"),    (g_pause ? 1.0 : 0.0));
+      GlobalVariableSet(Key("STARTBAL"), g_startBalance);
+      GlobalVariableSet(Key("PEAK"),     g_peakEquity);
+      GlobalVariableSet(Key("MAXDD"),    g_maxDD);
+      GlobalVariableSet(Key("MODUS"),    (double)HandelsModus);
+     }
+   //--- Einen Wert lesen, mit Vorgabe falls er fehlt.
+   double Lies(string was, double vorgabe)
+     {
+      string k = Key(was);
+      if(!GlobalVariableCheck(k)) return vorgabe;
+      return GlobalVariableGet(k);
+     }
+   void Stelle_Her()
+     {
+      g_aktStufe     = (int)Lies("STUFE",    1);
+      g_letzteStufe  = (int)Lies("LETZTST",  0);
+      g_durchgang    = (int)Lies("DURCHG",   1);
+      g_durchgAbg    = (int)Lies("DURCHGAB", 0);
+      g_defizit      =      Lies("DEFIZIT",  0.0);
+      g_zyklusPL     =      Lies("ZYKPL",    0.0);
+      g_gesamtPL     =      Lies("GESPL",    0.0);
+      g_tagPL        =      Lies("TAGPL",    0.0);
+      g_tagStempel   = (datetime)(long)Lies("TAGSTMP", 0);
+      g_verlusteSerie= (int)Lies("SERIE",    0);
+      g_zyklusHatteVerlust = (Lies("HATVRL", 0.0) > 0.5);
+      g_zyklusTrades = (int)Lies("ZYKTRD", 0);
+      g_pause        =      (Lies("PAUSE",   0.0) > 0.5);
+      g_startBalance =      Lies("STARTBAL", 0.0);
+      g_peakEquity   =      Lies("PEAK",     0.0);
+      g_maxDD        =      Lies("MAXDD",    0.0);
+
+      if(g_startBalance <= 0.0) g_startBalance = AccountBalance();
+      if(g_peakEquity   <= 0.0) g_peakEquity   = AccountEquity();
+      if(g_aktStufe < 1 || g_aktStufe > g_stufenN) g_aktStufe = 1;
+     }
+   //--- Alles loeschen (Knopf RESET).
+   void Loesche()
+     {
+      string namen[17] =
+        {
+         "STUFE","LETZTST","DURCHG","DURCHGAB","DEFIZIT","ZYKPL","GESPL",
+         "TAGPL","TAGSTMP","SERIE","PAUSE","STARTBAL","PEAK","MAXDD","MODUS",
+         "HATVRL", "ZYKTRD"
+        };
+      for(int i = 0; i < 17; i++)
+        {
+         string k = Key(namen[i]);
+         if(GlobalVariableCheck(k)) GlobalVariableDel(k);
+        }
+     }
+  };
+CState Zustand;
+
+//==================================================================
+//  MODUL: MARKT - ATR, SL-Abstand, TP-Abstand, Lot
+//==================================================================
+class CMarkt
+  {
+public:
+   //--- Zeiteinheit aus dem Dropdown in eine MT4-Periode uebersetzen.
+   int TF(ENUM_ATR_TF w)
+     {
+      if(w == ATF_CHART) return Period();
+      return (int)w;
+     }
+   //--- Roher ATR in Kurspunkten.
+   double ATR_Preis()
+     {
+      if(!ATR_An) return 0.0;
+      int per = ATR_Periode; if(per < 1) per = 14;
+      int sh  = ATR_Schicht; if(sh  < 0) sh  = 0;
+      double v = iATR(g_sym, TF(ATR_Zeit), per, sh);
+      if(v <= 0.0) return 0.0;
+      return v;
+     }
+   //--- ATR in Pips - dieser Wert steht im Dashboard.
+   double ATR_Pips()
+     {
+      double p = Sym.PipSize();
+      if(p <= 0.0) return 0.0;
+      return ATR_Preis() / p;
+     }
+   //--- SL-Abstand in Kurspunkten. Das ist 1 R.
+   //--- typ = OP_BUY oder OP_SELL, wird nur beim Kerzen-SL gebraucht.
+   double SL_Distanz(int typ)
+     {
+      double p = Sym.PipSize();
+      if(SL_Quelle == SLS_PIPS)
+         return SL_Pips * p;
+
+      if(SL_Quelle == SLS_KERZE)
+        {
+         double d = Kerzen_Distanz(typ);
+         if(d > 0.0) return d;
+         // Faellt der Kerzen-SL aus, greift der ATR als Rueckfall.
+        }
+
+      double atr = ATR_Preis();
+      if(atr <= 0.0) return SL_Pips * p;          // Rueckfall auf feste Pips
+      double m = SL_ATR_Mult; if(m <= 0.0) m = 1.0;
+      return atr * m;
+     }
+   //--- Abstand bis zur letzten Gegenkerze.
+   double Kerzen_Distanz(int typ)
+     {
+      int tf = TF(Kerze_Zeit);
+      int n  = Kerze_Anzahl; if(n < 1) n = 1;
+      double preis = (typ == OP_BUY ? MarketInfo(g_sym, MODE_ASK)
+                                    : MarketInfo(g_sym, MODE_BID));
+      int gefunden = 0;
+      for(int i = 1; i <= 200; i++)
+        {
+         double o = iOpen(g_sym, tf, i);
+         double c = iClose(g_sym, tf, i);
+         if(o == 0.0 || c == 0.0) break;
+         bool gegen = (typ == OP_BUY ? (c < o) : (c > o));
+         if(!gegen) continue;
+         gefunden++;
+         if(gefunden < n) continue;
+
+         double anker;
+         if(Kerze_Anker == ANC_DOCHT)
+            anker = (typ == OP_BUY ? iLow(g_sym, tf, i) : iHigh(g_sym, tf, i));
+         else
+            anker = (typ == OP_BUY ? MathMin(o, c) : MathMax(o, c));
+
+         double puffer = Kerze_Puffer * Sym.PipSize();
+         double d = (typ == OP_BUY ? (preis - anker + puffer)
+                                   : (anker - preis + puffer));
+         return (d > 0.0 ? d : 0.0);
+        }
+      return 0.0;
+     }
+   //--- TP-Abstand in Kurspunkten.
+   double TP_Distanz(double slDist)
+     {
+      if(!TP_An || slDist <= 0.0) return 0.0;
+      double m = (TP_AusRR ? g_rWert : TP_Mult_Manuell);
+      if(m <= 0.0) return 0.0;
+      return slDist * m;
+     }
+   //--- Kernstueck: Lot so bestimmen, dass ein SL-Treffer genau den
+   //--- Stufenbetrag kostet.  Lot = Betrag / (SL-Strecke in Geld je Lot)
+   //--- Rueckgabe 0 bedeutet: nicht handelbar.
+   //--- slDist wird bei Regel 5 (SL weiten) veraendert.
+   double BerechneLot(double betrag, double &slDist, string &meldung)
+     {
+      meldung = "";
+      if(betrag <= 0.0 || slDist <= 0.0)
+        {
+         meldung = "Betrag oder SL-Abstand ist 0";
+         return 0.0;
+        }
+      double proLot = Sym.GeldProLot(slDist);
+      if(proLot <= 0.0)
+        {
+         meldung = "Tickwert des Symbols nicht lesbar";
+         return 0.0;
+        }
+
+      double roh    = betrag / proLot;
+      double minLot = Sym.MinLot();
+      double maxLot = Sym.MaxLot();
+
+      //--- Unter dem Broker-Minimum: Regel anwenden.
+      if(roh < minLot)
+        {
+         double istRisiko = minLot * proLot;
+         switch(MinLotRegel)
+           {
+            case ML_BLOCK:
+               meldung = StringConcatenate("Stufe braucht ", DoubleToString(roh, 4),
+                         " Lot, Minimum ist ", DoubleToString(minLot, 2),
+                         " - blockiert (Regel 1)");
+               return 0.0;
+
+            case ML_WARN:
+               meldung = StringConcatenate("Min-Lot ", DoubleToString(minLot, 2),
+                         " riskiert ", DoubleToString(istRisiko, 2),
+                         " statt ", DoubleToString(betrag, 2), " (Regel 2)");
+               return minLot;
+
+            case ML_AUF:
+               return minLot;
+
+            case ML_AB:
+               meldung = "abgerundet ergaebe 0 Lot - blockiert (Regel 4)";
+               return 0.0;
+
+            case ML_SL_WEIT:
+              {
+               //--- SL so weit ziehen, dass Min-Lot genau den Betrag kostet.
+               double neuProLot = betrag / minLot;
+               double faktor    = neuProLot / proLot;
+               slDist *= faktor;
+               meldung = StringConcatenate("SL auf ", DoubleToString(faktor, 2),
+                         "x geweitet, damit Min-Lot passt (Regel 5)");
+               return minLot;
+              }
+           }
+         return 0.0;
+        }
+
+      double lot = Sym.NormLot(roh);
+      if(lot < minLot) lot = minLot;
+      if(lot > maxLot)
+        {
+         lot = Sym.NormLot(maxLot);
+         meldung = StringConcatenate("auf Broker-Maximum ", DoubleToString(lot, 2), " gekappt");
+        }
+      return lot;
+     }
+  };
+CMarkt Markt;
+
+//==================================================================
+//  MODUL: HANDEL - Orders senden, schliessen, Teil-Schluss
+//==================================================================
+class CHandel
+  {
+public:
+   //--- Alle offenen Tickets dieses EA einsammeln.
+   void SammleOffene()
+     {
+      g_offeneAnz = 0;
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+        {
+         if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+         if(OrderMagicNumber() != Magic)   continue;
+         if(OrderSymbol()      != g_sym)   continue;
+         if(OrderType() > OP_SELL)         continue;   // keine Pending
+         if(g_offeneAnz < 64)
+           {
+            g_offeneTickets[g_offeneAnz] = OrderTicket();
+            g_offeneAnz++;
+           }
+        }
+     }
+   //--- Wieviele offene Positionen gehoeren noch zur Leiter? Freilaeufer
+   //--- zaehlen nicht mit, sonst blockierten sie den naechsten Durchgang.
+   int LeiterAnzahl()
+     {
+      int k = 0;
+      for(int i = 0; i < g_offeneAnz; i++)
+         if(!WW_IstFreilaeufer(g_offeneTickets[i])) k++;
+      return k;
+     }
+   //--- Schwebendes Ergebnis NUR der Leiter-Positionen. Der Waechter darf
+   //--- den Gewinn eines Freilaeufers nicht mitrechnen - sonst schliesst
+   //--- er den naechsten Durchgang viel zu frueh.
+   double FloatingPL_Leiter()
+     {
+      double s = 0.0;
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+        {
+         if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+         if(OrderMagicNumber() != Magic) continue;
+         if(OrderSymbol()      != g_sym) continue;
+         if(OrderType() > OP_SELL)       continue;
+         if(WW_IstFreilaeufer(OrderTicket())) continue;
+         s += OrderProfit() + OrderCommission() + OrderSwap();
+        }
+      return s;
+     }
+   //--- Schwebendes Ergebnis NUR der Freilaeufer.
+   double FloatingPL_Frei()
+     {
+      double s = 0.0;
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+        {
+         if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+         if(OrderMagicNumber() != Magic) continue;
+         if(OrderSymbol()      != g_sym) continue;
+         if(OrderType() > OP_SELL)       continue;
+         if(!WW_IstFreilaeufer(OrderTicket())) continue;
+         s += OrderProfit() + OrderCommission() + OrderSwap();
+        }
+      return s;
+     }
+   //--- Schwebendes Ergebnis aller eigenen Positionen, inklusive Kosten.
+   double FloatingPL()
+     {
+      double s = 0.0;
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+        {
+         if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+         if(OrderMagicNumber() != Magic) continue;
+         if(OrderSymbol()      != g_sym) continue;
+         if(OrderType() > OP_SELL)       continue;
+         s += OrderProfit() + OrderCommission() + OrderSwap();
+        }
+      return s;
+     }
+   //--- Summe der offenen Lots.
+   double OffeneLots()
+     {
+      double s = 0.0;
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+        {
+         if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+         if(OrderMagicNumber() != Magic) continue;
+         if(OrderSymbol()      != g_sym) continue;
+         if(OrderType() > OP_SELL)       continue;
+         s += OrderLots();
+        }
+      return s;
+     }
+   //--- Ist ein Fehler einen erneuten Versuch wert?
+   bool LohntWiederholung(int fehler)
+     {
+      return (fehler == ERR_REQUOTE            ||
+              fehler == ERR_OFF_QUOTES         ||
+              fehler == ERR_PRICE_CHANGED      ||
+              fehler == ERR_TRADE_CONTEXT_BUSY ||
+              fehler == ERR_SERVER_BUSY        ||
+              fehler == ERR_BROKER_BUSY        ||
+              fehler == ERR_TOO_FREQUENT_REQUESTS);
+     }
+   //--- Eine Position eroeffnen. Gibt das Ticket zurueck, 0 bei Fehler.
+   int Eroeffne(int typ, double lots, double slDist, double tpDist, int stufe)
+     {
+      if(lots <= 0.0) return 0;
+
+      int dig      = (int)MarketInfo(g_sym, MODE_DIGITS);
+      double stopL = Sym.StopLevelPreis();
+      int ticket   = 0;
+
+      for(int versuch = 0; versuch < MathMax(1, MaxRetries); versuch++)
+        {
+         RefreshRates();
+         double preis = (typ == OP_BUY ? MarketInfo(g_sym, MODE_ASK)
+                                       : MarketInfo(g_sym, MODE_BID));
+         if(preis <= 0.0) return 0;
+
+         //--- Abstaende gegen den Mindestabstand des Brokers pruefen.
+         double slUse = slDist;
+         double tpUse = tpDist;
+         if(stopL > 0.0)
+           {
+            if(slUse > 0.0 && slUse < stopL) slUse = stopL;
+            if(tpUse > 0.0 && tpUse < stopL) tpUse = stopL;
+           }
+
+         double sl = 0.0, tp = 0.0;
+         if(typ == OP_BUY)
+           {
+            if(slUse > 0.0) sl = NormalizeDouble(preis - slUse, dig);
+            if(tpUse > 0.0) tp = NormalizeDouble(preis + tpUse, dig);
+           }
+         else
+           {
+            if(slUse > 0.0) sl = NormalizeDouble(preis + slUse, dig);
+            if(tpUse > 0.0) tp = NormalizeDouble(preis - tpUse, dig);
+           }
+
+         string kom = StringConcatenate(OrderKommentar, "-S", IntegerToString(stufe));
+         color  frb = (typ == OP_BUY ? Farbe_Buy : Farbe_Sell);
+
+         ticket = OrderSend(g_sym, typ, lots, preis, Slippage, sl, tp, kom, Magic, 0, frb);
+         if(ticket > 0) return ticket;
+
+         int fehler = GetLastError();
+         Log.Schreib(StringConcatenate("OrderSend Fehler ", IntegerToString(fehler),
+                     " (Versuch ", IntegerToString(versuch + 1), ")"));
+
+         //--- Setzt der Broker SL/TP nicht mit der Order (ECN), dann
+         //--- ohne beides senden und gleich danach nachtragen.
+         if(fehler == ERR_INVALID_STOPS)
+           {
+            ticket = OrderSend(g_sym, typ, lots, preis, Slippage, 0, 0, kom, Magic, 0, frb);
+            if(ticket > 0)
+              {
+               SetzeStops(ticket, slUse, tpUse);
+               return ticket;
+              }
+           }
+         if(!LohntWiederholung(fehler)) break;
+         Sleep(RetryWaitMs);
+        }
+      return 0;
+     }
+   //--- SL und TP nachtraeglich setzen (ECN-Konten).
+   bool SetzeStops(int ticket, double slDist, double tpDist)
+     {
+      if(!OrderSelect(ticket, SELECT_BY_TICKET)) return false;
+      int dig = (int)MarketInfo(g_sym, MODE_DIGITS);
+      double open = OrderOpenPrice();
+      double sl = 0.0, tp = 0.0;
+      if(OrderType() == OP_BUY)
+        {
+         if(slDist > 0.0) sl = NormalizeDouble(open - slDist, dig);
+         if(tpDist > 0.0) tp = NormalizeDouble(open + tpDist, dig);
+        }
+      else
+        {
+         if(slDist > 0.0) sl = NormalizeDouble(open + slDist, dig);
+         if(tpDist > 0.0) tp = NormalizeDouble(open - tpDist, dig);
+        }
+      for(int v = 0; v < MathMax(1, MaxRetries); v++)
+        {
+         if(OrderModify(ticket, open, sl, tp, 0, clrNONE)) return true;
+         int f = GetLastError();
+         if(f == ERR_NO_RESULT) return true;   // Werte standen schon so
+         if(!LohntWiederholung(f)) break;
+         Sleep(RetryWaitMs);
+        }
+      Log.Schreib(StringConcatenate("SL/TP konnte nicht gesetzt werden, Ticket ",
+                  IntegerToString(ticket)));
+      return false;
+     }
+   //--- Eine Position ganz oder teilweise schliessen.
+   bool Schliesse(int ticket, double lots)
+     {
+      if(!OrderSelect(ticket, SELECT_BY_TICKET)) return false;
+      if(OrderCloseTime() != 0) return false;          // schon zu
+      if(lots <= 0.0 || lots > OrderLots()) lots = OrderLots();
+      lots = Sym.NormLot(lots);
+      if(lots <= 0.0) return false;
+
+      //--- Bliebe ein Rest unter dem Minimum, lieber ganz schliessen.
+      double rest = OrderLots() - lots;
+      if(rest > 0.0 && rest < Sym.MinLot()) lots = OrderLots();
+
+      int typ = OrderType();
+      for(int v = 0; v < MathMax(1, MaxRetries); v++)
+        {
+         RefreshRates();
+         double preis = (typ == OP_BUY ? MarketInfo(g_sym, MODE_BID)
+                                       : MarketInfo(g_sym, MODE_ASK));
+         if(OrderClose(ticket, lots, preis, Slippage, clrOrange)) return true;
+         int f = GetLastError();
+         Log.Schreib(StringConcatenate("OrderClose Fehler ", IntegerToString(f),
+                     " Ticket ", IntegerToString(ticket)));
+         if(!LohntWiederholung(f)) break;
+         Sleep(RetryWaitMs);
+        }
+      return false;
+     }
+   //--- Alle eigenen Positionen schliessen.
+   int SchliesseAlle(string grund)
+     {
+      int n = 0;
+      for(int i = OrdersTotal() - 1; i >= 0; i--)
+        {
+         if(!OrderSelect(i, SELECT_BY_POS, MODE_TRADES)) continue;
+         if(OrderMagicNumber() != Magic) continue;
+         if(OrderSymbol()      != g_sym) continue;
+         if(OrderType() > OP_SELL)       continue;
+         if(Schliesse(OrderTicket(), OrderLots())) n++;
+        }
+      if(n > 0) Log.Schreib(StringConcatenate("Alles geschlossen (", grund, "): ",
+                            IntegerToString(n), " Position(en)"));
+      return n;
+     }
+  };
+CHandel Handel;
+
+//==================================================================
+//  MODUL: STATISTIK
+//==================================================================
+class CStats
+  {
+public:
+   //--- Einen abgeschlossenen Trade in den Ringpuffer legen.
+   void Merke(int ticket, int stufe, int durchgang, int typ, double lots,
+              double soll, double ist, datetime auf, datetime zu)
+     {
+      g_hist[g_histKopf].ticket      = ticket;
+      g_hist[g_histKopf].stufe       = stufe;
+      g_hist[g_histKopf].durchgang   = durchgang;
+      g_hist[g_histKopf].typ         = typ;
+      g_hist[g_histKopf].lots        = lots;
+      g_hist[g_histKopf].sollRisiko  = soll;
+      g_hist[g_histKopf].istErgebnis = ist;
+      g_hist[g_histKopf].zeitAuf     = auf;
+      g_hist[g_histKopf].zeitZu      = zu;
+
+      g_histKopf = (g_histKopf + 1) % WW_MAX_HIST;
+      if(g_histAnz < WW_MAX_HIST) g_histAnz++;
+
+      g_anzTrades++;
+      if(ist >= 0.0) { g_anzWins++; g_summeGewinn  += ist; }
+      else           { g_anzLoss++; g_summeVerlust += MathAbs(ist); }
+     }
+   double Winrate()
+     {
+      if(g_anzTrades <= 0) return 0.0;
+      return (double)g_anzWins / (double)g_anzTrades * 100.0;
+     }
+   //--- Profit Factor = Summe Gewinne / Summe Verluste.
+   double ProfitFactor()
+     {
+      if(g_summeVerlust <= 0.0) return (g_summeGewinn > 0.0 ? 999.99 : 0.0);
+      return g_summeGewinn / g_summeVerlust;
+     }
+   //--- Rueckgang laufend mitschreiben.
+   void PflegeDrawdown()
+     {
+      double eq = AccountEquity();
+      if(eq > g_peakEquity) g_peakEquity = eq;
+      double dd = g_peakEquity - eq;
+      if(dd > g_maxDD)
+        {
+         g_maxDD = dd;
+         g_maxDDPct = (g_peakEquity > 0.0 ? dd / g_peakEquity * 100.0 : 0.0);
+        }
+     }
+   //--- Sharpe-Schaetzung ueber die Ergebnisse der einzelnen Trades.
+   //--- Mittelwert geteilt durch Streuung, auf das Jahr hochgerechnet.
+   double Sharpe()
+     {
+      if(g_histAnz < 2) return 0.0;
+      double summe = 0.0;
+      int i;
+      for(i = 0; i < g_histAnz; i++) summe += g_hist[i].istErgebnis;
+      double mittel = summe / g_histAnz;
+
+      double quad = 0.0;
+      for(i = 0; i < g_histAnz; i++)
+        {
+         double d = g_hist[i].istErgebnis - mittel;
+         quad += d * d;
+        }
+      double streuung = MathSqrt(quad / (g_histAnz - 1));
+      if(streuung <= 0.0) return 0.0;
+      //--- Annahme: rund 250 Handelstage. Reine Schaetzgroesse.
+      return (mittel / streuung) * MathSqrt(250.0);
+     }
+   //--- Monatsbericht ins Journal.
+   void MonatsBericht()
+     {
+      if(!Report_Monat || g_histAnz <= 0) return;
+
+      int    mJahr[64];
+      int    mMon[64];
+      int    mAnz[64];
+      int    mWin[64];
+      double mPL[64];
+      //--- Vorbelegen, sonst meldet der Compiler zu Recht
+      //--- "possible use of uninitialized variable".
+      ArrayInitialize(mJahr, 0);
+      ArrayInitialize(mMon,  0);
+      ArrayInitialize(mAnz,  0);
+      ArrayInitialize(mWin,  0);
+      ArrayInitialize(mPL,   0.0);
+      int gruppen = 0;
+      int i, k;
+
+      for(i = 0; i < g_histAnz; i++)
+        {
+         int jahr = TimeYear(g_hist[i].zeitZu);
+         int mon  = TimeMonth(g_hist[i].zeitZu);
+         int idx  = -1;
+         for(k = 0; k < gruppen; k++)
+            if(mJahr[k] == jahr && mMon[k] == mon) { idx = k; break; }
+         if(idx < 0)
+           {
+            if(gruppen >= 64) continue;
+            idx = gruppen; gruppen++;
+            mJahr[idx] = jahr; mMon[idx] = mon;
+            mAnz[idx] = 0; mWin[idx] = 0; mPL[idx] = 0.0;
+           }
+         mAnz[idx]++;
+         mPL[idx] += g_hist[i].istErgebnis;
+         if(g_hist[i].istErgebnis >= 0.0) mWin[idx]++;
+        }
+
+      Log.Schreib("----- MONATSBERICHT -----");
+      for(k = 0; k < gruppen; k++)
+        {
+         double wr = (mAnz[k] > 0 ? (double)mWin[k] / (double)mAnz[k] * 100.0 : 0.0);
+         Log.Schreib(StringConcatenate(
+            IntegerToString(mJahr[k]), "-",
+            (mMon[k] < 10 ? "0" : ""), IntegerToString(mMon[k]),
+            " | Trades ", IntegerToString(mAnz[k]),
+            " | Treffer ", DoubleToString(wr, 1), "%",
+            " | Ergebnis ", DoubleToString(mPL[k], 2)));
+        }
+      Log.Schreib("-------------------------");
+     }
+  };
+CStats Stats;
+
+//==================================================================
+//  MODUL: LEITER-MASCHINE
+//  Fuehrt Buch ueber Defizit, Stufe und Durchgang und entscheidet,
+//  wann ein Durchgang zu Ende ist.
+//
+//  WICHTIG: Das Defizit wird in TATSAECHLICH REALISIERTEM Geld
+//  gefuehrt - inklusive Spread, Slippage, Kommission und Swap.
+//  Nur so bleibt die Rechnung auch bei Teil-Schluessen auf den Cent
+//  richtig.
+//==================================================================
+class CLeiterMaschine
+  {
+public:
+   //--- Stufe und Sollrisiko eines Tickets festhalten, damit ein
+   //--- Neustart von MT4 die Zuordnung nicht verliert.
+   void MerkeTicket(int ticket, int stufe, double soll, double lots0)
+     {
+      WW_TSet(ticket, "ST", (double)stufe);
+      WW_TSet(ticket, "SO", soll);
+      WW_TSet(ticket, "L0", lots0);
+      WW_TSet(ticket, "DG", (double)g_durchgang);
+     }
+   int    TicketStufe(int ticket)     { return (int)WW_TGet(ticket, "ST", 0.0); }
+   double TicketSoll(int ticket)      { return WW_TGet(ticket, "SO", 0.0); }
+   double TicketLots0(int ticket)     { return WW_TGet(ticket, "L0", 0.0); }
+   int    TicketDurchgang(int ticket) { return (int)WW_TGet(ticket, "DG", (double)g_durchgang); }
+
+   //--- Freilaeufer-Kennzeichnung.
+   void MarkiereFreilaeufer(int ticket) { WW_TSet(ticket, "FR", 1.0); }
+   bool IstFreilaeufer(int ticket)      { return WW_IstFreilaeufer(ticket); }
+
+   void VergissTicket(int ticket)
+     {
+      string felder[5] = {"ST", "SO", "L0", "DG", "FR"};
+      for(int i = 0; i < 5; i++)
+        {
+         string k = WW_TKey(ticket, felder[i]);
+         if(GlobalVariableCheck(k)) GlobalVariableDel(k);
+        }
+     }
+
+   //--- Puffer oben auf das Defizit.
+   //--- Ohne Puffer waere das Ziel genau das Defizit - der Durchgang
+   //--- endete dann bei plus minus null. Der Puffer ist der Gewinn.
+   double ZielBetrag()
+     {
+      if(g_defizit <= 0.0) return 0.0;
+      switch(PufferArt)
+        {
+         case PUF_PROZENT: return g_defizit * (1.0 + PufferWert / 100.0);
+         case PUF_ZIEL:    return g_defizit + Leiter.Zielgewinn();
+        }
+      return g_defizit + PufferWert;      // PUF_BETRAG
+     }
+
+   //--- Ein Ergebnis verbuchen. pl ist bereits inklusive aller Kosten.
+   //--- frei = true heisst Freilaeufer: zaehlt in Gesamt, Tag und
+   //--- Statistik, aber nicht in Defizit und Stufenwechsel der Leiter.
+   void VerbucheErgebnis(double pl, bool frei = false)
+     {
+      g_gesamtPL += pl;
+      g_tagPL    += pl;
+
+      if(frei && !Freilaeufer_ZaehltInsDefizit) return;
+
+      g_zyklusPL += pl;
+      g_zyklusTrades++;
+
+      if(pl < 0.0)
+        {
+         g_defizit += MathAbs(pl);
+         g_verlusteSerie++;
+         g_zyklusHatteVerlust = true;
+        }
+      else
+        {
+         g_defizit -= pl;
+         if(g_defizit < 0.0) g_defizit = 0.0;
+         g_verlusteSerie = 0;
+        }
+     }
+
+   //--- Nach einem vollstaendig geschlossenen Trade die Stufe setzen.
+   //--- Wird nur gerufen, wenn keine eigene Position mehr offen ist.
+   void RueckeWeiter(bool warGewinn)
+     {
+      bool zyklusFertig = false;
+
+      switch(AutoModus)
+        {
+         case AM_RESET_WIN:
+            if(warGewinn) zyklusFertig = true;
+            else          g_aktStufe++;
+            break;
+
+         case AM_DURCHLAUF:
+            g_aktStufe++;
+            if(g_aktStufe > g_stufenN) zyklusFertig = true;
+            break;
+
+         case AM_AUSGLEICH:
+            //--- Solange noch etwas offensteht, geht es eine Stufe hoch.
+            if(g_defizit > 0.0) g_aktStufe++;
+            else                zyklusFertig = true;
+            break;
+
+         case AM_ANTI:
+            if(warGewinn) g_aktStufe++;
+            else          g_aktStufe = 1;
+            break;
+
+         case AM_FEST:
+            //--- Die Stufe bleibt, wo sie ist.
+            if(g_defizit <= 0.0) zyklusFertig = true;
+            break;
+        }
+
+      //--- Die Leiter ist zu Ende: das Kapital der Serie ist aufgebraucht.
+      if(!zyklusFertig && g_aktStufe > g_stufenN)
+        {
+         Log.Schreib(StringConcatenate("Letzte Stufe ", IntegerToString(g_stufenN),
+                     " verloren - Serie beendet. Defizit ",
+                     DoubleToString(g_defizit, 2)));
+         zyklusFertig = true;
+        }
+
+      //--- Notbremse: zu viele Verluste in Folge.
+      if(!zyklusFertig && Schutz_Notbremse_An && g_verlusteSerie >= Schutz_Notbremse_N)
+        {
+         Log.Schreib(StringConcatenate("Notbremse nach ", IntegerToString(g_verlusteSerie),
+                     " Verlusten in Folge - zurueck auf Stufe 1"));
+         g_aktStufe = 1;
+         g_verlusteSerie = 0;
+        }
+
+      if(zyklusFertig) BeendeDurchgang();
+
+      if(g_aktStufe < 1)           g_aktStufe = 1;
+      if(g_aktStufe > g_stufenN)   g_aktStufe = g_stufenN;
+     }
+
+   //--- Durchgang abschliessen und die eingestellte Aktion ausfuehren.
+   void BeendeDurchgang()
+     {
+      g_durchgAbg++;
+      Log.Schreib(StringConcatenate("Durchgang ", IntegerToString(g_durchgang),
+                  " beendet. Ergebnis ", DoubleToString(g_zyklusPL, 2),
+                  " | gesamt ", DoubleToString(g_gesamtPL, 2),
+                  " | abgeschlossene Durchgaenge ", IntegerToString(g_durchgAbg)));
+
+      g_durchgang++;
+      g_aktStufe   = 1;
+      g_defizit    = 0.0;
+      g_zyklusPL   = 0.0;
+      g_verlusteSerie = 0;
+      g_zyklusHatteVerlust = false;
+      g_zyklusTrades = 0;
+
+      ZyklusEndeAnwenden();
+     }
+
+   //--- Der Durchgang ist gelaufen, es haengt aber noch ein Rest im
+   //--- Markt. Der wird zum Freilaeufer: er zaehlt weiter in Gesamt und
+   //--- Statistik, blockiert aber weder den naechsten Durchgang noch
+   //--- verfaelscht er dessen Defizit.
+   //--- Wieviele Freilaeufer stehen schon offen?
+   int FreilaeuferAnzahl()
+     {
+      int k = 0;
+      for(int i = 0; i < g_offeneAnz; i++)
+         if(IstFreilaeufer(g_offeneTickets[i])) k++;
+      return k;
+     }
+   //--- Den aeltesten Freilaeufer finden (kleinste Eroeffnungszeit).
+   int AeltesterFreilaeufer()
+     {
+      int      best = 0;
+      datetime alt  = 0;
+      for(int i = 0; i < g_offeneAnz; i++)
+        {
+         int tk = g_offeneTickets[i];
+         if(!IstFreilaeufer(tk)) continue;
+         if(!OrderSelect(tk, SELECT_BY_TICKET)) continue;
+         if(alt == 0 || OrderOpenTime() < alt) { alt = OrderOpenTime(); best = tk; }
+        }
+      return best;
+     }
+   int GibRestFrei()
+     {
+      int k = 0;
+      for(int i = 0; i < g_offeneAnz; i++)
+        {
+         int tk = g_offeneTickets[i];
+         if(IstFreilaeufer(tk)) continue;
+
+         //--- Obergrenze: jeder Durchgang kann einen Freilaeufer
+         //--- hinterlassen. Ohne Grenze summiert sich das Risiko still.
+         if(Freilaeufer_MaxOffen > 0 && FreilaeuferAnzahl() >= Freilaeufer_MaxOffen)
+           {
+            if(!Freilaeufer_AeltestenSchliessen)
+              {
+               Log.Schreib(StringConcatenate("Grenze von ",
+                           IntegerToString(Freilaeufer_MaxOffen),
+                           " Freilaeufern erreicht - T", IntegerToString(tk),
+                           " bleibt Teil der Leiter"));
+               continue;
+              }
+            int weg = AeltesterFreilaeufer();
+            if(weg > 0 && OrderSelect(weg, SELECT_BY_TICKET))
+              {
+               Log.Schreib(StringConcatenate("Grenze von ",
+                           IntegerToString(Freilaeufer_MaxOffen),
+                           " Freilaeufern erreicht - aeltester T",
+                           IntegerToString(weg), " wird geschlossen"));
+               Handel.Schliesse(weg, OrderLots());
+              }
+           }
+
+         MarkiereFreilaeufer(tk);
+         k++;
+         if(OrderSelect(tk, SELECT_BY_TICKET))
+            Log.Schreib(StringConcatenate("T", IntegerToString(tk),
+                        " laeuft als FREILAEUFER weiter | Stufe ",
+                        IntegerToString(TicketStufe(tk)), " | ",
+                        DoubleToString(OrderLots(), 2),
+                        " Lot - der Durchgang ist bereits gedeckt"));
+        }
+      return k;
+     }
+
+   //--- Die fuenf Aktionen am Zyklus-Ende.
+   void ZyklusEndeAnwenden()
+     {
+      switch(ZyklusEnde)
+        {
+         case CE_NEUE_RUNDE:
+            //--- Nichts weiter zu tun, es geht direkt weiter.
+            break;
+
+         case CE_PAUSE:
+            SetzePause("Zyklus-Ende Aktion 2: Pause");
+            break;
+
+         case CE_STOP_RUNDEN:
+            if(g_durchgAbg >= MaxDurchgaenge)
+               SetzePause(StringConcatenate("Zyklus-Ende Aktion 3: ",
+                          IntegerToString(g_durchgAbg), " Durchgaenge erreicht"));
+            break;
+
+         case CE_STOP_GESAMT:
+           {
+            double grenze = (StopGesamtArt == UNIT_PROZENT
+                             ? g_startBalance * StopGesamtWert / 100.0
+                             : StopGesamtWert);
+            if(g_gesamtPL >= grenze)
+               SetzePause(StringConcatenate("Zyklus-Ende Aktion 4: Gesamtprofit ",
+                          DoubleToString(g_gesamtPL, 2), " erreicht"));
+            break;
+           }
+
+         case CE_STOP_TAG:
+           {
+            double grenze = (StopTagArt == UNIT_PROZENT
+                             ? g_startBalance * StopTagWert / 100.0
+                             : StopTagWert);
+            if(g_tagPL >= grenze)
+               SetzePause(StringConcatenate("Zyklus-Ende Aktion 5: Tagesprofit ",
+                          DoubleToString(g_tagPL, 2), " erreicht"));
+            break;
+           }
+        }
+     }
+
+   void SetzePause(string grund)
+     {
+      g_pause      = true;
+      g_pauseGrund = grund;
+      Log.Schreib("PAUSE: " + grund);
+      g_hinweis      = grund;
+      g_hinweisFarbe = Farbe_Warnung;
+     }
+  };
+CLeiterMaschine Maschine;
+
+//==================================================================
+//  MODUL: WAECHTER
+//  Erkennt geschlossene Trades, fuehrt den Profit-Waechter aus und
+//  ueberwacht die Schutzgrenzen.
+//==================================================================
+
+//--- Merkliste der zuletzt gesehenen offenen Tickets.
+int  g_bekannt[64];
+int  g_bekanntAnz = 0;
+
+class CWaechter
+  {
+public:
+   //--- War dieses Ticket beim letzten Durchlauf schon offen?
+   bool WarBekannt(int ticket)
+     {
+      for(int i = 0; i < g_bekanntAnz; i++)
+         if(g_bekannt[i] == ticket) return true;
+      return false;
+     }
+   //--- Ist dieses Ticket jetzt noch offen?
+   bool IstOffen(int ticket)
+     {
+      for(int i = 0; i < g_offeneAnz; i++)
+         if(g_offeneTickets[i] == ticket) return true;
+      return false;
+     }
+
+   //--- Neue Tickets uebernehmen. Das trifft auch den Rest, den MT4
+   //--- nach einem Teil-Schluss unter neuer Nummer weiterfuehrt.
+   void UebernimmNeue()
+     {
+      for(int i = 0; i < g_offeneAnz; i++)
+        {
+         int tk = g_offeneTickets[i];
+         if(Maschine.TicketStufe(tk) > 0) continue;     // schon erfasst
+
+         if(!OrderSelect(tk, SELECT_BY_TICKET)) continue;
+         double lots = OrderLots();
+
+         //--- Rest aus einem Teil-Schluss? Dann traegt der Kommentar
+         //--- "from #<alte Nummer>". Sollrisiko anteilig uebernehmen.
+         int    stufe = g_aktStufe;
+         double soll  = Leiter.Betrag(g_aktStufe);
+         string kom   = OrderComment();
+         int    pos   = StringFind(kom, "from #");
+         if(pos >= 0)
+           {
+            int alt = (int)StringToInteger(StringSubstr(kom, pos + 6));
+            if(alt > 0 && Maschine.TicketStufe(alt) > 0)
+              {
+               stufe = Maschine.TicketStufe(alt);
+               double l0 = Maschine.TicketLots0(alt);
+               double s0 = Maschine.TicketSoll(alt);
+               soll = (l0 > 0.0 ? s0 * lots / l0 : s0);
+              }
+            //--- War der Vorgaenger schon ein Freilaeufer, bleibt es der Rest.
+            if(alt > 0 && Maschine.IstFreilaeufer(alt)) Maschine.MarkiereFreilaeufer(tk);
+           }
+         Maschine.MerkeTicket(tk, stufe, soll, lots);
+         Log.Detail(StringConcatenate("Ticket ", IntegerToString(tk),
+                    " uebernommen, Stufe ", IntegerToString(stufe),
+                    ", Soll ", DoubleToString(soll, 2),
+                    (Maschine.IstFreilaeufer(tk) ? " [FREILAEUFER]" : "")));
+        }
+     }
+
+   //--- Verschwundene Tickets in der Historie nachschlagen und buchen.
+   //--- Gibt true zurueck, wenn mindestens einer verbucht wurde.
+   bool PruefeGeschlossene(bool &warGewinn)
+     {
+      bool etwas = false;       // mindestens ein LEITER-Trade verbucht
+      warGewinn  = false;
+      double summe = 0.0;
+
+      for(int i = 0; i < g_bekanntAnz; i++)
+        {
+         int tk = g_bekannt[i];
+         if(IstOffen(tk)) continue;
+
+         if(!OrderSelect(tk, SELECT_BY_TICKET, MODE_HISTORY)) continue;
+         if(OrderCloseTime() == 0) continue;             // noch nicht wirklich zu
+
+         double pl = OrderProfit() + OrderCommission() + OrderSwap();
+         int    st = Maschine.TicketStufe(tk);
+         if(st <= 0) st = g_aktStufe;
+         double soll = Maschine.TicketSoll(tk);
+         int    dg   = Maschine.TicketDurchgang(tk);
+         bool   frei = Maschine.IstFreilaeufer(tk);
+
+         Maschine.VerbucheErgebnis(pl, frei);
+         Stats.Merke(tk, st, dg, OrderType(), OrderLots(), soll, pl,
+                     OrderOpenTime(), OrderCloseTime());
+
+         if(frei)
+           {
+            Log.Schreib(StringConcatenate(
+               "FREILAEUFER ZU T", IntegerToString(tk),
+               " | Lots ", DoubleToString(OrderLots(), 2),
+               " | Ergebnis ", DoubleToString(pl, 2),
+               " | zaehlt nur in Gesamt (", DoubleToString(g_gesamtPL, 2), ")"));
+           }
+         else
+           {
+            //--- Nur echte Leiter-Trades fuellen die Soll/Ist-Anzeige.
+            g_letztTicket = tk;
+            g_letzteStufe = st;
+            g_letztLots   = OrderLots();
+            g_letztSoll   = soll;
+            g_letztIst    = pl;
+
+            Log.Schreib(StringConcatenate(
+               "GESCHLOSSEN T", IntegerToString(tk),
+               " | Stufe ", IntegerToString(st),
+               " | Lots ", DoubleToString(OrderLots(), 2),
+               " | Soll ", DoubleToString(-soll, 2),
+               " | Ist ", DoubleToString(pl, 2),
+               " | Abweichung ", DoubleToString(pl + soll, 2),
+               " | Defizit ", DoubleToString(g_defizit, 2)));
+
+            summe += pl;
+            etwas  = true;
+           }
+
+         Maschine.VergissTicket(tk);
+        }
+
+      if(etwas) warGewinn = (summe >= 0.0);
+      return etwas;
+     }
+
+   //--- Merkliste auffrischen.
+   void MerkeStand()
+     {
+      g_bekanntAnz = 0;
+      for(int i = 0; i < g_offeneAnz && i < 64; i++)
+        {
+         g_bekannt[g_bekanntAnz] = g_offeneTickets[i];
+         g_bekanntAnz++;
+        }
+     }
+
+   //--- PROFIT-WAECHTER. Laeuft nur, solange etwas offen ist.
+   void Profitwaechter()
+     {
+      if(g_offeneAnz <= 0) return;
+      if(TPModus == TPM_NUR_TP) return;
+
+      //--- NUR die Leiter zaehlt. Ein Freilaeufer darf das Ergebnis des
+      //--- naechsten Durchgangs nicht verfaelschen.
+      double floating = Handel.FloatingPL_Leiter();
+
+      //--- Modus 5 zaehlt das Gesamtergebnis, nicht das Defizit. Hier
+      //--- zaehlen ALLE offenen Positionen mit, auch die Freilaeufer -
+      //--- es geht ja um den Stand des ganzen Kontos.
+      if(TPModus == TPM_GESAMTZIEL)
+        {
+         double zielG = (GesamtZielArt == UNIT_PROZENT
+                         ? g_startBalance * GesamtZielWert / 100.0
+                         : GesamtZielWert);
+         double alles = Handel.FloatingPL();
+         if(zielG > 0.0 && (g_gesamtPL + alles) >= zielG)
+           {
+            Log.Schreib(StringConcatenate("Waechter Modus 5: Gesamtziel ",
+                        DoubleToString(zielG, 2), " erreicht (",
+                        DoubleToString(g_gesamtPL + alles, 2), ") - alles zu"));
+            Handel.SchliesseAlle("Gesamtziel");
+           }
+         return;
+        }
+
+      //--- Die Modi 1 bis 3 arbeiten nur auf der Leiter und brauchen
+      //--- ein offenes Defizit.
+      if(Handel.LeiterAnzahl() <= 0) return;
+      if(g_defizit <= 0.0) return;
+
+      double ziel = Maschine.ZielBetrag();
+      if(ziel <= 0.0 || floating < ziel) return;
+
+      //--- MODUS 1 - wie der Manager: alles zu, Durchgang fertig.
+      if(TPModus == TPM_ALLES_DECK)
+        {
+         Log.Schreib(StringConcatenate("Waechter Modus 1: Defizit ",
+                     DoubleToString(g_defizit, 2), " + Puffer = Ziel ",
+                     DoubleToString(ziel, 2), " erreicht bei ",
+                     DoubleToString(floating, 2), " - alles zu"));
+         SchliesseLeiter();
+         return;
+        }
+
+      //--- Modus 2 und 3: nur so viel schliessen, wie zur Deckung noetig.
+      double anteil = ziel / floating;               // 0 .. 1
+      if(anteil > 1.0) anteil = 1.0;
+
+      if(TPModus == TPM_TEIL_CAP)
+        {
+         double deckel = TeilMaxProzent / 100.0;
+         if(deckel <= 0.0) return;
+         if(anteil > deckel) anteil = deckel;        // spaeter erneut versuchen
+        }
+
+      TeilSchluss(anteil, ziel, floating);
+     }
+
+   //--- Alle Leiter-Positionen schliessen (Freilaeufer bleiben unberuehrt).
+   void SchliesseLeiter()
+     {
+      for(int i = g_offeneAnz - 1; i >= 0; i--)
+        {
+         int tk = g_offeneTickets[i];
+         if(Maschine.IstFreilaeufer(tk)) continue;
+         if(!OrderSelect(tk, SELECT_BY_TICKET)) continue;
+         if(OrderCloseTime() != 0) continue;
+         Handel.Schliesse(tk, OrderLots());
+        }
+     }
+
+   //--- Anteilig ueber die Leiter-Positionen schliessen.
+   //--- Ist Waechter_ZyklusEndeBeiZiel an, gilt der Durchgang danach als
+   //--- beendet - auch wenn nur ein Teil geschlossen wurde. Der Rest
+   //--- laeuft dann als Freilaeufer weiter und zaehlt nicht mehr mit.
+   void TeilSchluss(double anteil, double ziel, double floating)
+     {
+      if(anteil <= 0.0) return;
+      bool etwasGeschlossen = false;
+
+      for(int i = g_offeneAnz - 1; i >= 0; i--)
+        {
+         int tk = g_offeneTickets[i];
+         if(Maschine.IstFreilaeufer(tk)) continue;
+         if(!OrderSelect(tk, SELECT_BY_TICKET)) continue;
+         if(OrderCloseTime() != 0) continue;
+
+         //--- Lots VOR dem Schliessen merken: danach zeigt der
+         //--- Auswahl-Kontext nicht mehr sicher auf dieses Ticket.
+         double vollLots = OrderLots();
+         double teil = Sym.NormLot(vollLots * anteil);
+         bool   ganz = false;
+         if(teil <= 0.0)
+           {
+            //--- Zu klein zum Teilen. Bei voller Deckung ganz schliessen.
+            if(anteil >= 0.999) { teil = vollLots; ganz = true; }
+            else continue;
+           }
+         if(teil >= vollLots) ganz = true;
+
+         if(Handel.Schliesse(tk, teil))
+           {
+            etwasGeschlossen = true;
+            Log.Schreib(StringConcatenate("Waechter Modus ", IntegerToString((int)TPModus),
+                        ": Teil-Schluss ", DoubleToString(teil, 2), " von ",
+                        DoubleToString(vollLots, 2), " Lot | T", IntegerToString(tk),
+                        " | Ziel ", DoubleToString(ziel, 2),
+                        " | schwebend ", DoubleToString(floating, 2),
+                        (ganz ? " | Position ganz zu" : " | Rest laeuft weiter")));
+           }
+        }
+
+      //--- Ob der Durchgang damit zu Ende ist, entscheidet NICHT dieser
+      //--- Schluss, sondern die Defizit-Buchhaltung im naechsten Takt.
+      //--- Bei Modus 3 (gedeckelt) reicht ein Teil-Schluss oft nicht aus -
+      //--- dann laeuft der Waechter einfach weiter, bis es passt.
+      if(etwasGeschlossen) Log.Detail("Teil-Schluss durch, Buchung folgt im naechsten Takt");
+     }
+
+   //--- Notbremse, wenn der Kurs den Stop ueberspringt (Gap, Spike).
+   void OvershootSchutz()
+     {
+      if(!Overshoot_An || g_offeneAnz <= 0) return;
+
+      for(int i = 0; i < g_offeneAnz; i++)
+        {
+         int tk = g_offeneTickets[i];
+         if(!OrderSelect(tk, SELECT_BY_TICKET)) continue;
+         if(OrderStopLoss() == 0.0) continue;
+
+         double open  = OrderOpenPrice();
+         double sl    = OrderStopLoss();
+         double dist  = MathAbs(open - sl);
+         if(dist <= 0.0) continue;
+
+         double grenze = dist * Overshoot_ATR_Mult;
+         double kurs   = (OrderType() == OP_BUY ? MarketInfo(g_sym, MODE_BID)
+                                                : MarketInfo(g_sym, MODE_ASK));
+         double weg    = (OrderType() == OP_BUY ? (open - kurs) : (kurs - open));
+
+         if(weg > grenze)
+           {
+            Log.Schreib(StringConcatenate("OVERSHOOT: T", IntegerToString(tk),
+                        " liegt ", DoubleToString(weg / Sym.PipSize(), 1),
+                        " Pips gegen den Einstieg (Grenze ",
+                        DoubleToString(grenze / Sym.PipSize(), 1),
+                        ") - Zwangsschluss"));
+            Handel.Schliesse(tk, OrderLots());
+           }
+        }
+     }
+
+   //--- Kapital-Stop und Tagesverlust.
+   void SchutzGrenzen()
+     {
+      if(g_pause) return;
+
+      if(Schutz_KapitalStop_An)
+        {
+         double grenze = Leiter.StopLossNiveau();
+         if(grenze > 0.0 && AccountEquity() <= grenze)
+           {
+            Handel.SchliesseAlle("Kapital-Stop");
+            Maschine.SetzePause(StringConcatenate("Kapital-Stop: Equity ",
+                                DoubleToString(AccountEquity(), 2), " unter ",
+                                DoubleToString(grenze, 2)));
+            return;
+           }
+        }
+
+      if(Schutz_TagesVerlust_An)
+        {
+         double grenze = (Schutz_TagesVerlust_Art == UNIT_PROZENT
+                          ? g_startBalance * Schutz_TagesVerlust_Wert / 100.0
+                          : Schutz_TagesVerlust_Wert);
+         if(grenze > 0.0 && g_tagPL <= -grenze)
+           {
+            Handel.SchliesseAlle("Tagesverlust-Grenze");
+            Maschine.SetzePause(StringConcatenate("Tagesverlust ",
+                                DoubleToString(g_tagPL, 2), " erreicht"));
+           }
+        }
+     }
+
+   //--- Tageswechsel: Tageszaehler zuruecksetzen.
+   void PruefeTagesWechsel()
+     {
+      datetime heute = iTime(g_sym, PERIOD_D1, 0);
+      if(heute == 0) heute = TimeCurrent() - (TimeCurrent() % 86400);
+      if(g_tagStempel == heute) return;
+
+      if(g_tagStempel != 0)
+        {
+         Log.Schreib(StringConcatenate("Neuer Handelstag. Ergebnis gestern: ",
+                     DoubleToString(g_tagPL, 2)));
+         //--- Eine Pause, die nur am Tagesverlust hing, wird aufgehoben.
+         if(g_pause && StringFind(g_pauseGrund, "Tagesverlust") >= 0)
+           {
+            g_pause = false;
+            g_pauseGrund = "";
+            Log.Schreib("Tages-Pause aufgehoben");
+           }
+        }
+      g_tagStempel = heute;
+      g_tagPL      = 0.0;
+     }
+  };
+CWaechter Waechter;
+
+//==================================================================
+//  EINSTIEG AUSLOESEN
+//==================================================================
+
+//--- Prueft alles, was gegen einen Einstieg spricht.
+bool DarfEinsteigen(string &grund)
+  {
+   grund = "";
+   if(!g_initOK)                      { grund = "EA nicht bereit";            return false; }
+   if(g_pause)                        { grund = "EA pausiert: " + g_pauseGrund; return false; }
+   if(!IsTradeAllowed())              { grund = "Handel im Terminal gesperrt"; return false; }
+   if(IsTradeContextBusy())           { grund = "Handelskanal belegt";         return false; }
+   if(Handel.LeiterAnzahl() > 0)      { grund = "es laeuft bereits eine Leiter-Position"; return false; }
+
+   double spGrenze = Sym.SpreadGrenze();
+   if(spGrenze > 0.0 && (double)Sym.Spread() > spGrenze)
+     {
+      grund = StringConcatenate("Spread ", IntegerToString(Sym.Spread()),
+              " ueber Grenze ", DoubleToString(spGrenze, 0),
+              " (", Sym.SpreadPresetText(), ")");
+      return false;
+     }
+   if(Leiter.Betrag(g_aktStufe) <= 0.0)
+     {
+      grund = StringConcatenate("Stufe ", IntegerToString(g_aktStufe), " hat keinen Betrag");
+      return false;
+     }
+   return true;
+  }
+
+//--- Einen Trade der aktuellen Stufe eroeffnen.
+bool OeffneStufe(int typ)
+  {
+   string grund;
+   if(!DarfEinsteigen(grund))
+     {
+      g_hinweis      = grund;
+      g_hinweisFarbe = Farbe_Warnung;
+      Log.Schreib("Einstieg abgelehnt: " + grund);
+      return false;
+     }
+
+   double betrag = Leiter.Betrag(g_aktStufe);
+   double slDist = Markt.SL_Distanz(typ);
+   if(slDist <= 0.0)
+     {
+      g_hinweis      = "SL-Abstand ist 0 - ATR pruefen";
+      g_hinweisFarbe = Farbe_Minus;
+      Log.Schreib(g_hinweis);
+      return false;
+     }
+
+   string meldung;
+   double lots = Markt.BerechneLot(betrag, slDist, meldung);
+   if(meldung != "") Log.Schreib("Lot-Hinweis: " + meldung);
+
+   if(lots <= 0.0)
+     {
+      g_hinweis      = (meldung != "" ? meldung : "Lot konnte nicht bestimmt werden");
+      g_hinweisFarbe = Farbe_Minus;
+      return false;
+     }
+
+   double tpDist = Markt.TP_Distanz(slDist);
+   int ticket = Handel.Eroeffne(typ, lots, slDist, tpDist, g_aktStufe);
+   if(ticket <= 0)
+     {
+      g_hinweis      = "Order wurde vom Broker abgelehnt";
+      g_hinweisFarbe = Farbe_Minus;
+      return false;
+     }
+
+   Maschine.MerkeTicket(ticket, g_aktStufe, betrag, lots);
+   g_letzteStufe = g_aktStufe;
+
+   Log.Schreib(StringConcatenate(
+      "EROEFFNET T", IntegerToString(ticket),
+      " | ", (typ == OP_BUY ? "BUY" : "SELL"),
+      " | Stufe ", IntegerToString(g_aktStufe), "/", IntegerToString(g_stufenN),
+      " | Durchgang ", IntegerToString(g_durchgang),
+      " | Risiko ", DoubleToString(betrag, 2),
+      " | Lots ", DoubleToString(lots, 2),
+      " | SL ", DoubleToString(slDist / Sym.PipSize(), 1), "P",
+      " | TP ", DoubleToString(tpDist / Sym.PipSize(), 1), "P",
+      " | Defizit ", DoubleToString(g_defizit, 2)));
+
+   g_hinweis      = StringConcatenate("Stufe ", IntegerToString(g_aktStufe),
+                                      " eroeffnet, ", DoubleToString(lots, 2), " Lot");
+   g_hinweisFarbe = Farbe_Plus;
+   Zustand.Speichere();
+   return true;
+  }
+
+//==================================================================
+//  MODUL: DASHBOARD
+//  Layout nach dem Vorbild -SL+TP-Manager-EA-V.241-:
+//  links oben, schwarz, 470 x 685 Bildpunkte ab 20/20.
+//  Jede Auswahl steht MIT IHRER NUMMER im Panel, damit ohne Blick
+//  in die Einstellungen ablesbar ist, was gerade gilt.
+//==================================================================
+class CDashboard
+  {
+private:
+   int m_stufenZeilen;   // wieviele Knopfreihen die Leiter braucht
+
+   int X()  { return Dashboard_X; }
+   int LH() { return (Dashboard_Zeile > 0 ? Dashboard_Zeile : 15); }
+   int Y(int zeile) { return Dashboard_Y + zeile * LH(); }
+
+   //--- Ein Textfeld anlegen oder auffrischen.
+   void Lab(string name, int x, int y, string text, color farbe, int groesse = 0)
+     {
+      string n = WW_PRE + name;
+      if(ObjectFind(0, n) < 0)
+        {
+         ObjectCreate(0, n, OBJ_LABEL, 0, 0, 0);
+         ObjectSetInteger(0, n, OBJPROP_CORNER,     CORNER_LEFT_UPPER);
+         ObjectSetInteger(0, n, OBJPROP_SELECTABLE, false);
+         ObjectSetInteger(0, n, OBJPROP_HIDDEN,     true);
+         ObjectSetInteger(0, n, OBJPROP_BACK,       false);
+        }
+      ObjectSetInteger(0, n, OBJPROP_XDISTANCE, x);
+      ObjectSetInteger(0, n, OBJPROP_YDISTANCE, y);
+      ObjectSetInteger(0, n, OBJPROP_COLOR,     farbe);
+      ObjectSetInteger(0, n, OBJPROP_FONTSIZE,  (groesse > 0 ? groesse : Dashboard_Groesse));
+      ObjectSetString (0, n, OBJPROP_FONT,      Dashboard_Schrift);
+      ObjectSetString (0, n, OBJPROP_TEXT,      text);
+     }
+
+   //--- Ein Knopf.
+   void Btn(string name, int x, int y, int b, int h, string text,
+            color hg, color schrift)
+     {
+      string n = WW_PRE + name;
+      if(ObjectFind(0, n) < 0)
+        {
+         ObjectCreate(0, n, OBJ_BUTTON, 0, 0, 0);
+         ObjectSetInteger(0, n, OBJPROP_CORNER,     CORNER_LEFT_UPPER);
+         ObjectSetInteger(0, n, OBJPROP_SELECTABLE, false);
+         ObjectSetInteger(0, n, OBJPROP_HIDDEN,     true);
+        }
+      ObjectSetInteger(0, n, OBJPROP_XDISTANCE,   x);
+      ObjectSetInteger(0, n, OBJPROP_YDISTANCE,   y);
+      ObjectSetInteger(0, n, OBJPROP_XSIZE,       b);
+      ObjectSetInteger(0, n, OBJPROP_YSIZE,       h);
+      ObjectSetInteger(0, n, OBJPROP_BGCOLOR,     hg);
+      ObjectSetInteger(0, n, OBJPROP_COLOR,       schrift);
+      ObjectSetInteger(0, n, OBJPROP_BORDER_COLOR, Dashboard_Rahmen);
+      ObjectSetInteger(0, n, OBJPROP_FONTSIZE,    Dashboard_Groesse);
+      ObjectSetInteger(0, n, OBJPROP_STATE,       false);
+      ObjectSetString (0, n, OBJPROP_FONT,        Dashboard_Schrift);
+      ObjectSetString (0, n, OBJPROP_TEXT,        text);
+     }
+
+   //--- Trennlinie aus Strichen, wie im Manager.
+   void Sep(string name, int zeile, string text = "")
+     {
+      string s = "";
+      if(text == "")
+         s = "----------------------------------------------------------";
+      else
+        {
+         s = "---- " + text + " ";
+         while(StringLen(s) < 58) s = s + "-";
+        }
+      Lab(name, X(), Y(zeile), s, Farbe_Trenner);
+     }
+
+   //--- Zwei Beschriftung/Wert-Paare in einer Zeile.
+   void Paar(string n1, string lab1, string wert1, color f1,
+             string n2, string lab2, string wert2, color f2, int zeile)
+     {
+      int y = Y(zeile);
+      Lab(n1 + "L", X(),                      y, lab1,  Farbe_Label);
+      Lab(n1 + "V", X() + Dashboard_WertX,    y, wert1, f1);
+      if(lab2 != "")
+        {
+         Lab(n2 + "L", X() + Dashboard_Spalte2X, y, lab2,  Farbe_Label);
+         Lab(n2 + "V", X() + Dashboard_Wert2X,   y, wert2, f2);
+        }
+     }
+
+   //--- Geldbetrag mit Vorzeichen und passender Farbe.
+   color GeldFarbe(double v)
+     {
+      if(v > 0.0) return Farbe_Plus;
+      if(v < 0.0) return Farbe_Minus;
+      return Farbe_Wert;
+     }
+   //--- Betrag mit Nachsatz, im Stil des Managers:  5.01-$
+   string Geld(double v)
+     {
+      string t = DoubleToString(v, 2);
+      if(!Zeige_Einheit) return t;
+      string e = Einheit_Geld;
+      if(e == "") e = "-" + AccountCurrency();
+      return t + e;
+     }
+   //--- Prozentwert mit Nachsatz:  0.046-%
+   string Proz(double v, int dez = 2)
+     {
+      string t = DoubleToString(v, dez);
+      if(!Zeige_Einheit) return t;
+      return t + Einheit_Prozent;
+     }
+   //--- Pip-Wert mit Nachsatz:  24.8-P
+   string Pips(double v, int dez = 1)
+     {
+      string t = DoubleToString(v, dez);
+      if(!Zeige_Einheit) return t;
+      return t + Einheit_Pips;
+     }
+
+   //--- Klartexte der Auswahllisten, immer MIT Nummer.
+   string TxtHandel()
+     {
+      if(HandelsModus == TM_MANUELL) return "1 - MANUELL";
+      return "2 - AUTOMATIK";
+     }
+   string TxtAuto()
+     {
+      switch(AutoModus)
+        {
+         case AM_RESET_WIN: return "1 - Reset nach Gewinn";
+         case AM_DURCHLAUF: return "2 - Durchlauf 1..N";
+         case AM_AUSGLEICH: return "3 - Ausgleich";
+         case AM_ANTI:      return "4 - Anti-Martingale";
+         case AM_FEST:      return "5 - feste Stufe";
+        }
+      return "?";
+     }
+   string TxtTP()
+     {
+      switch(TPModus)
+        {
+         case TPM_ALLES_DECK: return "1 - alles zu (Manager)";
+         case TPM_TEIL_DECK:  return "2 - Teil, Rest laeuft";
+         case TPM_TEIL_CAP:   return StringConcatenate("3 - Teil max ",
+                                     DoubleToString(TeilMaxProzent, 0), "%, Rest laeuft");
+         case TPM_NUR_TP:     return "4 - nur fester TP";
+         case TPM_GESAMTZIEL: return "5 - Gesamtziel";
+        }
+      return "?";
+     }
+   //--- "1 (St.5)" bzw. "2 (St.5,St.7)" - so ist sichtbar, welche Stufe
+   //--- noch im Markt haengt, obwohl die Leiter schon wieder bei 1 steht.
+   //--- "12-P / 330" - aktueller Spread und die geltende Grenze.
+   string TxtSpread()
+     {
+      string t = IntegerToString(Sym.Spread());
+      if(Zeige_Einheit) t = t + Einheit_Pips;
+      double g = Sym.SpreadGrenze();
+      if(g <= 0.0) return t + " / frei";
+      return t + " / " + DoubleToString(g, 0);
+     }
+   color SpreadFarbe()
+     {
+      double g = Sym.SpreadGrenze();
+      if(g > 0.0 && (double)Sym.Spread() > g) return Farbe_Minus;
+      return Farbe_Wert;
+     }
+   string TxtFreilaeufer()
+     {
+      int anz = 0;
+      string stufen = "";
+      for(int i = 0; i < g_offeneAnz; i++)
+        {
+         int tk = g_offeneTickets[i];
+         if(!Maschine.IstFreilaeufer(tk)) continue;
+         anz++;
+         if(stufen != "") stufen = stufen + ",";
+         stufen = stufen + "St." + IntegerToString(Maschine.TicketStufe(tk));
+        }
+      if(anz <= 0) return "0";
+      return StringConcatenate(IntegerToString(anz), " (", stufen, ")");
+     }
+   string TxtPuffer()
+     {
+      switch(PufferArt)
+        {
+         case PUF_BETRAG:  return "1 - " + DoubleToString(PufferWert, 2);
+         case PUF_PROZENT: return "2 - " + Proz(PufferWert, 1);
+         case PUF_ZIEL:    return "3 - Ziel " + DoubleToString(Leiter.Zielgewinn(), 2);
+        }
+      return "?";
+     }
+   string TxtZyklus()
+     {
+      switch(ZyklusEnde)
+        {
+         case CE_NEUE_RUNDE:  return "1 - neue Runde";
+         case CE_PAUSE:       return "2 - Pause";
+         case CE_STOP_RUNDEN: return StringConcatenate("3 - Stopp nach ",
+                                     IntegerToString(MaxDurchgaenge));
+         case CE_STOP_GESAMT: return StringConcatenate("4 - Stopp bei ",
+                                     DoubleToString(StopGesamtWert, 0));
+         case CE_STOP_TAG:    return StringConcatenate("5 - Tag bei ",
+                                     DoubleToString(StopTagWert, 0));
+        }
+      return "?";
+     }
+   string TxtMinLot()
+     {
+      switch(MinLotRegel)
+        {
+         case ML_BLOCK:   return "1 - blockieren";
+         case ML_WARN:    return "2 - warnen";
+         case ML_AUF:     return "3 - aufrunden";
+         case ML_AB:      return "4 - abrunden";
+         case ML_SL_WEIT: return "5 - SL weiten";
+        }
+      return "?";
+     }
+   string TxtLeiterQuelle()
+     {
+      switch(LeiterQuelle)
+        {
+         case LAD_KAPITAL: return "1 - aus Kapital";
+         case LAD_START:   return "2 - aus Startbetrag";
+         case LAD_MANUELL: return "3 - manuell";
+        }
+      return "?";
+     }
+   string TxtTF(int minuten)
+     {
+      switch(minuten)
+        {
+         case 1:    return "M1";
+         case 5:    return "M5";
+         case 15:   return "M15";
+         case 30:   return "M30";
+         case 60:   return "H1";
+         case 240:  return "H4";
+         case 1440: return "D1";
+        }
+      return IntegerToString(minuten) + "m";
+     }
+
+public:
+   //--- Wieviele Knopfreihen braucht die Leiter?
+   int StufenZeilen()
+     {
+      int sp = KnopfSpalten();
+      return (g_stufenN + sp - 1) / sp;
+     }
+
+   //--- Panel einmal aufbauen.
+   void Baue()
+     {
+      if(!Dashboard_An) return;
+
+      //--- Hintergrund
+      string bg = WW_PRE + "BG";
+      if(ObjectFind(0, bg) < 0) ObjectCreate(0, bg, OBJ_RECTANGLE_LABEL, 0, 0, 0);
+      ObjectSetInteger(0, bg, OBJPROP_CORNER,      CORNER_LEFT_UPPER);
+      ObjectSetInteger(0, bg, OBJPROP_XDISTANCE,   Dashboard_X - 6);
+      ObjectSetInteger(0, bg, OBJPROP_YDISTANCE,   Dashboard_Y - 4);
+      ObjectSetInteger(0, bg, OBJPROP_XSIZE,       Dashboard_Breite);
+      ObjectSetInteger(0, bg, OBJPROP_YSIZE,       PanelHoehe());
+      ObjectSetInteger(0, bg, OBJPROP_BGCOLOR,     Dashboard_BG);
+      ObjectSetInteger(0, bg, OBJPROP_BORDER_TYPE, BORDER_FLAT);
+      ObjectSetInteger(0, bg, OBJPROP_COLOR,       Dashboard_Rahmen);
+      ObjectSetInteger(0, bg, OBJPROP_WIDTH,       1);
+      ObjectSetInteger(0, bg, OBJPROP_BACK,        false);
+      ObjectSetInteger(0, bg, OBJPROP_SELECTABLE,  false);
+      ObjectSetInteger(0, bg, OBJPROP_HIDDEN,      true);
+
+      m_stufenZeilen = StufenZeilen();
+      BaueKnoepfe();
+      Zeichne();
+     }
+
+   //--- Stufen- und Aktionsknoepfe anlegen.
+   void BaueKnoepfe()
+     {
+      int bw = KnopfBreite();
+      int bh = KnopfH();
+      int lu = KnopfLuecke();
+      int sp = KnopfSpalten();
+      int y0 = Y(ZeileStufenStart()) - 3;
+
+      for(int i = 1; i <= WW_MAX_STUFEN; i++)
+        {
+         string n = "ST" + IntegerToString(i);
+         if(i > g_stufenN) { ObjectDelete(0, WW_PRE + n); continue; }
+
+         int reihe = (i - 1) / sp;
+         int spalte= (i - 1) % sp;
+         int x = X() + spalte * (bw + lu);
+         int y = y0 + reihe * (bh + lu);
+
+         color hg = (i == g_aktStufe ? Farbe_StufeAn : Farbe_StufeAus);
+         if(HandelsModus == TM_AUTO) hg = Farbe_Gesperrt;
+
+         Btn(n, x, y, bw, bh,
+             StringConcatenate(IntegerToString(i), ": ",
+                               DoubleToString(Leiter.Betrag(i), 2)),
+             hg, Farbe_Wert);
+        }
+
+      //--- Aktionsreihe ganz unten
+      int za = ZeileAktionen();
+      int ya = Y(za) - 3;
+      bool frei = (HandelsModus == TM_MANUELL && !g_pause);
+
+      Btn("BUY",   X() + 0 * (bw + lu), ya, bw, bh, "BUY",
+          (frei ? Farbe_Buy : Farbe_Gesperrt), clrWhite);
+      Btn("SELL",  X() + 1 * (bw + lu), ya, bw, bh, "SELL",
+          (frei ? Farbe_Sell : Farbe_Gesperrt), clrWhite);
+      Btn("MODE",  X() + 2 * (bw + lu), ya, bw, bh,
+          (HandelsModus == TM_MANUELL ? "MAN" : "AUTO"),
+          C'60,60,60', clrWhite);
+      Btn("PAUSE", X() + 3 * (bw + lu), ya, bw, bh,
+          (g_pause ? "WEITER" : "PAUSE"),
+          (g_pause ? Farbe_Warnung : C'60,60,60'), clrBlack);
+      Btn("CLOSE", X() + 4 * (bw + lu), ya, bw, bh, "CLOSE",
+          C'120,40,40', clrWhite);
+
+      //--- RESET genau eine Knopfreihe tiefer - derselbe Abstand wie
+      //--- zwischen zwei Stufenreihen und wie zwischen zwei Knoepfen
+      //--- nebeneinander.
+      Btn("RESET", X(), ya + KnopfAbstand(), bw, bh, "RESET", C'60,60,60', clrWhite);
+     }
+
+   //--- Knopfmasse. Bis V.7 hingen die Knopfreihen am Textzeilen-Raster
+   //--- (2 Zeilen a 14 px = 28 px Pitch). Bei 18 px Knopfhoehe blieben
+   //--- senkrecht 10 px Luft, waagerecht aber nur 4 - das sah schief aus.
+   //--- Jetzt bestimmt EINE Luecke beide Richtungen.
+   int KnopfH()
+     {
+      int h = Dashboard_KnopfH;
+      if(h < 10) h = 10;
+      return h;
+     }
+   int KnopfLuecke()
+     {
+      int l = Dashboard_KnopfLuecke;
+      if(l < 0)  l = 0;
+      if(l > 40) l = 40;
+      return l;
+     }
+   //--- Abstand von Reihe zu Reihe = Knopfhoehe plus Luecke.
+   int KnopfAbstand() { return KnopfH() + KnopfLuecke(); }
+   //--- Wieviele Knoepfe nebeneinander?
+   int KnopfSpalten()
+     {
+      int k = Dashboard_KnopfSpalten;
+      if(k < 1)  k = 1;
+      if(k > 10) k = 10;
+      return k;
+     }
+   int KnopfBreite() { return (Dashboard_Breite - 24) / KnopfSpalten() - KnopfLuecke(); }
+   //--- Unterkante des letzten Knopfes. Basis der automatischen Hoehe.
+   int UnterKante()
+     {
+      return Y(ZeileAktionen()) - 3 + KnopfAbstand() + KnopfH();
+     }
+   int PanelHoehe()
+     {
+      if(!Dashboard_AutoHoehe) return Dashboard_Hoehe;
+      int h = UnterKante() - (Dashboard_Y - 4) + 12;
+      if(h < 100) h = 100;
+      return h;
+     }
+
+   //--- Zeilennummern der beweglichen Bloecke.
+   int ZeileStufenStart() { return 31; }
+   //--- Wieviele Textzeilen der Knopfblock belegt. Er wird in Pixeln
+   //--- gesetzt, also wird hier aufgerundet, damit nichts hineinragt.
+   int ZeileNachStufen()
+     {
+      int px = StufenZeilen() * KnopfAbstand();
+      int lh = LH();
+      return ZeileStufenStart() + (px + lh - 1) / lh;
+     }
+   int ZeileAktionen()    { return ZeileNachStufen() + 12; }
+
+   //--- Alle Werte auffrischen.
+   void Zeichne()
+     {
+      if(!Dashboard_An) return;
+
+      int z = 0;
+      double atrP  = Markt.ATR_Pips();
+      double slD   = Markt.SL_Distanz(OP_BUY);
+      double tpD   = Markt.TP_Distanz(slD);
+      double pip   = Sym.PipSize();
+      double floating = Handel.FloatingPL_Leiter();
+
+      //--- Kopf
+      Lab("TITLE", X(), Y(z), "-WEALTH-WARRIORS-EA-V.8-", Farbe_Titel, Dashboard_Groesse + 2);
+      z++;
+      Sep("SEP0", z); z++;
+
+      Paar("DATE", "-Date:", TimeToString(TimeCurrent(), TIME_DATE), Farbe_Wert,
+           "TIME", "|-Time:", TimeToString(TimeCurrent(), TIME_MINUTES), Farbe_Wert, z); z++;
+      Paar("BRK", "-Broker:", AccountCompany(), Farbe_Wert,
+           "CUR", "|-Currency:", AccountCurrency(), Farbe_Wert, z); z++;
+      Paar("BAL", "-Balance:", Geld(AccountBalance()), Farbe_Wert,
+           "LEV", "|-Leverage:", "1:" + IntegerToString(AccountLeverage()), Farbe_Wert, z); z++;
+      Paar("EQU", "-Equity:", Geld(AccountEquity()), Farbe_Wert,
+           "FRE", "|-Free:", Geld(AccountFreeMargin()), Farbe_Wert, z); z++;
+      //--- Symbol und Magic gehoeren in den Kopf, nicht zwischen die Modi.
+      Paar("SYM", "-Symbol:", g_sym, Farbe_Wert,
+           "MAG", "|-Magic:", IntegerToString(Magic), Farbe_Wert, z); z++;
+      Sep("SEP1", z); z++;
+
+      //--- Einstellungen, jede mit ihrer Nummer
+      Paar("MOD", "-Handel:", TxtHandel(),
+           (HandelsModus == TM_MANUELL ? Farbe_Plus : Farbe_Warnung),
+           "SPR", "|-Spread:", TxtSpread(), SpreadFarbe(), z); z++;
+      Paar("AUT", "-Auto:", TxtAuto(), Farbe_Wert,
+           "SER", "|-Serie:", IntegerToString(g_verlusteSerie),
+           (g_verlusteSerie > 0 ? Farbe_Minus : Farbe_Wert), z); z++;
+      Paar("TPM", "-Waechter:", TxtTP(), Farbe_Wert,
+           "PUF", "|-Puffer:", TxtPuffer(), Farbe_Wert, z); z++;
+      Paar("ZYK", "-Zyk-Ende:", TxtZyklus(), Farbe_Wert,
+           "MLR", "|-Min-Lot:", TxtMinLot(), Farbe_Wert, z); z++;
+      Sep("SEP2", z); z++;
+
+      //--- ATR und Stops
+      string atrTxt = (ATR_An
+         ? StringConcatenate(Pips(atrP), "  (",
+                             TxtTF(Markt.TF(ATR_Zeit)), ",",
+                             IntegerToString(ATR_Periode), ")")
+         : "aus");
+      Paar("ATR", "-ATR:", atrTxt, (atrP > 0.0 ? Farbe_Wert : Farbe_Minus),
+           "CHT", "|-Chart:", TxtTF(Period()), Farbe_Wert, z); z++;
+      Paar("SLD", "-SL:", StringConcatenate(DoubleToString(SL_ATR_Mult, 2), "xATR ",
+                          Pips(slD / pip)), Farbe_Wert,
+           "TPD", "|-TP:", Pips(tpD / pip), Farbe_Wert, z); z++;
+      Paar("RRV", "-R:R:", Leiter.RText(ChanceRisiko), Farbe_Wert,
+           "FAK", "|-Faktor:", DoubleToString(g_faktor, 4), Farbe_Wert, z); z++;
+      Sep("SEP3", z, "LEITER"); z++;
+
+      //--- Leiter
+      Paar("LQ", "-Quelle:", TxtLeiterQuelle(), Farbe_Wert,
+           "KAP", "|-Init.Cap.:", Geld(Leiter.KapitalBasis()),
+           (Leiter.KapitalReicht() ? Farbe_Wert : Farbe_Minus), z); z++;
+      //--- Mindestkapital: die Zahl, die im Manager hinter Initial
+      //--- Capital steht. Faellt Stufe 1 darunter, wird beides rot.
+      Paar("MIN", "-Min.Kapital:", Geld(Leiter.MindestKapital()),
+           (Leiter.KapitalReicht() ? Farbe_Wert : Farbe_Minus),
+           "ST1", "|-Stufe 1:", Geld(Leiter.Betrag(1)),
+           (Leiter.KapitalReicht() ? Farbe_Wert : Farbe_Minus), z); z++;
+      Paar("STN", "-Stufen:", IntegerToString(g_stufenN), Farbe_Wert,
+           "SUM", "|-Summe:", Geld(Leiter.Summe()), Farbe_Wert, z); z++;
+      Paar("DGA", "-Durchgang:", StringConcatenate(IntegerToString(g_durchgang),
+                              "   (", IntegerToString(g_zyklusTrades), " Stufen durch)"),
+           Farbe_Wert,
+           "DGF", "|-fertig:", IntegerToString(g_durchgAbg), Farbe_Wert, z); z++;
+      Paar("AKS", "-Stufe:", StringConcatenate(IntegerToString(g_aktStufe), " / ",
+                             IntegerToString(g_stufenN)), Farbe_Plus,
+           "RIS", "|-Risiko:", Geld(Leiter.Betrag(g_aktStufe)), Farbe_Warnung, z); z++;
+      Paar("DEF", "-Defizit:", Geld(g_defizit),
+           (g_defizit > 0.0 ? Farbe_Minus : Farbe_Wert),
+           "ZIE", "|-Ziel:", Geld(Maschine.ZielBetrag()), Farbe_Warnung, z); z++;
+      Paar("FLO", "-Schwebend:", Geld(floating), GeldFarbe(floating),
+           "ZPL", "|-Zyklus:", Geld(g_zyklusPL), GeldFarbe(g_zyklusPL), z); z++;
+      double freiPL = Handel.FloatingPL_Frei();
+      Paar("FRL", "-Restoffen:", TxtFreilaeufer(),
+           (g_freilaeufer > 0 ? Farbe_Warnung : Farbe_Wert),
+           "FRP", "|-frei P/L:", (g_freilaeufer > 0 ? Geld(freiPL) : "-"),
+           GeldFarbe(freiPL), z); z++;
+      Paar("DRF", "-Drift:", Proz(g_leiterDrift, 3),
+           (g_leiterDrift > Leiter_MaxDriftPct ? Farbe_Minus : Farbe_Wert),
+           "OFF", "|-offen:", StringConcatenate(IntegerToString(Handel.LeiterAnzahl()),
+                              " + ", IntegerToString(g_freilaeufer), " frei"),
+           Farbe_Wert, z); z++;
+
+      //--- Die Kennzahlen aus dem Manager-Sheet. Sie sagen, was ein
+      //--- erfolgreicher Durchgang bringt - unabhaengig davon, auf
+      //--- welcher Stufe der Treffer faellt.
+      Sep("SEPZ", z, "ZIEL"); z++;
+      Paar("CFI", "-Capital Final:", Geld(Leiter.CapitalFinal()), Farbe_Wert,
+           "AGN", "|-Account Gain:", Proz(Leiter.AccountGainPct()), Farbe_Plus, z); z++;
+      Paar("WPR", "-Win Profit:", Geld(Leiter.Zielgewinn()), Farbe_Plus,
+           "MWR", "|-Min. W/R:", Proz(Leiter.MinWinratePct()), Farbe_Wert, z); z++;
+      Paar("SLV", "-Stop Loss:", Geld(Leiter.StopLossNiveau()), Farbe_Minus,
+           "MLL", "|-Max Loss:", IntegerToString(g_stufenN), Farbe_Minus, z); z++;
+      Sep("SEP4", z); z++;
+
+      //--- Der Block der Stufenknoepfe sitzt ab Zeile ZeileStufenStart().
+      z = ZeileNachStufen();
+      Sep("SEP5", z); z++;
+
+      //--- Letzter Trade: Soll gegen Ist
+      Paar("LST", "-Letzte St.:",
+           (g_letzteStufe > 0 ? IntegerToString(g_letzteStufe) : "-"), Farbe_Wert,
+           "LLT", "|-Lot:", DoubleToString(g_letztLots, 2), Farbe_Wert, z); z++;
+      Paar("LSO", "-Soll:", (g_letzteStufe > 0 ? Geld(-g_letztSoll) : "-"), Farbe_Wert,
+           "LIS", "|-Ist:", (g_letzteStufe > 0 ? Geld(g_letztIst) : "-"),
+           GeldFarbe(g_letztIst), z); z++;
+      double abw = g_letztIst + g_letztSoll;
+      Paar("ABW", "-Abweichung:", (g_letzteStufe > 0 ? Geld(abw) : "-"),
+           GeldFarbe(abw), "", "", "", Farbe_Wert, z); z++;
+      Sep("SEP6", z, "STATISTIK"); z++;
+
+      //--- Statistik
+      Paar("TRD", "-Trades:", IntegerToString(g_anzTrades), Farbe_Wert,
+           "WL", "|-W/L:", StringConcatenate(IntegerToString(g_anzWins), " / ",
+                           IntegerToString(g_anzLoss)), Farbe_Wert, z); z++;
+      Paar("WR", "-Winrate:", Proz(Stats.Winrate()), Farbe_Wert,
+           "PF", "|-P-Factor:", DoubleToString(Stats.ProfitFactor(), 2),
+           (Stats.ProfitFactor() >= 1.0 ? Farbe_Plus : Farbe_Minus), z); z++;
+      Paar("DD", "-Max DD:", StringConcatenate(Geld(g_maxDD), "  ",
+                             Proz(g_maxDDPct, 1)),
+           (g_maxDD > 0.0 ? Farbe_Minus : Farbe_Wert),
+           "SHP", "|-Sharpe:", DoubleToString(Stats.Sharpe(), 2), Farbe_Wert, z); z++;
+      Paar("TAG", "-Heute:", Geld(g_tagPL), GeldFarbe(g_tagPL),
+           "GES", "|-Gesamt:", Geld(g_gesamtPL), GeldFarbe(g_gesamtPL), z); z++;
+      Sep("SEP7", z); z++;
+
+      //--- Statuszeile
+      string st;
+      color  stf;
+      if(!Leiter.KapitalReicht())
+        {
+         st = StringConcatenate("ACHTUNG: Stufe 1 ist ", Geld(Leiter.Betrag(1)),
+              " - mindestens ", Geld(Leiter.MindestKapital()), " Kapital noetig");
+         stf = Farbe_Minus;
+        }
+      else if(g_pause)
+        {
+         st  = "PAUSE: " + g_pauseGrund;
+         stf = Farbe_Warnung;
+        }
+      else
+        {
+         st  = (g_hinweis == "" ? "bereit" : g_hinweis);
+         stf = g_hinweisFarbe;
+        }
+      Lab("HINT", X(), Y(z), "> " + st, stf); z++;
+
+      //--- Knoepfe auffrischen (Farbe der aktiven Stufe kann wechseln)
+      BaueKnoepfe();
+     }
+
+   //--- Panel wieder nach vorn holen, wenn Indikatoren daruebermalen.
+   void HalteVorn()
+     {
+      if(!Dashboard_An || !Dashboard_ImmerVorn) return;
+      if(TimeCurrent() - g_letzteVorn < Dashboard_VornSek) return;
+      g_letzteVorn = TimeCurrent();
+
+      int anz = ObjectsTotal(0, -1, -1);
+      if(anz == g_letzteObjAnz) return;
+      g_letzteObjAnz = anz;
+      Baue();
+     }
+
+   //--- Alle eigenen Objekte entfernen.
+   void Raeume()
+     {
+      for(int i = ObjectsTotal(0, -1, -1) - 1; i >= 0; i--)
+        {
+         string n = ObjectName(0, i);
+         if(StringFind(n, WW_PRE) == 0) ObjectDelete(0, n);
+        }
+     }
+  };
+CDashboard Panel;
+
+//==================================================================
+//  RUECKFRAGEN
+//==================================================================
+bool Rueckfrage(bool an, string titel, string text)
+  {
+   if(!an) return true;
+   //--- Im Tester und in der Optimierung gibt es keine Dialoge.
+   if(IsTesting() || IsOptimization() || IsVisualMode()) return true;
+   int a = MessageBox(text, titel, MB_YESNO | MB_ICONQUESTION);
+   return (a == IDYES);
+  }
+
+//==================================================================
+//  EREIGNISSE
+//==================================================================
+int OnInit()
+  {
+   g_sym    = Symbol();
+   g_digits = (int)MarketInfo(g_sym, MODE_DIGITS);
+   g_pip    = Sym.PipSize();
+
+   if(StufenAnzahl < 2 || StufenAnzahl > WW_MAX_STUFEN)
+      Print("[WW] Stufenzahl ausserhalb 2..", WW_MAX_STUFEN, " - wird begrenzt.");
+
+   Leiter.Baue();
+   Log.Oeffne();
+   Zustand.Stelle_Her();
+
+   if(g_startBalance <= 0.0) g_startBalance = AccountBalance();
+   g_startEquity = AccountEquity();
+   if(g_peakEquity <= 0.0)   g_peakEquity   = g_startEquity;
+
+   Handel.SammleOffene();
+   Waechter.UebernimmNeue();
+   Waechter.MerkeStand();
+   Waechter.PruefeTagesWechsel();
+   g_freilaeufer = g_offeneAnz - Handel.LeiterAnzahl();
+
+   if(g_leiterDrift > Leiter_MaxDriftPct)
+      Print("[WW] WARNUNG: die gerundete Leiter weicht bis zu ",
+            DoubleToString(g_leiterDrift, 3), "% von der exakten Rechnung ab ",
+            "(erlaubt: ", DoubleToString(Leiter_MaxDriftPct, 2), "%). ",
+            "Mehr Nachkommastellen in Leiter_Dezimalen helfen.");
+
+   g_initOK = true;
+
+   Log.Schreib("=================================================");
+   Log.Schreib("WealthWarriors EA V.8 gestartet auf " + g_sym);
+   Log.Schreib(StringConcatenate("Magic ", IntegerToString(Magic),
+               " | Leiter-Quelle ", IntegerToString((int)LeiterQuelle),
+               " | Stufen ", IntegerToString(g_stufenN),
+               " | R:R ", Leiter.RText(ChanceRisiko),
+               " | Faktor ", DoubleToString(g_faktor, 4)));
+   string leiterTxt = "Stufen:";
+   for(int i = 1; i <= g_stufenN; i++)
+      leiterTxt = leiterTxt + " " + DoubleToString(Leiter.Betrag(i), 2);
+   Log.Schreib(leiterTxt);
+   Log.Schreib(StringConcatenate("Summe ", DoubleToString(Leiter.Summe(), 2),
+               " | Initial Capital ", DoubleToString(Leiter.KapitalBasis(), 2)));
+   if(!Leiter.KapitalReicht())
+      Print("[WW] ACHTUNG: Stufe 1 waere ", DoubleToString(Leiter.Betrag(1), 4),
+            " - das liegt unter Mindest_Stufe1 (", DoubleToString(Mindest_Stufe1, 2),
+            "). Noetiges Mindestkapital: ", DoubleToString(Leiter.MindestKapital(), 2),
+            " bei ", IntegerToString(g_stufenN), " Stufen.");
+   Log.Schreib(StringConcatenate("Mindestkapital ", DoubleToString(Leiter.MindestKapital(), 2),
+               " | Stufe 1 ", DoubleToString(Leiter.Betrag(1), 2),
+               (Leiter.KapitalReicht() ? " - reicht" : " - ZU WENIG")));
+   Log.Schreib(StringConcatenate("Spread-Filter: ", Sym.SpreadPresetText(),
+               " | Grenze ", DoubleToString(Sym.SpreadGrenze(), 0), " Points",
+               " | aktuell ", IntegerToString(Sym.Spread())));
+   Log.Schreib(StringConcatenate("ZIEL: Win Profit ", DoubleToString(Leiter.Zielgewinn(), 2),
+               " | Capital Final ", DoubleToString(Leiter.CapitalFinal(), 2),
+               " | Account Gain ", DoubleToString(Leiter.AccountGainPct(), 2), "%",
+               " | Min. W/R ", DoubleToString(Leiter.MinWinratePct(), 2), "%",
+               " | Stop Loss ", DoubleToString(Leiter.StopLossNiveau(), 2),
+               " | Max Loss Limit ", IntegerToString(g_stufenN)));
+   Log.Schreib(StringConcatenate("Stand: Stufe ", IntegerToString(g_aktStufe),
+               " | Durchgang ", IntegerToString(g_durchgang),
+               " | Defizit ", DoubleToString(g_defizit, 2),
+               (g_pause ? " | PAUSE" : "")));
+   Log.Schreib("=================================================");
+
+   Panel.Baue();
+   EventSetTimer(1);
+   return INIT_SUCCEEDED;
+  }
+
+void OnDeinit(const int reason)
+  {
+   EventKillTimer();
+   Zustand.Speichere();
+   Stats.MonatsBericht();
+   Log.Schreib("WealthWarriors EA beendet (Grund " + IntegerToString(reason) + ")");
+   Log.Schliesse();
+   Panel.Raeume();
+   ChartRedraw();
+  }
+
+//--- Das Dashboard laeuft im Takt der Uhr, damit es auch dann
+//--- aktuell bleibt, wenn gerade keine Ticks kommen.
+void OnTimer()
+  {
+   Panel.Zeichne();
+   Panel.HalteVorn();
+   ChartRedraw();
+  }
+
+void OnTick()
+  {
+   if(!g_initOK) return;
+
+   Waechter.PruefeTagesWechsel();
+   Stats.PflegeDrawdown();
+
+   Handel.SammleOffene();
+   Waechter.UebernimmNeue();
+
+   //--- Wurde etwas geschlossen? Dann verbuchen und die Stufe setzen.
+   bool warGewinn = false;
+   bool gebucht   = Waechter.PruefeGeschlossene(warGewinn);
+   if(gebucht) Handel.SammleOffene();
+
+   //--- REIHENFOLGE IST WICHTIG: erst verbuchen, dann entscheiden.
+   //--- Andersherum landete die Gutschrift im NEUEN Durchgang.
+   if(gebucht)
+     {
+      int offenLeiter = Handel.LeiterAnzahl();
+
+      if(offenLeiter == 0)
+        {
+         //--- Normalfall: nichts mehr offen, die Stufe wandert weiter.
+         Maschine.RueckeWeiter(warGewinn);
+        }
+      else if(Waechter_ZyklusEndeBeiZiel && g_zyklusHatteVerlust && g_defizit <= 0.0)
+        {
+         //--- TEIL-SCHLUSS-FALL: Das Defizit ist gedeckt, es haengt aber
+         //--- noch ein Rest im Markt. Der Durchgang ist damit gelaufen -
+         //--- der Rest laeuft als Freilaeufer weiter.
+         //--- Massgeblich ist das WIRKLICH verbuchte Geld, nicht der
+         //--- Schliess-Vorgang. Darum stimmt es auch bei Modus 3, wo
+         //--- mehrere gedeckelte Teil-Schluesse noetig sein koennen.
+         int frei = Maschine.GibRestFrei();
+         Log.Schreib(StringConcatenate("Defizit gedeckt bei noch ",
+                     IntegerToString(offenLeiter), " offenen Position(en) - ",
+                     IntegerToString(frei), " als Freilaeufer freigegeben"));
+         Maschine.BeendeDurchgang();
+        }
+      Handel.SammleOffene();
+      Zustand.Speichere();
+     }
+
+   g_freilaeufer = g_offeneAnz - Handel.LeiterAnzahl();
+   Waechter.MerkeStand();
+   Waechter.OvershootSchutz();
+   Waechter.Profitwaechter();
+   Waechter.SchutzGrenzen();
+  }
+
+//==================================================================
+//  KNOPFDRUCK
+//==================================================================
+void OnChartEvent(const int id, const long &lparam, const double &dparam, const string &sparam)
+  {
+   if(id != CHARTEVENT_OBJECT_CLICK) return;
+   if(StringFind(sparam, WW_PRE) != 0) return;
+
+   //--- Der Knopf darf nicht gedrueckt stehenbleiben.
+   ObjectSetInteger(0, sparam, OBJPROP_STATE, false);
+
+   string knopf = StringSubstr(sparam, StringLen(WW_PRE));
+
+   //--- Stufenknoepfe: immer nur einer gilt.
+   if(StringFind(knopf, "ST") == 0)
+     {
+      if(HandelsModus == TM_AUTO)
+        {
+         g_hinweis      = "Knoepfe gesperrt - Modus steht auf 2 AUTOMATIK";
+         g_hinweisFarbe = Farbe_Warnung;
+         Panel.Zeichne(); ChartRedraw();
+         return;
+        }
+      int nr = (int)StringToInteger(StringSubstr(knopf, 2));
+      if(nr >= 1 && nr <= g_stufenN)
+        {
+         if(!Rueckfrage(Frage_Stufe, "Stufe wechseln",
+              StringConcatenate("Auf Stufe ", IntegerToString(nr),
+              " wechseln?\nRisiko: ", DoubleToString(Leiter.Betrag(nr), 2),
+              " ", AccountCurrency())))
+           { Panel.Zeichne(); ChartRedraw(); return; }
+
+         g_aktStufe = nr;
+         g_hinweis  = StringConcatenate("Stufe ", IntegerToString(nr),
+                      " gewaehlt - Risiko ", DoubleToString(Leiter.Betrag(nr), 2));
+         g_hinweisFarbe = Farbe_Plus;
+         Log.Schreib(g_hinweis);
+         Zustand.Speichere();
+        }
+     }
+   else if(knopf == "BUY" || knopf == "SELL")
+     {
+      bool kauf = (knopf == "BUY");
+      if(HandelsModus == TM_AUTO)
+        {
+         g_hinweis      = "Knoepfe gesperrt - Modus steht auf 2 AUTOMATIK";
+         g_hinweisFarbe = Farbe_Warnung;
+        }
+      else if(g_pause)
+        {
+         g_hinweis      = "EA pausiert: " + g_pauseGrund;
+         g_hinweisFarbe = Farbe_Warnung;
+        }
+      else
+        {
+         double betrag = Leiter.Betrag(g_aktStufe);
+         double slD    = Markt.SL_Distanz(kauf ? OP_BUY : OP_SELL);
+         string meld;
+         double slTmp  = slD;
+         double lots   = Markt.BerechneLot(betrag, slTmp, meld);
+
+         string text = StringConcatenate(
+            (kauf ? "KAUFEN" : "VERKAUFEN"), " auf ", g_sym, "?\n\n",
+            "Stufe:   ", IntegerToString(g_aktStufe), " / ", IntegerToString(g_stufenN), "\n",
+            "Risiko:  ", DoubleToString(betrag, 2), " ", AccountCurrency(), "\n",
+            "Lots:    ", DoubleToString(lots, 2), "\n",
+            "SL:      ", DoubleToString(slTmp / Sym.PipSize(), 1), " Pips\n",
+            "TP:      ", DoubleToString(Markt.TP_Distanz(slTmp) / Sym.PipSize(), 1), " Pips\n",
+            "Defizit: ", DoubleToString(g_defizit, 2));
+         if(meld != "") text = text + "\n\nHinweis: " + meld;
+
+         if(Rueckfrage((kauf ? Frage_Buy : Frage_Sell),
+                       (kauf ? "Kauf bestaetigen" : "Verkauf bestaetigen"), text))
+            OeffneStufe(kauf ? OP_BUY : OP_SELL);
+        }
+     }
+   else if(knopf == "MODE")
+     {
+      string neu = (HandelsModus == TM_MANUELL ? "2 - AUTOMATIK" : "1 - MANUELL");
+      if(Rueckfrage(Frage_Modus, "Handelsmodus",
+           "Handelsmodus umschalten auf:\n" + neu + " ?"))
+        {
+         HandelsModus = (HandelsModus == TM_MANUELL ? TM_AUTO : TM_MANUELL);
+         g_hinweis      = "Handelsmodus: " + neu;
+         g_hinweisFarbe = Farbe_Warnung;
+         Log.Schreib(g_hinweis);
+         Zustand.Speichere();
+        }
+     }
+   else if(knopf == "PAUSE")
+     {
+      string frage = (g_pause ? "Pause aufheben und weiterhandeln?"
+                              : "Den EA wirklich anhalten?\n\nOffene Positionen bleiben unberuehrt.");
+      if(Rueckfrage(Frage_Pause, (g_pause ? "Weiter" : "Pause"), frage))
+        {
+         if(g_pause)
+           {
+            g_pause      = false;
+            g_pauseGrund = "";
+            g_hinweis    = "Pause aufgehoben";
+            g_hinweisFarbe = Farbe_Plus;
+           }
+         else
+            Maschine.SetzePause("von Hand angehalten");
+         Log.Schreib(g_hinweis);
+         Zustand.Speichere();
+        }
+     }
+   else if(knopf == "CLOSE")
+     {
+      Handel.SammleOffene();
+      if(g_offeneAnz <= 0)
+        {
+         g_hinweis      = "keine eigene Position offen";
+         g_hinweisFarbe = Farbe_Warnung;
+        }
+      else if(Rueckfrage(Frage_CloseAll, "Alles schliessen",
+           StringConcatenate("Alle ", IntegerToString(g_offeneAnz),
+           " Position(en) dieses EA schliessen?\n\nLots gesamt: ",
+           DoubleToString(Handel.OffeneLots(), 2), "\nSchwebend:   ",
+           DoubleToString(Handel.FloatingPL(), 2), " ", AccountCurrency())))
+        {
+         int n = Handel.SchliesseAlle("Knopf CLOSE");
+         g_hinweis      = StringConcatenate(IntegerToString(n), " Position(en) geschlossen");
+         g_hinweisFarbe = Farbe_Warnung;
+        }
+     }
+   else if(knopf == "RESET")
+     {
+      if(Rueckfrage(Frage_Reset, "Zuruecksetzen",
+           "Leiter komplett zuruecksetzen?\n\n"
+           "Stufe, Durchgang, Defizit und Statistik\n"
+           "werden auf Anfang gestellt.\n"
+           "Offene Positionen bleiben unberuehrt."))
+        {
+         g_aktStufe    = 1;
+         g_letzteStufe = 0;
+         g_durchgang   = 1;
+         g_durchgAbg   = 0;
+         g_defizit     = 0.0;
+         g_zyklusPL    = 0.0;
+         g_gesamtPL    = 0.0;
+         g_tagPL       = 0.0;
+         g_verlusteSerie = 0;
+         g_zyklusHatteVerlust = false;
+         g_zyklusTrades = 0;
+         g_pause       = false;
+         g_pauseGrund  = "";
+         g_anzTrades   = 0; g_anzWins = 0; g_anzLoss = 0;
+         g_summeGewinn = 0.0; g_summeVerlust = 0.0;
+         g_maxDD       = 0.0; g_maxDDPct = 0.0;
+         g_peakEquity  = AccountEquity();
+         g_startBalance= AccountBalance();
+         g_histAnz     = 0; g_histKopf = 0;
+         g_letztSoll   = 0.0; g_letztIst = 0.0; g_letztLots = 0.0;
+
+         Zustand.Loesche();
+         Leiter.Baue();
+         Zustand.Speichere();
+         g_hinweis      = "zurueckgesetzt";
+         g_hinweisFarbe = Farbe_Plus;
+         Log.Schreib("RESET ausgefuehrt");
+        }
+     }
+
+   Panel.Baue();
+   ChartRedraw();
+  }
+//+------------------------------------------------------------------+
