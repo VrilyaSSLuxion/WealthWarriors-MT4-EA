@@ -13,6 +13,7 @@ Expert Advisor mit **Risiko-Leiter**: Kapital, Stufenzahl und Chance-Risiko-Verh
 | [`Sets/`](Sets) | 1944 Set-Dateien, eine je Backtest, dazu eine Übersicht als CSV |
 | [`Sets/Empfehlung/`](Sets/Empfehlung) | die vier empfohlenen Sets für das Demokonto |
 | [`Backtests/Berichte/`](Backtests/Berichte) | die Original-Berichte aus dem MT4-Strategietester |
+| [`Backtests/Testreihen.html`](https://vrilyassluxion.github.io/WealthWarriors-MT4-EA/Backtests/Testreihen.html) | alle Testreihen Schritt für Schritt mit Vormonat, Folgemonat und Langzeit |
 | [`SPEC.md`](SPEC.md) | vollständige Beschreibung, Wunschliste und Testprotokoll |
 
 Die Nummer ist überall dieselbe: Test 865 = Set `0865-…set` = Bericht `0865.htm`.
