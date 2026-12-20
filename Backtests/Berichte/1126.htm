@@ -28,8 +28,8 @@
 <div style="font: 10pt Times New Roman"><b>RoboForex-DemoPro (Build 1470)</b></div><br>
 
 <table width=820 cellspacing=1 cellpadding=3 border=0>
-<tr align=left><td colspan=2>Symbol</td><td colspan=4>XAUUSD (Gold vs US Dollar)</td></tr>
-<tr align=left><td colspan=2>Period</td><td colspan=4>1 Minute (M1)  2026.08.18 01:00 - 2026.09.17 23:54    (2026.08.18 - 2026.09.18)</td></tr>
+<tr align=left><td colspan=2>Symbol</td><td colspan=4>BTCUSD (BitCoin vs US Dollar)</td></tr>
+<tr align=left><td colspan=2>Period</td><td colspan=4>1 Minute (M1)  2026.07.01 00:00 - 2026.08.17 23:59    (2026.07.01 - 2026.08.18)</td></tr>
 <tr align=left><td colspan=2>Model</td><td colspan=4><font color="red"><strong>Open prices only (only for Expert Advisors that explicitly control bar opening)</strong></font></td></tr>
 <tr align=left><td colspan=2>Parameters</td><td colspan=4>Note_00="===== 1. ALLGEMEINE EINSTELLUNGEN (Manager 1) ====="; Magic=232351; OrderKommentar="WW"; Kommentar_Version=true; 
 Kommentar_Stufe=true; 
@@ -45,7 +45,7 @@ Filt_Trend_Schnell=8; Filt_Trend_Langsam=100; Filt_Trend_TF=60; Filt_Trend_Metho
 Note_F02="===== 6. FILTER 2: EINSTIEG AUF DEM KURZEN ZEITRAHMEN (V.48) ====="; Filt_Einstieg_Aktiv=false; 
 Filt_Einstieg_Periode=8; Filt_Einstieg_TF=5; Filt_Einstieg_Methode=1; Note_F03="===== 7. FILTER 3: HOECHSTABSTAND ZUR MA - KEIN KAUF AM TOP (V.48) ====="; Filt_Abst_Aktiv=false; 
 Filt_Abst_MaxATR=3; Filt_Abst_Periode=100; Filt_Abst_TF=60; Filt_Abst_Methode=1; Filt_Abst_ATR_Periode=14; Note_F04="===== 8. FILTER 4: TAGESTREND A + B + C (V.48, Vorbild xBest) ====="; Filt_Tag_Aktiv=false; 
-Filt_Tag_Methode1=1; Filt_Tag_Methode2=3; Filt_Tag_Methode3=0; Filt_Tag_Verknuepfung=1; Filt_Tag_PufferPips=0; Filt_Tag_MA_TF=240; Filt_Tag_MA_Periode=200; Filt_Tag_MA_Methode=1; Note_F05="===== 9. FILTER 5: STUPID-TRADE-SCHUTZ - TOP-KILLER UND MOMENTUM (V.48, Vorbild xBest) ====="; Filt_Schutz_Aktiv=true; 
+Filt_Tag_Methode1=1; Filt_Tag_Methode2=3; Filt_Tag_Methode3=0; Filt_Tag_Verknuepfung=1; Filt_Tag_PufferPips=0; Filt_Tag_MA_TF=240; Filt_Tag_MA_Periode=200; Filt_Tag_MA_Methode=1; Note_F05="===== 9. FILTER 5: STUPID-TRADE-SCHUTZ - TOP-KILLER UND MOMENTUM (V.48, Vorbild xBest) ====="; Filt_Schutz_Aktiv=false; 
 Filt_Schutz_TF=0; Filt_Schutz_Einheit=2; Filt_Schutz_ATR_Periode=14; Filt_Schutz_TopAktiv=true; 
 Filt_Schutz_TopKerzen=200; Filt_Schutz_TopAbstand=1; Filt_Schutz_MomAktiv=true; 
 Filt_Schutz_MomKerzen=20; Filt_Schutz_MomMin=0.5; Note_F06="===== 10. FILTER 6: RSI (V.48, Vorbild xBest) ====="; Filt_RSI_Aktiv=false; 
@@ -53,335 +53,559 @@ Filt_RSI_Periode=14; Filt_RSI_TF=0; Filt_RSI_KaufUnter=51; Filt_RSI_VerkaufUeber
 Note_F07="===== 11. FILTER 7: KURS GEGEN MA - MIT ODER GEGEN DEN TREND (V.48, Vorbild xBest SMA 50) ====="; Filt_MA_Aktiv=false; 
 Filt_MA_Modus=1; Filt_MA_Periode=50; Filt_MA_TF=5; Filt_MA_Methode=0; Note_F08="===== 12. FILTER 8: STEIGUNG DER MA (V.48, Vorbild xBest SMA Trend Check) ====="; Filt_Steig_Aktiv=false; 
 </td></tr>
-<tr align=left><td colspan=2><tr align=left><td>Bars in test</td><td>32371</td><td>Ticks modelled</td><td>63741</td><td>Modelling quality</td><td>n/a</td></tr>
+<tr align=left><td colspan=2><tr align=left><td>Bars in test</td><td>63560</td><td>Ticks modelled</td><td>124687</td><td>Modelling quality</td><td>n/a</td></tr>
 <tr align=left><td>Mismatched charts errors</td><td>0</td><td></td><td></td><td></td><td></td></tr>
 <tr height=8><td colspan=6></td></tr>
-<tr align=left><td>Initial deposit</td><td>10000.00</td><td></td><td></td><td>Spread</td><td>33</td></tr>
-<tr align=left><td>Total net profit</td><td>588.72</td><td>Gross profit</td><td>4150.96</td><td>Gross loss</td><td>-3562.24</td></tr>
-<tr align=left><td>Profit factor</td><td>1.17</td><td>Expected payoff</td><td>4.60</td><td></td><td></td></tr>
-<tr align=left><td>Absolute drawdown</td><td>1229.33</td><td>Maximal drawdown</td><td>1535.26 (14.90%)</td><td>Relative drawdown</td><td>14.90% (1535.26)</td></tr>
+<tr align=left><td>Initial deposit</td><td>10000.00</td><td></td><td></td><td>Spread</td><td>1618</td></tr>
+<tr align=left><td>Total net profit</td><td>-4979.27</td><td>Gross profit</td><td>41064.59</td><td>Gross loss</td><td>-46043.86</td></tr>
+<tr align=left><td>Profit factor</td><td>0.89</td><td>Expected payoff</td><td>-25.40</td><td></td><td></td></tr>
+<tr align=left><td>Absolute drawdown</td><td>8108.57</td><td>Maximal drawdown</td><td>20282.81 (91.47%)</td><td>Relative drawdown</td><td>91.47% (20282.81)</td></tr>
 <tr height=8><td colspan=6></td></tr>
-<tr align=left><td>Total trades</td><td>128</td><td>Short positions (won %)</td><td>72 (47.22%)</td><td>Long positions (won %)</td><td>56 (41.07%)</td></tr>
-<tr align=left><td colspan=2 align=right></td><td>Profit trades (% of total)</td><td>57 (44.53%)</td><td>Loss trades (% of total)</td><td>71 (55.47%)</td></tr>
-<tr align=left><td colspan=2 align=right>Largest</td><td>profit trade</td><td>2103.75</td><td>loss trade</td><td>-496.76</td></tr>
-<tr align=left><td colspan=2 align=right>Average</td><td>profit trade</td><td>72.82</td><td>loss trade</td><td>-50.17</td></tr>
-<tr align=left><td colspan=2 align=right>Maximum</td><td>consecutive wins (profit in money)</td><td>6 (153.42)</td><td>consecutive losses (loss in money)</td><td>8 (-378.69)</td></tr>
-<tr align=left><td colspan=2 align=right>Maximal</td><td>consecutive profit (count of wins)</td><td>2103.75 (1)</td><td>consecutive loss (count of losses)</td><td>-823.02 (2)</td></tr>
+<tr align=left><td>Total trades</td><td>196</td><td>Short positions (won %)</td><td>85 (45.88%)</td><td>Long positions (won %)</td><td>111 (41.44%)</td></tr>
+<tr align=left><td colspan=2 align=right></td><td>Profit trades (% of total)</td><td>85 (43.37%)</td><td>Loss trades (% of total)</td><td>111 (56.63%)</td></tr>
+<tr align=left><td colspan=2 align=right>Largest</td><td>profit trade</td><td>2735.27</td><td>loss trade</td><td>-2713.39</td></tr>
+<tr align=left><td colspan=2 align=right>Average</td><td>profit trade</td><td>483.11</td><td>loss trade</td><td>-414.81</td></tr>
+<tr align=left><td colspan=2 align=right>Maximum</td><td>consecutive wins (profit in money)</td><td>4 (1447.22)</td><td>consecutive losses (loss in money)</td><td>8 (-2593.98)</td></tr>
+<tr align=left><td colspan=2 align=right>Maximal</td><td>consecutive profit (count of wins)</td><td>5508.93 (3)</td><td>consecutive loss (count of losses)</td><td>-8124.25 (7)</td></tr>
 <tr align=left><td colspan=2 align=right>Average</td><td>consecutive wins</td><td>2</td><td>consecutive losses</td><td>2</td></tr>
 
 </table>
-<img src="Tf6b8b734cf55.gif" width=820 height=200 border=0 alt="Graph"><br>
+<img src="T9e1d9b91585e.gif" width=820 height=200 border=0 alt="Graph"><br>
 <table width=820 cellspacing=1 cellpadding=3 border=0>
 <tr bgcolor="#C0C0C0" align=right><td>#</td><td>Time</td><td>Type</td><td>Order</td><td>Size</td><td>Price</td><td>S / L</td><td>T / P</td><td>Profit</td><td>Balance</td></tr>
-<tr align=right><td>1</td><td>2026.08.18 01:11</td><td>buy</td><td>1</td><td>0.01</td><td>4416.36</td><td>4404.09</td><td>4440.90</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>2</td><td>2026.08.18 03:24</td><td>modify</td><td>1</td><td>0.01</td><td>4416.36</td><td>4416.36</td><td>4440.90</td><td colspan=2></td></tr>
-<tr align=right><td>3</td><td>2026.08.18 04:44</td><td>s/l</td><td>1</td><td>0.01</td><td>4416.36</td><td>4416.36</td><td>4440.90</td><td>0.00</td><td>10000.00</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>4</td><td>2026.08.18 04:45</td><td>buy</td><td>2</td><td>0.01</td><td>4412.33</td><td>4397.97</td><td>4441.05</td><td colspan=2></td></tr>
-<tr align=right><td>5</td><td>2026.08.18 05:11</td><td>s/l</td><td>2</td><td>0.01</td><td>4397.97</td><td>4397.97</td><td>4441.05</td><td>-14.36</td><td>9985.64</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>6</td><td>2026.08.18 05:12</td><td>buy</td><td>3</td><td>0.01</td><td>4399.12</td><td>4384.31</td><td>4428.73</td><td colspan=2></td></tr>
-<tr align=right><td>7</td><td>2026.08.18 16:31</td><td>s/l</td><td>3</td><td>0.01</td><td>4384.31</td><td>4384.31</td><td>4428.73</td><td>-14.81</td><td>9970.83</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>8</td><td>2026.08.18 16:52</td><td>buy</td><td>4</td><td>0.01</td><td>4390.85</td><td>4373.75</td><td>4425.05</td><td colspan=2></td></tr>
-<tr align=right><td>9</td><td>2026.08.18 17:54</td><td>s/l</td><td>4</td><td>0.01</td><td>4373.75</td><td>4373.75</td><td>4425.05</td><td>-17.10</td><td>9953.73</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>10</td><td>2026.08.18 17:55</td><td>buy</td><td>5</td><td>0.01</td><td>4379.01</td><td>4356.75</td><td>4423.53</td><td colspan=2></td></tr>
-<tr align=right><td>11</td><td>2026.08.18 18:20</td><td>s/l</td><td>5</td><td>0.01</td><td>4356.75</td><td>4356.75</td><td>4423.53</td><td>-22.26</td><td>9931.47</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>12</td><td>2026.08.18 18:21</td><td>buy</td><td>6</td><td>0.01</td><td>4355.15</td><td>4327.74</td><td>4409.97</td><td colspan=2></td></tr>
-<tr align=right><td>13</td><td>2026.08.19 02:34</td><td>s/l</td><td>6</td><td>0.01</td><td>4327.74</td><td>4327.74</td><td>4409.97</td><td>-28.01</td><td>9903.46</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>14</td><td>2026.08.19 02:53</td><td>sell</td><td>7</td><td>0.04</td><td>4333.71</td><td>4348.02</td><td>4305.09</td><td colspan=2></td></tr>
-<tr align=right><td>15</td><td>2026.08.19 04:34</td><td>s/l</td><td>7</td><td>0.04</td><td>4348.02</td><td>4348.02</td><td>4305.09</td><td>-57.24</td><td>9846.22</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>16</td><td>2026.08.19 04:58</td><td>buy</td><td>8</td><td>0.05</td><td>4353.49</td><td>4336.14</td><td>4388.20</td><td colspan=2></td></tr>
-<tr align=right><td>17</td><td>2026.08.19 08:48</td><td>s/l</td><td>8</td><td>0.05</td><td>4336.14</td><td>4336.14</td><td>4388.20</td><td>-86.75</td><td>9759.47</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>18</td><td>2026.08.19 09:09</td><td>sell</td><td>9</td><td>0.11</td><td>4338.83</td><td>4351.39</td><td>4313.71</td><td colspan=2></td></tr>
-<tr align=right><td>19</td><td>2026.08.19 10:03</td><td>s/l</td><td>9</td><td>0.11</td><td>4351.39</td><td>4351.39</td><td>4313.71</td><td>-138.16</td><td>9621.31</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>20</td><td>2026.08.19 10:46</td><td>buy</td><td>10</td><td>0.13</td><td>4355.11</td><td>4338.67</td><td>4388.00</td><td colspan=2></td></tr>
-<tr align=right><td>21</td><td>2026.08.19 14:06</td><td>modify</td><td>10</td><td>0.13</td><td>4355.11</td><td>4355.11</td><td>4388.00</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>22</td><td>2026.08.19 15:36</td><td>t/p</td><td>10</td><td>0.13</td><td>4388.00</td><td>4355.11</td><td>4388.00</td><td>427.57</td><td>10048.88</td></tr>
-<tr align=right><td>23</td><td>2026.08.19 16:36</td><td>buy</td><td>11</td><td>0.01</td><td>4452.10</td><td>4425.21</td><td>4505.87</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>24</td><td>2026.08.19 17:26</td><td>modify</td><td>11</td><td>0.01</td><td>4452.10</td><td>4452.10</td><td>4505.87</td><td colspan=2></td></tr>
-<tr align=right><td>25</td><td>2026.08.19 22:18</td><td>t/p</td><td>11</td><td>0.01</td><td>4505.87</td><td>4452.10</td><td>4505.87</td><td>53.77</td><td>10102.65</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>26</td><td>2026.08.19 23:08</td><td>buy</td><td>12</td><td>0.01</td><td>4509.55</td><td>4491.61</td><td>4545.42</td><td colspan=2></td></tr>
-<tr align=right><td>27</td><td>2026.08.20 04:50</td><td>s/l</td><td>12</td><td>0.01</td><td>4491.61</td><td>4491.61</td><td>4545.42</td><td>-19.74</td><td>10082.91</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>28</td><td>2026.08.20 04:51</td><td>buy</td><td>13</td><td>0.01</td><td>4490.78</td><td>4475.45</td><td>4521.44</td><td colspan=2></td></tr>
-<tr align=right><td>29</td><td>2026.08.20 14:45</td><td>s/l</td><td>13</td><td>0.01</td><td>4475.45</td><td>4475.45</td><td>4521.44</td><td>-15.33</td><td>10067.58</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>30</td><td>2026.08.20 14:46</td><td>buy</td><td>14</td><td>0.01</td><td>4471.21</td><td>4456.36</td><td>4500.91</td><td colspan=2></td></tr>
-<tr align=right><td>31</td><td>2026.08.20 15:06</td><td>s/l</td><td>14</td><td>0.01</td><td>4456.36</td><td>4456.36</td><td>4500.91</td><td>-14.85</td><td>10052.73</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>32</td><td>2026.08.20 15:07</td><td>buy</td><td>15</td><td>0.01</td><td>4451.48</td><td>4436.40</td><td>4481.64</td><td colspan=2></td></tr>
-<tr align=right><td>33</td><td>2026.08.20 15:20</td><td>modify</td><td>15</td><td>0.01</td><td>4451.48</td><td>4451.48</td><td>4481.64</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>34</td><td>2026.08.20 15:35</td><td>s/l</td><td>15</td><td>0.01</td><td>4451.48</td><td>4451.48</td><td>4481.64</td><td>0.00</td><td>10052.73</td></tr>
-<tr align=right><td>35</td><td>2026.08.20 15:36</td><td>buy</td><td>16</td><td>0.01</td><td>4454.47</td><td>4437.25</td><td>4488.91</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>36</td><td>2026.08.20 15:52</td><td>modify</td><td>16</td><td>0.01</td><td>4454.47</td><td>4454.47</td><td>4488.91</td><td colspan=2></td></tr>
-<tr align=right><td>37</td><td>2026.08.20 16:46</td><td>t/p</td><td>16</td><td>0.01</td><td>4488.91</td><td>4454.47</td><td>4488.91</td><td>34.44</td><td>10087.17</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>38</td><td>2026.08.20 16:58</td><td>buy</td><td>17</td><td>0.01</td><td>4481.14</td><td>4459.37</td><td>4524.67</td><td colspan=2></td></tr>
-<tr align=right><td>39</td><td>2026.08.20 17:47</td><td>modify</td><td>17</td><td>0.01</td><td>4481.14</td><td>4481.14</td><td>4524.67</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>40</td><td>2026.08.20 17:47</td><td>close</td><td>17</td><td>0.01</td><td>4504.25</td><td>4481.14</td><td>4524.67</td><td>23.11</td><td>10110.28</td></tr>
-<tr align=right><td>41</td><td>2026.08.20 18:23</td><td>buy</td><td>18</td><td>0.01</td><td>4525.69</td><td>4498.96</td><td>4579.16</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>42</td><td>2026.08.21 08:58</td><td>modify</td><td>18</td><td>0.01</td><td>4525.69</td><td>4525.69</td><td>4579.16</td><td colspan=2></td></tr>
-<tr align=right><td>43</td><td>2026.08.21 11:26</td><td>t/p</td><td>18</td><td>0.01</td><td>4579.16</td><td>4525.69</td><td>4579.16</td><td>52.87</td><td>10163.15</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>44</td><td>2026.08.21 11:57</td><td>buy</td><td>19</td><td>0.01</td><td>4581.14</td><td>4561.22</td><td>4620.99</td><td colspan=2></td></tr>
-<tr align=right><td>45</td><td>2026.08.21 14:37</td><td>modify</td><td>19</td><td>0.01</td><td>4581.14</td><td>4581.14</td><td>4620.99</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>46</td><td>2026.08.21 15:31</td><td>s/l</td><td>19</td><td>0.01</td><td>4581.14</td><td>4581.14</td><td>4620.99</td><td>0.00</td><td>10163.15</td></tr>
-<tr align=right><td>47</td><td>2026.08.21 15:32</td><td>buy</td><td>20</td><td>0.01</td><td>4583.56</td><td>4562.06</td><td>4626.56</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>48</td><td>2026.08.21 18:29</td><td>modify</td><td>20</td><td>0.01</td><td>4583.56</td><td>4583.56</td><td>4626.56</td><td colspan=2></td></tr>
-<tr align=right><td>49</td><td>2026.08.21 19:52</td><td>t/p</td><td>20</td><td>0.01</td><td>4626.56</td><td>4583.56</td><td>4626.56</td><td>43.00</td><td>10206.15</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>50</td><td>2026.08.21 20:13</td><td>buy</td><td>21</td><td>0.01</td><td>4625.86</td><td>4599.98</td><td>4677.62</td><td colspan=2></td></tr>
-<tr align=right><td>51</td><td>2026.08.24 03:27</td><td>s/l</td><td>21</td><td>0.01</td><td>4599.98</td><td>4599.98</td><td>4677.62</td><td>-26.48</td><td>10179.67</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>52</td><td>2026.08.24 03:28</td><td>buy</td><td>22</td><td>0.01</td><td>4602.03</td><td>4582.99</td><td>4640.12</td><td colspan=2></td></tr>
-<tr align=right><td>53</td><td>2026.08.24 04:00</td><td>modify</td><td>22</td><td>0.01</td><td>4602.03</td><td>4602.03</td><td>4640.12</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>54</td><td>2026.08.24 05:09</td><td>t/p</td><td>22</td><td>0.01</td><td>4640.12</td><td>4602.03</td><td>4640.12</td><td>38.09</td><td>10217.76</td></tr>
-<tr align=right><td>55</td><td>2026.08.24 05:37</td><td>buy</td><td>23</td><td>0.01</td><td>4650.92</td><td>4617.37</td><td>4718.01</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>56</td><td>2026.08.25 03:01</td><td>modify</td><td>23</td><td>0.01</td><td>4650.92</td><td>4650.92</td><td>4718.01</td><td colspan=2></td></tr>
-<tr align=right><td>57</td><td>2026.08.25 05:04</td><td>s/l</td><td>23</td><td>0.01</td><td>4650.92</td><td>4650.92</td><td>4718.01</td><td>-0.60</td><td>10217.16</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>58</td><td>2026.08.25 05:05</td><td>buy</td><td>24</td><td>0.01</td><td>4651.54</td><td>4629.01</td><td>4696.60</td><td colspan=2></td></tr>
-<tr align=right><td>59</td><td>2026.08.25 05:22</td><td>close</td><td>24</td><td>0.01</td><td>4653.40</td><td>4629.01</td><td>4696.60</td><td>1.86</td><td>10219.02</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>60</td><td>2026.08.25 05:22</td><td>buy</td><td>25</td><td>0.01</td><td>4653.73</td><td>4628.49</td><td>4704.22</td><td colspan=2></td></tr>
-<tr align=right><td>61</td><td>2026.08.25 05:36</td><td>buy</td><td>26</td><td>0.01</td><td>4644.59</td><td>4618.22</td><td>4697.33</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>62</td><td>2026.08.25 05:52</td><td>s/l</td><td>25</td><td>0.01</td><td>4628.49</td><td>4628.49</td><td>4704.22</td><td>-25.24</td><td>10193.78</td></tr>
-<tr align=right><td>63</td><td>2026.08.25 05:52</td><td>s/l</td><td>26</td><td>0.01</td><td>4618.22</td><td>4618.22</td><td>4697.33</td><td>-26.37</td><td>10167.41</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>64</td><td>2026.08.25 05:53</td><td>buy</td><td>27</td><td>0.01</td><td>4625.51</td><td>4596.20</td><td>4684.12</td><td colspan=2></td></tr>
-<tr align=right><td>65</td><td>2026.08.25 18:38</td><td>modify</td><td>27</td><td>0.01</td><td>4625.51</td><td>4625.51</td><td>4684.12</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>66</td><td>2026.08.25 22:16</td><td>close</td><td>27</td><td>0.01</td><td>4663.22</td><td>4625.51</td><td>4684.12</td><td>37.71</td><td>10205.12</td></tr>
-<tr align=right><td>67</td><td>2026.08.25 22:30</td><td>buy</td><td>28</td><td>0.01</td><td>4661.22</td><td>4645.66</td><td>4692.35</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>68</td><td>2026.08.26 03:24</td><td>s/l</td><td>28</td><td>0.01</td><td>4645.66</td><td>4645.66</td><td>4692.35</td><td>-16.16</td><td>10188.96</td></tr>
-<tr align=right><td>69</td><td>2026.08.26 03:25</td><td>buy</td><td>29</td><td>0.01</td><td>4645.66</td><td>4634.46</td><td>4668.07</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>70</td><td>2026.08.26 03:54</td><td>s/l</td><td>29</td><td>0.01</td><td>4634.46</td><td>4634.46</td><td>4668.07</td><td>-11.20</td><td>10177.76</td></tr>
-<tr align=right><td>71</td><td>2026.08.26 03:55</td><td>buy</td><td>30</td><td>0.01</td><td>4636.36</td><td>4623.39</td><td>4662.31</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>72</td><td>2026.08.26 04:17</td><td>modify</td><td>30</td><td>0.01</td><td>4636.36</td><td>4636.36</td><td>4662.31</td><td colspan=2></td></tr>
-<tr align=right><td>73</td><td>2026.08.26 05:32</td><td>t/p</td><td>30</td><td>0.01</td><td>4662.31</td><td>4636.36</td><td>4662.31</td><td>25.95</td><td>10203.71</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>74</td><td>2026.08.26 05:54</td><td>buy</td><td>31</td><td>0.01</td><td>4662.09</td><td>4642.83</td><td>4700.61</td><td colspan=2></td></tr>
-<tr align=right><td>75</td><td>2026.08.26 06:46</td><td>s/l</td><td>31</td><td>0.01</td><td>4642.83</td><td>4642.83</td><td>4700.61</td><td>-19.26</td><td>10184.45</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>76</td><td>2026.08.26 06:47</td><td>buy</td><td>32</td><td>0.01</td><td>4644.55</td><td>4624.26</td><td>4685.12</td><td colspan=2></td></tr>
-<tr align=right><td>77</td><td>2026.08.26 11:16</td><td>s/l</td><td>32</td><td>0.01</td><td>4624.26</td><td>4624.26</td><td>4685.12</td><td>-20.29</td><td>10164.16</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>78</td><td>2026.08.26 11:18</td><td>buy</td><td>33</td><td>0.02</td><td>4625.20</td><td>4611.20</td><td>4653.19</td><td colspan=2></td></tr>
-<tr align=right><td>79</td><td>2026.08.26 15:55</td><td>s/l</td><td>33</td><td>0.02</td><td>4611.20</td><td>4611.20</td><td>4653.19</td><td>-28.00</td><td>10136.16</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>80</td><td>2026.08.26 15:56</td><td>buy</td><td>34</td><td>0.02</td><td>4615.17</td><td>4599.87</td><td>4645.77</td><td colspan=2></td></tr>
-<tr align=right><td>81</td><td>2026.08.26 16:17</td><td>s/l</td><td>34</td><td>0.02</td><td>4599.87</td><td>4599.87</td><td>4645.77</td><td>-30.60</td><td>10105.56</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>82</td><td>2026.08.26 16:18</td><td>buy</td><td>35</td><td>0.03</td><td>4606.77</td><td>4589.40</td><td>4641.51</td><td colspan=2></td></tr>
-<tr align=right><td>83</td><td>2026.08.26 16:50</td><td>modify</td><td>35</td><td>0.03</td><td>4606.77</td><td>4606.77</td><td>4641.51</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>84</td><td>2026.08.26 17:55</td><td>s/l</td><td>35</td><td>0.03</td><td>4606.77</td><td>4606.77</td><td>4641.51</td><td>0.00</td><td>10105.56</td></tr>
-<tr align=right><td>85</td><td>2026.08.26 17:56</td><td>buy</td><td>36</td><td>0.02</td><td>4611.80</td><td>4588.54</td><td>4658.32</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>86</td><td>2026.08.26 18:06</td><td>s/l</td><td>36</td><td>0.02</td><td>4588.54</td><td>4588.54</td><td>4658.32</td><td>-46.52</td><td>10059.04</td></tr>
-<tr align=right><td>87</td><td>2026.08.26 18:07</td><td>buy</td><td>37</td><td>0.03</td><td>4591.15</td><td>4565.91</td><td>4641.62</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>88</td><td>2026.08.27 02:18</td><td>modify</td><td>37</td><td>0.03</td><td>4591.15</td><td>4591.15</td><td>4641.62</td><td colspan=2></td></tr>
-<tr align=right><td>89</td><td>2026.08.27 05:02</td><td>t/p</td><td>37</td><td>0.03</td><td>4641.62</td><td>4591.15</td><td>4641.62</td><td>146.01</td><td>10205.05</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>90</td><td>2026.08.27 05:20</td><td>buy</td><td>38</td><td>0.04</td><td>4639.13</td><td>4618.71</td><td>4679.98</td><td colspan=2></td></tr>
-<tr align=right><td>91</td><td>2026.08.27 05:21</td><td>close</td><td>38</td><td>0.04</td><td>4639.83</td><td>4618.71</td><td>4679.98</td><td>2.80</td><td>10207.85</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>92</td><td>2026.08.27 05:21</td><td>buy</td><td>39</td><td>0.04</td><td>4640.16</td><td>4619.74</td><td>4681.01</td><td colspan=2></td></tr>
-<tr align=right><td>93</td><td>2026.08.27 05:23</td><td>buy</td><td>40</td><td>0.01</td><td>4640.19</td><td>4619.77</td><td>4681.04</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>94</td><td>2026.08.27 07:31</td><td>s/l</td><td>39</td><td>0.04</td><td>4619.74</td><td>4619.74</td><td>4681.01</td><td>-81.68</td><td>10126.17</td></tr>
-<tr align=right><td>95</td><td>2026.08.27 07:31</td><td>s/l</td><td>40</td><td>0.01</td><td>4619.77</td><td>4619.77</td><td>4681.04</td><td>-20.42</td><td>10105.75</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>96</td><td>2026.08.27 07:32</td><td>buy</td><td>41</td><td>0.01</td><td>4620.29</td><td>4602.30</td><td>4656.27</td><td colspan=2></td></tr>
-<tr align=right><td>97</td><td>2026.08.27 08:53</td><td>s/l</td><td>41</td><td>0.01</td><td>4602.30</td><td>4602.30</td><td>4656.27</td><td>-17.99</td><td>10087.76</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>98</td><td>2026.08.27 08:54</td><td>buy</td><td>42</td><td>0.02</td><td>4604.12</td><td>4590.91</td><td>4630.54</td><td colspan=2></td></tr>
-<tr align=right><td>99</td><td>2026.08.27 12:37</td><td>s/l</td><td>42</td><td>0.02</td><td>4590.91</td><td>4590.91</td><td>4630.54</td><td>-26.42</td><td>10061.34</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>100</td><td>2026.08.27 12:38</td><td>buy</td><td>43</td><td>0.02</td><td>4583.90</td><td>4568.68</td><td>4614.33</td><td colspan=2></td></tr>
-<tr align=right><td>101</td><td>2026.08.27 14:42</td><td>modify</td><td>43</td><td>0.02</td><td>4583.90</td><td>4583.90</td><td>4614.33</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>102</td><td>2026.08.27 15:49</td><td>s/l</td><td>43</td><td>0.02</td><td>4583.90</td><td>4583.90</td><td>4614.33</td><td>0.00</td><td>10061.34</td></tr>
-<tr align=right><td>103</td><td>2026.08.27 15:50</td><td>buy</td><td>44</td><td>0.02</td><td>4583.54</td><td>4566.43</td><td>4617.77</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>104</td><td>2026.08.27 16:49</td><td>s/l</td><td>44</td><td>0.02</td><td>4566.43</td><td>4566.43</td><td>4617.77</td><td>-34.22</td><td>10027.12</td></tr>
-<tr align=right><td>105</td><td>2026.08.27 16:50</td><td>buy</td><td>45</td><td>0.03</td><td>4576.94</td><td>4559.43</td><td>4611.96</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>106</td><td>2026.08.27 17:44</td><td>modify</td><td>45</td><td>0.03</td><td>4576.94</td><td>4576.94</td><td>4611.96</td><td colspan=2></td></tr>
-<tr align=right><td>107</td><td>2026.08.27 19:02</td><td>t/p</td><td>45</td><td>0.03</td><td>4611.96</td><td>4576.94</td><td>4611.96</td><td>105.06</td><td>10132.18</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>108</td><td>2026.08.27 19:13</td><td>buy</td><td>46</td><td>0.01</td><td>4606.71</td><td>4583.24</td><td>4653.64</td><td colspan=2></td></tr>
-<tr align=right><td>109</td><td>2026.08.28 04:39</td><td>s/l</td><td>46</td><td>0.01</td><td>4583.24</td><td>4583.24</td><td>4653.64</td><td>-24.07</td><td>10108.11</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>110</td><td>2026.08.28 04:40</td><td>buy</td><td>47</td><td>0.01</td><td>4580.86</td><td>4566.33</td><td>4609.93</td><td colspan=2></td></tr>
-<tr align=right><td>111</td><td>2026.08.28 09:50</td><td>modify</td><td>47</td><td>0.01</td><td>4580.86</td><td>4580.86</td><td>4609.93</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>112</td><td>2026.08.28 09:58</td><td>t/p</td><td>47</td><td>0.01</td><td>4609.93</td><td>4580.86</td><td>4609.93</td><td>29.07</td><td>10137.18</td></tr>
-<tr align=right><td>113</td><td>2026.08.28 10:11</td><td>buy</td><td>48</td><td>0.01</td><td>4597.33</td><td>4581.14</td><td>4629.72</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>114</td><td>2026.08.28 11:02</td><td>modify</td><td>48</td><td>0.01</td><td>4597.33</td><td>4597.33</td><td>4629.72</td><td colspan=2></td></tr>
-<tr align=right><td>115</td><td>2026.08.28 13:53</td><td>s/l</td><td>48</td><td>0.01</td><td>4597.33</td><td>4597.33</td><td>4629.72</td><td>0.00</td><td>10137.18</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>116</td><td>2026.08.28 13:54</td><td>buy</td><td>49</td><td>0.01</td><td>4598.33</td><td>4586.56</td><td>4621.86</td><td colspan=2></td></tr>
-<tr align=right><td>117</td><td>2026.08.28 16:49</td><td>modify</td><td>49</td><td>0.01</td><td>4598.33</td><td>4598.33</td><td>4621.86</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>118</td><td>2026.08.28 16:59</td><td>t/p</td><td>49</td><td>0.01</td><td>4621.86</td><td>4598.33</td><td>4621.86</td><td>23.53</td><td>10160.71</td></tr>
-<tr align=right><td>119</td><td>2026.08.28 17:02</td><td>buy</td><td>50</td><td>0.01</td><td>4593.95</td><td>4574.92</td><td>4632.02</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>120</td><td>2026.08.28 17:05</td><td>s/l</td><td>50</td><td>0.01</td><td>4574.92</td><td>4574.92</td><td>4632.02</td><td>-19.03</td><td>10141.68</td></tr>
-<tr align=right><td>121</td><td>2026.08.28 17:06</td><td>buy</td><td>51</td><td>0.01</td><td>4558.51</td><td>4539.48</td><td>4596.58</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>122</td><td>2026.08.28 17:28</td><td>s/l</td><td>51</td><td>0.01</td><td>4539.48</td><td>4539.48</td><td>4596.58</td><td>-19.03</td><td>10122.65</td></tr>
-<tr align=right><td>123</td><td>2026.08.28 17:42</td><td>buy</td><td>52</td><td>0.01</td><td>4563.15</td><td>4527.81</td><td>4633.82</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>124</td><td>2026.08.28 18:57</td><td>s/l</td><td>52</td><td>0.01</td><td>4527.81</td><td>4527.81</td><td>4633.82</td><td>-35.34</td><td>10087.31</td></tr>
-<tr align=right><td>125</td><td>2026.08.28 19:39</td><td>sell</td><td>53</td><td>0.01</td><td>4485.00</td><td>4543.04</td><td>4368.91</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>126</td><td>2026.08.31 05:04</td><td>modify</td><td>53</td><td>0.01</td><td>4485.00</td><td>4485.00</td><td>4368.91</td><td colspan=2></td></tr>
-<tr align=right><td>127</td><td>2026.09.01 11:31</td><td>close</td><td>53</td><td>0.01</td><td>4377.73</td><td>4485.00</td><td>4368.91</td><td>107.65</td><td>10194.96</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>128</td><td>2026.09.01 11:55</td><td>sell</td><td>54</td><td>0.01</td><td>4376.80</td><td>4400.78</td><td>4328.85</td><td colspan=2></td></tr>
-<tr align=right><td>129</td><td>2026.09.01 16:01</td><td>modify</td><td>54</td><td>0.01</td><td>4376.80</td><td>4376.80</td><td>4328.85</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>130</td><td>2026.09.01 16:13</td><td>t/p</td><td>54</td><td>0.01</td><td>4328.85</td><td>4376.80</td><td>4328.85</td><td>47.95</td><td>10242.91</td></tr>
-<tr align=right><td>131</td><td>2026.09.01 16:26</td><td>sell</td><td>55</td><td>0.01</td><td>4338.78</td><td>4361.97</td><td>4292.39</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>132</td><td>2026.09.01 16:45</td><td>s/l</td><td>55</td><td>0.01</td><td>4361.97</td><td>4361.97</td><td>4292.39</td><td>-23.19</td><td>10219.72</td></tr>
-<tr align=right><td>133</td><td>2026.09.01 16:46</td><td>sell</td><td>56</td><td>0.01</td><td>4361.10</td><td>4386.16</td><td>4310.97</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>134</td><td>2026.09.01 21:11</td><td>modify</td><td>56</td><td>0.01</td><td>4361.10</td><td>4361.10</td><td>4310.97</td><td colspan=2></td></tr>
-<tr align=right><td>135</td><td>2026.09.01 22:40</td><td>close</td><td>56</td><td>0.01</td><td>4322.97</td><td>4361.10</td><td>4310.97</td><td>38.13</td><td>10257.85</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>136</td><td>2026.09.01 22:59</td><td>sell</td><td>57</td><td>0.01</td><td>4324.50</td><td>4341.29</td><td>4290.92</td><td colspan=2></td></tr>
-<tr align=right><td>137</td><td>2026.09.02 04:06</td><td>modify</td><td>57</td><td>0.01</td><td>4324.50</td><td>4324.50</td><td>4290.92</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>138</td><td>2026.09.02 04:16</td><td>s/l</td><td>57</td><td>0.01</td><td>4324.50</td><td>4324.50</td><td>4290.92</td><td>0.19</td><td>10258.04</td></tr>
-<tr align=right><td>139</td><td>2026.09.02 04:17</td><td>sell</td><td>58</td><td>0.01</td><td>4324.67</td><td>4341.87</td><td>4290.26</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>140</td><td>2026.09.02 04:39</td><td>modify</td><td>58</td><td>0.01</td><td>4324.67</td><td>4324.67</td><td>4290.26</td><td colspan=2></td></tr>
-<tr align=right><td>141</td><td>2026.09.02 04:59</td><td>t/p</td><td>58</td><td>0.01</td><td>4290.26</td><td>4324.67</td><td>4290.26</td><td>34.41</td><td>10292.45</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>142</td><td>2026.09.02 05:16</td><td>sell</td><td>59</td><td>0.01</td><td>4297.92</td><td>4321.80</td><td>4250.16</td><td colspan=2></td></tr>
-<tr align=right><td>143</td><td>2026.09.02 08:32</td><td>s/l</td><td>59</td><td>0.01</td><td>4321.80</td><td>4321.80</td><td>4250.16</td><td>-23.88</td><td>10268.57</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>144</td><td>2026.09.02 08:33</td><td>sell</td><td>60</td><td>0.01</td><td>4322.25</td><td>4340.97</td><td>4284.81</td><td colspan=2></td></tr>
-<tr align=right><td>145</td><td>2026.09.02 13:07</td><td>modify</td><td>60</td><td>0.01</td><td>4322.25</td><td>4322.25</td><td>4284.81</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>146</td><td>2026.09.02 14:15</td><td>s/l</td><td>60</td><td>0.01</td><td>4322.25</td><td>4322.25</td><td>4284.81</td><td>0.00</td><td>10268.57</td></tr>
-<tr align=right><td>147</td><td>2026.09.02 14:16</td><td>sell</td><td>61</td><td>0.01</td><td>4320.82</td><td>4335.88</td><td>4290.71</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>148</td><td>2026.09.02 15:05</td><td>s/l</td><td>61</td><td>0.01</td><td>4335.88</td><td>4335.88</td><td>4290.71</td><td>-15.06</td><td>10253.51</td></tr>
-<tr align=right><td>149</td><td>2026.09.02 15:06</td><td>sell</td><td>62</td><td>0.01</td><td>4335.47</td><td>4351.82</td><td>4302.77</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>150</td><td>2026.09.02 16:27</td><td>s/l</td><td>62</td><td>0.01</td><td>4351.82</td><td>4351.82</td><td>4302.77</td><td>-16.35</td><td>10237.16</td></tr>
-<tr align=right><td>151</td><td>2026.09.02 16:28</td><td>sell</td><td>63</td><td>0.02</td><td>4356.50</td><td>4374.68</td><td>4320.14</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>152</td><td>2026.09.02 16:44</td><td>s/l</td><td>63</td><td>0.02</td><td>4374.68</td><td>4374.68</td><td>4320.14</td><td>-36.36</td><td>10200.80</td></tr>
-<tr align=right><td>153</td><td>2026.09.02 16:45</td><td>sell</td><td>64</td><td>0.02</td><td>4377.68</td><td>4400.59</td><td>4331.86</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>154</td><td>2026.09.03 04:08</td><td>s/l</td><td>64</td><td>0.02</td><td>4400.59</td><td>4400.59</td><td>4331.86</td><td>-44.68</td><td>10156.12</td></tr>
-<tr align=right><td>155</td><td>2026.09.03 04:09</td><td>sell</td><td>65</td><td>0.10</td><td>4401.23</td><td>4411.06</td><td>4381.57</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>156</td><td>2026.09.03 04:59</td><td>s/l</td><td>65</td><td>0.10</td><td>4411.06</td><td>4411.06</td><td>4381.57</td><td>-98.30</td><td>10057.82</td></tr>
-<tr align=right><td>157</td><td>2026.09.03 05:00</td><td>sell</td><td>66</td><td>0.09</td><td>4410.33</td><td>4425.71</td><td>4379.58</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>158</td><td>2026.09.03 06:08</td><td>s/l</td><td>66</td><td>0.09</td><td>4425.71</td><td>4425.71</td><td>4379.58</td><td>-138.42</td><td>9919.40</td></tr>
-<tr align=right><td>159</td><td>2026.09.03 06:09</td><td>sell</td><td>67</td><td>0.12</td><td>4425.06</td><td>4443.09</td><td>4389.00</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>160</td><td>2026.09.03 11:06</td><td>s/l</td><td>67</td><td>0.12</td><td>4443.09</td><td>4443.09</td><td>4389.00</td><td>-216.36</td><td>9703.04</td></tr>
-<tr align=right><td>161</td><td>2026.09.03 11:07</td><td>sell</td><td>68</td><td>0.19</td><td>4441.13</td><td>4458.60</td><td>4406.19</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>162</td><td>2026.09.03 13:13</td><td>modify</td><td>68</td><td>0.19</td><td>4441.13</td><td>4441.13</td><td>4406.19</td><td colspan=2></td></tr>
-<tr align=right><td>163</td><td>2026.09.03 14:53</td><td>s/l</td><td>68</td><td>0.19</td><td>4441.13</td><td>4441.13</td><td>4406.19</td><td>0.00</td><td>9703.04</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>164</td><td>2026.09.03 14:54</td><td>sell</td><td>69</td><td>0.22</td><td>4439.27</td><td>4454.10</td><td>4409.62</td><td colspan=2></td></tr>
-<tr align=right><td>165</td><td>2026.09.03 15:31</td><td>s/l</td><td>69</td><td>0.22</td><td>4454.10</td><td>4454.10</td><td>4409.62</td><td>-326.26</td><td>9376.78</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>166</td><td>2026.09.03 16:14</td><td>buy</td><td>70</td><td>0.22</td><td>4485.73</td><td>4463.15</td><td>4530.89</td><td colspan=2></td></tr>
-<tr align=right><td>167</td><td>2026.09.03 16:47</td><td>s/l</td><td>70</td><td>0.22</td><td>4463.15</td><td>4463.15</td><td>4530.89</td><td>-496.76</td><td>8880.02</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>168</td><td>2026.09.03 16:48</td><td>buy</td><td>71</td><td>0.45</td><td>4460.63</td><td>4435.54</td><td>4510.82</td><td colspan=2></td></tr>
-<tr align=right><td>169</td><td>2026.09.03 18:01</td><td>modify</td><td>71</td><td>0.45</td><td>4460.63</td><td>4460.63</td><td>4510.82</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>170</td><td>2026.09.03 18:19</td><td>close</td><td>71</td><td>0.45</td><td>4507.38</td><td>4460.63</td><td>4510.82</td><td>2103.75</td><td>10983.77</td></tr>
-<tr align=right><td>171</td><td>2026.09.03 18:34</td><td>buy</td><td>72</td><td>0.01</td><td>4500.66</td><td>4469.28</td><td>4563.42</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>172</td><td>2026.09.04 04:28</td><td>s/l</td><td>72</td><td>0.01</td><td>4469.28</td><td>4469.28</td><td>4563.42</td><td>-31.98</td><td>10951.79</td></tr>
-<tr align=right><td>173</td><td>2026.09.04 04:29</td><td>buy</td><td>73</td><td>0.01</td><td>4471.52</td><td>4459.44</td><td>4495.68</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>174</td><td>2026.09.04 10:44</td><td>modify</td><td>73</td><td>0.01</td><td>4471.52</td><td>4471.52</td><td>4495.68</td><td colspan=2></td></tr>
-<tr align=right><td>175</td><td>2026.09.04 12:12</td><td>s/l</td><td>73</td><td>0.01</td><td>4471.52</td><td>4471.52</td><td>4495.68</td><td>0.00</td><td>10951.79</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>176</td><td>2026.09.04 12:13</td><td>buy</td><td>74</td><td>0.01</td><td>4471.43</td><td>4456.95</td><td>4500.40</td><td colspan=2></td></tr>
-<tr align=right><td>177</td><td>2026.09.04 15:31</td><td>s/l</td><td>74</td><td>0.01</td><td>4456.95</td><td>4456.95</td><td>4500.40</td><td>-14.48</td><td>10937.31</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>178</td><td>2026.09.04 15:52</td><td>sell</td><td>75</td><td>0.01</td><td>4401.97</td><td>4426.84</td><td>4352.24</td><td colspan=2></td></tr>
-<tr align=right><td>179</td><td>2026.09.04 16:01</td><td>modify</td><td>75</td><td>0.01</td><td>4401.97</td><td>4401.97</td><td>4352.24</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>180</td><td>2026.09.04 16:24</td><td>s/l</td><td>75</td><td>0.01</td><td>4401.97</td><td>4401.97</td><td>4352.24</td><td>0.00</td><td>10937.31</td></tr>
-<tr align=right><td>181</td><td>2026.09.04 16:25</td><td>sell</td><td>76</td><td>0.01</td><td>4404.94</td><td>4436.40</td><td>4342.02</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>182</td><td>2026.09.04 17:16</td><td>s/l</td><td>76</td><td>0.01</td><td>4436.40</td><td>4436.40</td><td>4342.02</td><td>-31.46</td><td>10905.85</td></tr>
-<tr align=right><td>183</td><td>2026.09.04 17:17</td><td>sell</td><td>77</td><td>0.01</td><td>4433.46</td><td>4474.03</td><td>4352.32</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>184</td><td>2026.09.07 04:19</td><td>modify</td><td>77</td><td>0.01</td><td>4433.46</td><td>4433.46</td><td>4352.32</td><td colspan=2></td></tr>
-<tr align=right><td>185</td><td>2026.09.08 04:24</td><td>s/l</td><td>77</td><td>0.01</td><td>4433.46</td><td>4433.46</td><td>4352.32</td><td>0.38</td><td>10906.23</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>186</td><td>2026.09.08 04:25</td><td>sell</td><td>78</td><td>0.02</td><td>4433.59</td><td>4449.65</td><td>4401.47</td><td colspan=2></td></tr>
-<tr align=right><td>187</td><td>2026.09.08 09:02</td><td>modify</td><td>78</td><td>0.02</td><td>4433.59</td><td>4433.59</td><td>4401.47</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>188</td><td>2026.09.08 09:28</td><td>t/p</td><td>78</td><td>0.02</td><td>4401.47</td><td>4433.59</td><td>4401.47</td><td>64.24</td><td>10970.47</td></tr>
-<tr align=right><td>189</td><td>2026.09.08 09:43</td><td>sell</td><td>79</td><td>0.02</td><td>4405.98</td><td>4423.68</td><td>4370.58</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>190</td><td>2026.09.08 10:39</td><td>close</td><td>79</td><td>0.02</td><td>4394.99</td><td>4423.68</td><td>4370.58</td><td>21.98</td><td>10992.45</td></tr>
-<tr align=right><td>191</td><td>2026.09.08 11:20</td><td>sell</td><td>80</td><td>0.01</td><td>4393.55</td><td>4412.53</td><td>4355.60</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>192</td><td>2026.09.08 16:01</td><td>s/l</td><td>80</td><td>0.01</td><td>4412.53</td><td>4412.53</td><td>4355.60</td><td>-18.98</td><td>10973.47</td></tr>
-<tr align=right><td>193</td><td>2026.09.08 16:02</td><td>sell</td><td>81</td><td>0.01</td><td>4404.69</td><td>4425.35</td><td>4363.36</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>194</td><td>2026.09.08 19:10</td><td>modify</td><td>81</td><td>0.01</td><td>4404.69</td><td>4404.69</td><td>4363.36</td><td colspan=2></td></tr>
-<tr align=right><td>195</td><td>2026.09.08 21:49</td><td>close</td><td>81</td><td>0.01</td><td>4370.75</td><td>4404.69</td><td>4363.36</td><td>33.94</td><td>11007.41</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>196</td><td>2026.09.08 22:09</td><td>sell</td><td>82</td><td>0.01</td><td>4371.67</td><td>4389.57</td><td>4335.87</td><td colspan=2></td></tr>
-<tr align=right><td>197</td><td>2026.09.08 23:50</td><td>modify</td><td>82</td><td>0.01</td><td>4371.67</td><td>4371.67</td><td>4335.87</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>198</td><td>2026.09.09 04:28</td><td>s/l</td><td>82</td><td>0.01</td><td>4371.67</td><td>4371.67</td><td>4335.87</td><td>0.19</td><td>11007.60</td></tr>
-<tr align=right><td>199</td><td>2026.09.09 04:29</td><td>sell</td><td>83</td><td>0.01</td><td>4371.01</td><td>4386.90</td><td>4339.23</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>200</td><td>2026.09.09 08:13</td><td>s/l</td><td>83</td><td>0.01</td><td>4386.90</td><td>4386.90</td><td>4339.23</td><td>-15.89</td><td>10991.71</td></tr>
-<tr align=right><td>201</td><td>2026.09.09 08:14</td><td>sell</td><td>84</td><td>0.01</td><td>4387.72</td><td>4399.74</td><td>4363.67</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>202</td><td>2026.09.09 08:53</td><td>s/l</td><td>84</td><td>0.01</td><td>4399.74</td><td>4399.74</td><td>4363.67</td><td>-12.02</td><td>10979.69</td></tr>
-<tr align=right><td>203</td><td>2026.09.09 08:54</td><td>sell</td><td>85</td><td>0.01</td><td>4398.35</td><td>4410.99</td><td>4373.07</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>204</td><td>2026.09.09 10:46</td><td>s/l</td><td>85</td><td>0.01</td><td>4410.99</td><td>4410.99</td><td>4373.07</td><td>-12.64</td><td>10967.05</td></tr>
-<tr align=right><td>205</td><td>2026.09.09 10:47</td><td>sell</td><td>86</td><td>0.02</td><td>4411.35</td><td>4425.15</td><td>4383.75</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>206</td><td>2026.09.09 12:32</td><td>modify</td><td>86</td><td>0.02</td><td>4411.35</td><td>4411.35</td><td>4383.75</td><td colspan=2></td></tr>
-<tr align=right><td>207</td><td>2026.09.09 14:50</td><td>s/l</td><td>86</td><td>0.02</td><td>4411.35</td><td>4411.35</td><td>4383.75</td><td>0.00</td><td>10967.05</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>208</td><td>2026.09.09 14:51</td><td>sell</td><td>87</td><td>0.02</td><td>4413.26</td><td>4424.78</td><td>4390.23</td><td colspan=2></td></tr>
-<tr align=right><td>209</td><td>2026.09.09 15:07</td><td>modify</td><td>87</td><td>0.02</td><td>4413.26</td><td>4413.26</td><td>4390.23</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>210</td><td>2026.09.09 16:12</td><td>s/l</td><td>87</td><td>0.02</td><td>4413.26</td><td>4413.26</td><td>4390.23</td><td>0.00</td><td>10967.05</td></tr>
-<tr align=right><td>211</td><td>2026.09.09 16:13</td><td>sell</td><td>88</td><td>0.02</td><td>4412.11</td><td>4426.59</td><td>4383.14</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>212</td><td>2026.09.09 16:25</td><td>s/l</td><td>88</td><td>0.02</td><td>4426.59</td><td>4426.59</td><td>4383.14</td><td>-28.96</td><td>10938.09</td></tr>
-<tr align=right><td>213</td><td>2026.09.09 16:26</td><td>sell</td><td>89</td><td>0.02</td><td>4425.98</td><td>4442.04</td><td>4393.86</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>214</td><td>2026.09.09 18:02</td><td>modify</td><td>89</td><td>0.02</td><td>4425.98</td><td>4425.98</td><td>4393.86</td><td colspan=2></td></tr>
-<tr align=right><td>215</td><td>2026.09.09 18:06</td><td>t/p</td><td>89</td><td>0.02</td><td>4393.86</td><td>4425.98</td><td>4393.86</td><td>64.24</td><td>11002.33</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>216</td><td>2026.09.09 18:26</td><td>sell</td><td>90</td><td>0.01</td><td>4389.24</td><td>4419.69</td><td>4328.35</td><td colspan=2></td></tr>
-<tr align=right><td>217</td><td>2026.09.09 20:07</td><td>s/l</td><td>90</td><td>0.01</td><td>4419.69</td><td>4419.69</td><td>4328.35</td><td>-30.45</td><td>10971.88</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>218</td><td>2026.09.09 20:08</td><td>sell</td><td>91</td><td>0.01</td><td>4418.27</td><td>4448.76</td><td>4357.30</td><td colspan=2></td></tr>
-<tr align=right><td>219</td><td>2026.09.10 13:34</td><td>modify</td><td>91</td><td>0.01</td><td>4418.27</td><td>4418.27</td><td>4357.30</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>220</td><td>2026.09.10 15:25</td><td>close</td><td>91</td><td>0.01</td><td>4367.61</td><td>4418.27</td><td>4357.30</td><td>51.23</td><td>11023.11</td></tr>
-<tr align=right><td>221</td><td>2026.09.10 15:57</td><td>sell</td><td>92</td><td>0.01</td><td>4338.27</td><td>4362.50</td><td>4289.82</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>222</td><td>2026.09.10 16:33</td><td>s/l</td><td>92</td><td>0.01</td><td>4362.50</td><td>4362.50</td><td>4289.82</td><td>-24.23</td><td>10998.88</td></tr>
-<tr align=right><td>223</td><td>2026.09.10 16:34</td><td>sell</td><td>93</td><td>0.01</td><td>4367.25</td><td>4396.96</td><td>4307.82</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>224</td><td>2026.09.10 21:31</td><td>modify</td><td>93</td><td>0.01</td><td>4367.25</td><td>4367.25</td><td>4307.82</td><td colspan=2></td></tr>
-<tr align=right><td>225</td><td>2026.09.10 21:41</td><td>close</td><td>93</td><td>0.01</td><td>4332.52</td><td>4367.25</td><td>4307.82</td><td>34.73</td><td>11033.61</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>226</td><td>2026.09.10 21:53</td><td>sell</td><td>94</td><td>0.01</td><td>4337.27</td><td>4356.94</td><td>4297.94</td><td colspan=2></td></tr>
-<tr align=right><td>227</td><td>2026.09.10 22:03</td><td>modify</td><td>94</td><td>0.01</td><td>4337.27</td><td>4337.27</td><td>4297.94</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>228</td><td>2026.09.11 04:03</td><td>s/l</td><td>94</td><td>0.01</td><td>4337.27</td><td>4337.27</td><td>4297.94</td><td>0.19</td><td>11033.80</td></tr>
-<tr align=right><td>229</td><td>2026.09.11 04:04</td><td>sell</td><td>95</td><td>0.01</td><td>4339.40</td><td>4351.22</td><td>4315.75</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>230</td><td>2026.09.11 04:22</td><td>modify</td><td>95</td><td>0.01</td><td>4339.40</td><td>4339.40</td><td>4315.75</td><td colspan=2></td></tr>
-<tr align=right><td>231</td><td>2026.09.11 06:08</td><td>t/p</td><td>95</td><td>0.01</td><td>4315.75</td><td>4339.40</td><td>4315.75</td><td>23.65</td><td>11057.45</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>232</td><td>2026.09.11 06:42</td><td>sell</td><td>96</td><td>0.01</td><td>4308.93</td><td>4330.22</td><td>4266.36</td><td colspan=2></td></tr>
-<tr align=right><td>233</td><td>2026.09.11 07:31</td><td>s/l</td><td>96</td><td>0.01</td><td>4330.22</td><td>4330.22</td><td>4266.36</td><td>-21.29</td><td>11036.16</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>234</td><td>2026.09.11 07:32</td><td>sell</td><td>97</td><td>0.01</td><td>4329.16</td><td>4352.32</td><td>4282.85</td><td colspan=2></td></tr>
-<tr align=right><td>235</td><td>2026.09.11 08:57</td><td>s/l</td><td>97</td><td>0.01</td><td>4352.32</td><td>4352.32</td><td>4282.85</td><td>-23.16</td><td>11013.00</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>236</td><td>2026.09.11 08:58</td><td>sell</td><td>98</td><td>0.01</td><td>4349.25</td><td>4370.33</td><td>4307.08</td><td colspan=2></td></tr>
-<tr align=right><td>237</td><td>2026.09.11 15:08</td><td>modify</td><td>98</td><td>0.01</td><td>4349.25</td><td>4349.25</td><td>4307.08</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>238</td><td>2026.09.11 15:31</td><td>s/l</td><td>98</td><td>0.01</td><td>4349.25</td><td>4349.25</td><td>4307.08</td><td>0.00</td><td>11013.00</td></tr>
-<tr align=right><td>239</td><td>2026.09.11 15:36</td><td>sell</td><td>99</td><td>0.02</td><td>4335.33</td><td>4350.41</td><td>4305.17</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>240</td><td>2026.09.11 15:40</td><td>s/l</td><td>99</td><td>0.02</td><td>4350.41</td><td>4350.41</td><td>4305.17</td><td>-30.16</td><td>10982.84</td></tr>
-<tr align=right><td>241</td><td>2026.09.11 15:41</td><td>sell</td><td>100</td><td>0.03</td><td>4360.85</td><td>4375.93</td><td>4330.69</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>242</td><td>2026.09.11 15:52</td><td>s/l</td><td>100</td><td>0.03</td><td>4375.93</td><td>4375.93</td><td>4330.69</td><td>-45.24</td><td>10937.60</td></tr>
-<tr align=right><td>243</td><td>2026.09.11 15:53</td><td>sell</td><td>101</td><td>0.03</td><td>4377.34</td><td>4401.13</td><td>4329.76</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>244</td><td>2026.09.11 17:00</td><td>s/l</td><td>101</td><td>0.03</td><td>4401.13</td><td>4401.13</td><td>4329.76</td><td>-71.37</td><td>10866.23</td></tr>
-<tr align=right><td>245</td><td>2026.09.11 17:49</td><td>sell</td><td>102</td><td>0.02</td><td>4379.47</td><td>4417.13</td><td>4304.16</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>246</td><td>2026.09.14 01:00</td><td>modify</td><td>102</td><td>0.02</td><td>4379.47</td><td>4379.47</td><td>4304.16</td><td colspan=2></td></tr>
-<tr align=right><td>247</td><td>2026.09.14 11:57</td><td>t/p</td><td>102</td><td>0.02</td><td>4304.16</td><td>4379.47</td><td>4304.16</td><td>151.00</td><td>11017.23</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>248</td><td>2026.09.14 12:10</td><td>sell</td><td>103</td><td>0.06</td><td>4310.39</td><td>4327.63</td><td>4275.92</td><td colspan=2></td></tr>
-<tr align=right><td>249</td><td>2026.09.14 12:19</td><td>close</td><td>103</td><td>0.06</td><td>4297.70</td><td>4327.63</td><td>4275.92</td><td>76.14</td><td>11093.37</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>250</td><td>2026.09.14 12:58</td><td>sell</td><td>104</td><td>0.01</td><td>4286.08</td><td>4304.20</td><td>4249.85</td><td colspan=2></td></tr>
-<tr align=right><td>251</td><td>2026.09.14 15:56</td><td>modify</td><td>104</td><td>0.01</td><td>4286.08</td><td>4286.08</td><td>4249.85</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>252</td><td>2026.09.14 18:07</td><td>s/l</td><td>104</td><td>0.01</td><td>4286.08</td><td>4286.08</td><td>4249.85</td><td>0.00</td><td>11093.37</td></tr>
-<tr align=right><td>253</td><td>2026.09.14 18:08</td><td>sell</td><td>105</td><td>0.01</td><td>4283.61</td><td>4309.86</td><td>4231.12</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>254</td><td>2026.09.14 19:48</td><td>s/l</td><td>105</td><td>0.01</td><td>4309.86</td><td>4309.86</td><td>4231.12</td><td>-26.25</td><td>11067.12</td></tr>
-<tr align=right><td>255</td><td>2026.09.14 19:49</td><td>sell</td><td>106</td><td>0.01</td><td>4313.06</td><td>4337.53</td><td>4264.11</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>256</td><td>2026.09.14 22:50</td><td>modify</td><td>106</td><td>0.01</td><td>4313.06</td><td>4313.06</td><td>4264.11</td><td colspan=2></td></tr>
-<tr align=right><td>257</td><td>2026.09.15 05:39</td><td>s/l</td><td>106</td><td>0.01</td><td>4313.06</td><td>4313.06</td><td>4264.11</td><td>0.19</td><td>11067.31</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>258</td><td>2026.09.15 05:40</td><td>sell</td><td>107</td><td>0.01</td><td>4315.04</td><td>4329.03</td><td>4287.06</td><td colspan=2></td></tr>
-<tr align=right><td>259</td><td>2026.09.15 08:14</td><td>modify</td><td>107</td><td>0.01</td><td>4315.04</td><td>4315.04</td><td>4287.06</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>260</td><td>2026.09.15 09:08</td><td>t/p</td><td>107</td><td>0.01</td><td>4287.06</td><td>4315.04</td><td>4287.06</td><td>27.98</td><td>11095.29</td></tr>
-<tr align=right><td>261</td><td>2026.09.15 09:25</td><td>sell</td><td>108</td><td>0.01</td><td>4289.93</td><td>4303.05</td><td>4263.69</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>262</td><td>2026.09.15 11:01</td><td>modify</td><td>108</td><td>0.01</td><td>4289.93</td><td>4289.93</td><td>4263.69</td><td colspan=2></td></tr>
-<tr align=right><td>263</td><td>2026.09.15 11:59</td><td>t/p</td><td>108</td><td>0.01</td><td>4263.69</td><td>4289.93</td><td>4263.69</td><td>26.24</td><td>11121.53</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>264</td><td>2026.09.15 12:18</td><td>sell</td><td>109</td><td>0.01</td><td>4263.85</td><td>4280.95</td><td>4229.65</td><td colspan=2></td></tr>
-<tr align=right><td>265</td><td>2026.09.15 13:53</td><td>s/l</td><td>109</td><td>0.01</td><td>4280.95</td><td>4280.95</td><td>4229.65</td><td>-17.10</td><td>11104.43</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>266</td><td>2026.09.15 13:54</td><td>sell</td><td>110</td><td>0.01</td><td>4281.85</td><td>4298.40</td><td>4248.74</td><td colspan=2></td></tr>
-<tr align=right><td>267</td><td>2026.09.15 17:00</td><td>s/l</td><td>110</td><td>0.01</td><td>4298.40</td><td>4298.40</td><td>4248.74</td><td>-16.55</td><td>11087.88</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>268</td><td>2026.09.15 17:01</td><td>sell</td><td>111</td><td>0.01</td><td>4298.68</td><td>4315.18</td><td>4265.69</td><td colspan=2></td></tr>
-<tr align=right><td>269</td><td>2026.09.15 17:33</td><td>modify</td><td>111</td><td>0.01</td><td>4298.68</td><td>4298.68</td><td>4265.69</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>270</td><td>2026.09.15 20:15</td><td>s/l</td><td>111</td><td>0.01</td><td>4298.68</td><td>4298.68</td><td>4265.69</td><td>0.00</td><td>11087.88</td></tr>
-<tr align=right><td>271</td><td>2026.09.15 20:23</td><td>sell</td><td>112</td><td>0.01</td><td>4293.10</td><td>4310.15</td><td>4259.01</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>272</td><td>2026.09.15 21:52</td><td>s/l</td><td>112</td><td>0.01</td><td>4310.15</td><td>4310.15</td><td>4259.01</td><td>-17.05</td><td>11070.83</td></tr>
-<tr align=right><td>273</td><td>2026.09.15 21:53</td><td>sell</td><td>113</td><td>0.02</td><td>4309.19</td><td>4323.23</td><td>4281.10</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>274</td><td>2026.09.15 22:58</td><td>modify</td><td>113</td><td>0.02</td><td>4309.19</td><td>4309.19</td><td>4281.10</td><td colspan=2></td></tr>
-<tr align=right><td>275</td><td>2026.09.16 03:04</td><td>t/p</td><td>113</td><td>0.02</td><td>4281.10</td><td>4309.19</td><td>4281.10</td><td>56.56</td><td>11127.39</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>276</td><td>2026.09.16 03:16</td><td>sell</td><td>114</td><td>0.01</td><td>4282.36</td><td>4291.73</td><td>4263.63</td><td colspan=2></td></tr>
-<tr align=right><td>277</td><td>2026.09.16 04:26</td><td>s/l</td><td>114</td><td>0.01</td><td>4291.73</td><td>4291.73</td><td>4263.63</td><td>-9.37</td><td>11118.02</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>278</td><td>2026.09.16 04:27</td><td>sell</td><td>115</td><td>0.01</td><td>4292.00</td><td>4303.58</td><td>4268.83</td><td colspan=2></td></tr>
-<tr align=right><td>279</td><td>2026.09.16 05:31</td><td>s/l</td><td>115</td><td>0.01</td><td>4303.58</td><td>4303.58</td><td>4268.83</td><td>-11.58</td><td>11106.44</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>280</td><td>2026.09.16 05:32</td><td>sell</td><td>116</td><td>0.01</td><td>4310.30</td><td>4325.19</td><td>4280.52</td><td colspan=2></td></tr>
-<tr align=right><td>281</td><td>2026.09.16 06:02</td><td>s/l</td><td>116</td><td>0.01</td><td>4325.19</td><td>4325.19</td><td>4280.52</td><td>-14.89</td><td>11091.55</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>282</td><td>2026.09.16 06:03</td><td>sell</td><td>117</td><td>0.01</td><td>4327.69</td><td>4345.38</td><td>4292.31</td><td colspan=2></td></tr>
-<tr align=right><td>283</td><td>2026.09.16 13:10</td><td>s/l</td><td>117</td><td>0.01</td><td>4345.38</td><td>4345.38</td><td>4292.31</td><td>-17.69</td><td>11073.86</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>284</td><td>2026.09.16 13:11</td><td>sell</td><td>118</td><td>0.02</td><td>4346.53</td><td>4360.84</td><td>4317.92</td><td colspan=2></td></tr>
-<tr align=right><td>285</td><td>2026.09.16 17:03</td><td>modify</td><td>118</td><td>0.02</td><td>4346.53</td><td>4346.53</td><td>4317.92</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>286</td><td>2026.09.16 17:46</td><td>s/l</td><td>118</td><td>0.02</td><td>4346.53</td><td>4346.53</td><td>4317.92</td><td>0.00</td><td>11073.86</td></tr>
-<tr align=right><td>287</td><td>2026.09.16 17:47</td><td>sell</td><td>119</td><td>0.01</td><td>4347.94</td><td>4368.26</td><td>4307.30</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>288</td><td>2026.09.16 21:02</td><td>modify</td><td>119</td><td>0.01</td><td>4347.94</td><td>4347.94</td><td>4307.30</td><td colspan=2></td></tr>
-<tr align=right><td>289</td><td>2026.09.16 21:18</td><td>t/p</td><td>119</td><td>0.01</td><td>4307.30</td><td>4347.94</td><td>4307.30</td><td>40.64</td><td>11114.50</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>290</td><td>2026.09.16 22:30</td><td>sell</td><td>120</td><td>0.01</td><td>4253.80</td><td>4299.89</td><td>4161.63</td><td colspan=2></td></tr>
-<tr align=right><td>291</td><td>2026.09.17 04:06</td><td>s/l</td><td>120</td><td>0.01</td><td>4299.89</td><td>4299.89</td><td>4161.63</td><td>-45.52</td><td>11068.98</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>292</td><td>2026.09.17 04:07</td><td>sell</td><td>121</td><td>0.01</td><td>4305.95</td><td>4324.43</td><td>4268.99</td><td colspan=2></td></tr>
-<tr align=right><td>293</td><td>2026.09.17 05:10</td><td>modify</td><td>121</td><td>0.01</td><td>4305.95</td><td>4305.95</td><td>4268.99</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>294</td><td>2026.09.17 09:01</td><td>s/l</td><td>121</td><td>0.01</td><td>4305.95</td><td>4305.95</td><td>4268.99</td><td>0.00</td><td>11068.98</td></tr>
-<tr align=right><td>295</td><td>2026.09.17 09:02</td><td>sell</td><td>122</td><td>0.02</td><td>4304.61</td><td>4320.05</td><td>4273.73</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>296</td><td>2026.09.17 10:11</td><td>s/l</td><td>122</td><td>0.02</td><td>4320.05</td><td>4320.05</td><td>4273.73</td><td>-30.88</td><td>11038.10</td></tr>
-<tr align=right><td>297</td><td>2026.09.17 10:12</td><td>sell</td><td>123</td><td>0.05</td><td>4320.40</td><td>4334.56</td><td>4292.08</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>298</td><td>2026.09.17 10:34</td><td>s/l</td><td>123</td><td>0.05</td><td>4334.56</td><td>4334.56</td><td>4292.08</td><td>-70.80</td><td>10967.30</td></tr>
-<tr align=right><td>299</td><td>2026.09.17 10:35</td><td>sell</td><td>124</td><td>0.06</td><td>4332.73</td><td>4348.40</td><td>4301.39</td><td colspan=2></td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>300</td><td>2026.09.17 11:20</td><td>modify</td><td>124</td><td>0.06</td><td>4332.73</td><td>4332.73</td><td>4301.39</td><td colspan=2></td></tr>
-<tr align=right><td>301</td><td>2026.09.17 14:08</td><td>s/l</td><td>124</td><td>0.06</td><td>4332.73</td><td>4332.73</td><td>4301.39</td><td>0.00</td><td>10967.30</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>302</td><td>2026.09.17 14:09</td><td>sell</td><td>125</td><td>0.06</td><td>4331.66</td><td>4347.40</td><td>4300.18</td><td colspan=2></td></tr>
-<tr align=right><td>303</td><td>2026.09.17 14:59</td><td>s/l</td><td>125</td><td>0.06</td><td>4347.40</td><td>4347.40</td><td>4300.18</td><td>-94.44</td><td>10872.86</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>304</td><td>2026.09.17 15:02</td><td>sell</td><td>126</td><td>0.08</td><td>4349.19</td><td>4368.31</td><td>4310.94</td><td colspan=2></td></tr>
-<tr align=right><td>305</td><td>2026.09.17 15:22</td><td>s/l</td><td>126</td><td>0.08</td><td>4368.31</td><td>4368.31</td><td>4310.94</td><td>-152.96</td><td>10719.90</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>306</td><td>2026.09.17 15:41</td><td>buy</td><td>127</td><td>0.10</td><td>4367.48</td><td>4344.31</td><td>4413.81</td><td colspan=2></td></tr>
-<tr align=right><td>307</td><td>2026.09.17 22:29</td><td>s/l</td><td>127</td><td>0.10</td><td>4344.31</td><td>4344.31</td><td>4413.81</td><td>-231.70</td><td>10488.20</td></tr>
-<tr bgcolor="#E0E0E0" align=right><td>308</td><td>2026.09.17 22:47</td><td>sell</td><td>128</td><td>0.28</td><td>4345.75</td><td>4358.63</td><td>4320.00</td><td colspan=2></td></tr>
-<tr align=right><td>309</td><td>2026.09.17 23:54</td><td>close at stop</td><td>128</td><td>0.28</td><td>4342.16</td><td>4358.63</td><td>4320.00</td><td>100.52</td><td>10588.72</td></tr>
+<tr align=right><td>1</td><td>2026.07.01 00:00</td><td>sell</td><td>1</td><td>1.24</td><td>58722.71</td><td>59026.11</td><td>57509.12</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>2</td><td>2026.07.01 03:26</td><td>modify</td><td>1</td><td>1.24</td><td>58722.71</td><td>58722.71</td><td>57509.12</td><td colspan=2></td></tr>
+<tr align=right><td>3</td><td>2026.07.01 04:13</td><td>modify</td><td>1</td><td>1.24</td><td>58722.71</td><td>58419.31</td><td>57509.12</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>4</td><td>2026.07.01 04:31</td><td>s/l</td><td>1</td><td>1.24</td><td>58419.31</td><td>58419.31</td><td>57509.12</td><td>376.22</td><td>10376.22</td></tr>
+<tr align=right><td>5</td><td>2026.07.02 00:00</td><td>buy</td><td>2</td><td>1.21</td><td>60136.49</td><td>59813.96</td><td>61426.60</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>6</td><td>2026.07.02 00:18</td><td>modify</td><td>2</td><td>1.21</td><td>60136.49</td><td>60136.49</td><td>61426.60</td><td colspan=2></td></tr>
+<tr align=right><td>7</td><td>2026.07.02 00:41</td><td>modify</td><td>2</td><td>1.21</td><td>60136.49</td><td>60459.02</td><td>61426.60</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>8</td><td>2026.07.02 01:23</td><td>modify</td><td>2</td><td>1.21</td><td>60136.49</td><td>60781.55</td><td>61426.60</td><td colspan=2></td></tr>
+<tr align=right><td>9</td><td>2026.07.02 01:26</td><td>s/l</td><td>2</td><td>1.21</td><td>60781.55</td><td>60781.55</td><td>61426.60</td><td>780.52</td><td>11156.74</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>10</td><td>2026.07.03 00:00</td><td>buy</td><td>3</td><td>1.26</td><td>61593.00</td><td>61259.59</td><td>62926.66</td><td colspan=2></td></tr>
+<tr align=right><td>11</td><td>2026.07.03 03:31</td><td>s/l</td><td>3</td><td>1.26</td><td>61259.59</td><td>61259.59</td><td>62926.66</td><td>-420.10</td><td>10736.64</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>12</td><td>2026.07.03 03:32</td><td>buy</td><td>4</td><td>1.91</td><td>61326.62</td><td>61105.50</td><td>62211.10</td><td colspan=2></td></tr>
+<tr align=right><td>13</td><td>2026.07.03 04:14</td><td>modify</td><td>4</td><td>1.91</td><td>61326.62</td><td>61326.62</td><td>62211.10</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>14</td><td>2026.07.03 04:36</td><td>close</td><td>4</td><td>1.91</td><td>61666.94</td><td>61326.62</td><td>62211.10</td><td>650.01</td><td>11386.65</td></tr>
+<tr align=right><td>15</td><td>2026.07.03 04:36</td><td>buy</td><td>5</td><td>1.42</td><td>61683.12</td><td>61386.07</td><td>62871.32</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>16</td><td>2026.07.03 05:31</td><td>s/l</td><td>5</td><td>1.42</td><td>61386.07</td><td>61386.07</td><td>62871.32</td><td>-421.81</td><td>10964.84</td></tr>
+<tr align=right><td>17</td><td>2026.07.04 00:00</td><td>buy</td><td>6</td><td>1.46</td><td>62785.83</td><td>62501.35</td><td>63923.77</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>18</td><td>2026.07.04 04:08</td><td>s/l</td><td>6</td><td>1.46</td><td>62501.35</td><td>62501.35</td><td>63923.77</td><td>-415.34</td><td>10549.50</td></tr>
+<tr align=right><td>19</td><td>2026.07.04 04:09</td><td>buy</td><td>7</td><td>1.54</td><td>62592.89</td><td>62324.55</td><td>63666.25</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>20</td><td>2026.07.04 09:23</td><td>s/l</td><td>7</td><td>1.54</td><td>62324.55</td><td>62324.55</td><td>63666.25</td><td>-413.24</td><td>10136.26</td></tr>
+<tr align=right><td>21</td><td>2026.07.04 09:25</td><td>buy</td><td>8</td><td>2.83</td><td>62364.38</td><td>62144.18</td><td>63245.16</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>22</td><td>2026.07.04 10:24</td><td>modify</td><td>8</td><td>2.83</td><td>62364.38</td><td>62364.38</td><td>63245.16</td><td colspan=2></td></tr>
+<tr align=right><td>23</td><td>2026.07.04 18:10</td><td>modify</td><td>8</td><td>2.83</td><td>62364.38</td><td>62584.58</td><td>63245.16</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>24</td><td>2026.07.04 18:10</td><td>close</td><td>8</td><td>2.83</td><td>62844.65</td><td>62584.58</td><td>63245.16</td><td>1359.16</td><td>11495.42</td></tr>
+<tr align=right><td>25</td><td>2026.07.04 18:10</td><td>buy</td><td>9</td><td>3.77</td><td>62860.83</td><td>62695.44</td><td>63522.37</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>26</td><td>2026.07.04 20:32</td><td>modify</td><td>9</td><td>3.77</td><td>62860.83</td><td>62860.83</td><td>63522.37</td><td colspan=2></td></tr>
+<tr align=right><td>27</td><td>2026.07.04 20:49</td><td>modify</td><td>9</td><td>3.77</td><td>62860.83</td><td>63026.22</td><td>63522.37</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>28</td><td>2026.07.04 20:53</td><td>modify</td><td>9</td><td>3.77</td><td>62860.83</td><td>63191.61</td><td>63522.37</td><td colspan=2></td></tr>
+<tr align=right><td>29</td><td>2026.07.04 21:11</td><td>s/l</td><td>9</td><td>3.77</td><td>63191.61</td><td>63191.61</td><td>63522.37</td><td>1247.04</td><td>12742.46</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>30</td><td>2026.07.05 00:00</td><td>buy</td><td>10</td><td>1.55</td><td>63241.80</td><td>62930.29</td><td>64487.85</td><td colspan=2></td></tr>
+<tr align=right><td>31</td><td>2026.07.05 02:17</td><td>s/l</td><td>10</td><td>1.55</td><td>62930.29</td><td>62930.29</td><td>64487.85</td><td>-482.84</td><td>12259.62</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>32</td><td>2026.07.05 02:18</td><td>buy</td><td>11</td><td>1.98</td><td>63017.68</td><td>62773.82</td><td>63993.12</td><td colspan=2></td></tr>
+<tr align=right><td>33</td><td>2026.07.05 05:13</td><td>s/l</td><td>11</td><td>1.98</td><td>62773.82</td><td>62773.82</td><td>63993.12</td><td>-482.84</td><td>11776.78</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>34</td><td>2026.07.05 05:14</td><td>buy</td><td>12</td><td>2.82</td><td>62747.26</td><td>62490.35</td><td>63774.91</td><td colspan=2></td></tr>
+<tr align=right><td>35</td><td>2026.07.05 10:55</td><td>modify</td><td>12</td><td>2.82</td><td>62747.26</td><td>62747.26</td><td>63774.91</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>36</td><td>2026.07.05 12:25</td><td>s/l</td><td>12</td><td>2.82</td><td>62747.26</td><td>62747.26</td><td>63774.91</td><td>0.00</td><td>11776.78</td></tr>
+<tr align=right><td>37</td><td>2026.07.05 12:26</td><td>buy</td><td>13</td><td>3.44</td><td>62768.88</td><td>62558.57</td><td>63610.11</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>38</td><td>2026.07.05 12:40</td><td>s/l</td><td>13</td><td>3.44</td><td>62558.57</td><td>62558.57</td><td>63610.11</td><td>-723.47</td><td>11053.31</td></tr>
+<tr align=right><td>39</td><td>2026.07.05 12:41</td><td>buy</td><td>14</td><td>5.00</td><td>62574.87</td><td>62357.81</td><td>63443.09</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>40</td><td>2026.07.05 16:46</td><td>modify</td><td>14</td><td>5.00</td><td>62574.87</td><td>62574.87</td><td>63443.09</td><td colspan=2></td></tr>
+<tr align=right><td>41</td><td>2026.07.06 00:45</td><td>modify</td><td>14</td><td>5.00</td><td>62574.87</td><td>62791.93</td><td>63443.09</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>42</td><td>2026.07.06 00:56</td><td>close</td><td>14</td><td>5.00</td><td>63130.20</td><td>62791.93</td><td>63443.09</td><td>2735.27</td><td>13788.58</td></tr>
+<tr align=right><td>43</td><td>2026.07.06 00:56</td><td>buy</td><td>15</td><td>5.16</td><td>63146.38</td><td>62936.00</td><td>63987.89</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>44</td><td>2026.07.06 01:19</td><td>modify</td><td>15</td><td>5.16</td><td>63146.38</td><td>63146.38</td><td>63987.89</td><td colspan=2></td></tr>
+<tr align=right><td>45</td><td>2026.07.06 01:28</td><td>modify</td><td>15</td><td>5.16</td><td>63146.38</td><td>63356.76</td><td>63987.89</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>46</td><td>2026.07.06 01:31</td><td>modify</td><td>15</td><td>5.16</td><td>63146.38</td><td>63567.14</td><td>63987.89</td><td colspan=2></td></tr>
+<tr align=right><td>47</td><td>2026.07.06 01:36</td><td>s/l</td><td>15</td><td>5.16</td><td>63567.14</td><td>63567.14</td><td>63987.89</td><td>2171.12</td><td>15959.70</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>48</td><td>2026.07.07 00:00</td><td>buy</td><td>16</td><td>1.84</td><td>63836.40</td><td>63508.93</td><td>65146.27</td><td colspan=2></td></tr>
+<tr align=right><td>49</td><td>2026.07.07 00:10</td><td>modify</td><td>16</td><td>1.84</td><td>63836.40</td><td>63836.40</td><td>65146.27</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>50</td><td>2026.07.07 00:56</td><td>modify</td><td>16</td><td>1.84</td><td>63836.40</td><td>64163.87</td><td>65146.27</td><td colspan=2></td></tr>
+<tr align=right><td>51</td><td>2026.07.07 01:47</td><td>s/l</td><td>16</td><td>1.84</td><td>64163.87</td><td>64163.87</td><td>65146.27</td><td>602.54</td><td>16562.24</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>52</td><td>2026.07.08 00:00</td><td>buy</td><td>17</td><td>1.65</td><td>63706.88</td><td>63327.93</td><td>65222.68</td><td colspan=2></td></tr>
+<tr align=right><td>53</td><td>2026.07.08 00:39</td><td>s/l</td><td>17</td><td>1.65</td><td>63327.93</td><td>63327.93</td><td>65222.68</td><td>-625.27</td><td>15936.97</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>54</td><td>2026.07.08 00:40</td><td>buy</td><td>18</td><td>1.48</td><td>63384.50</td><td>62960.32</td><td>65081.20</td><td colspan=2></td></tr>
+<tr align=right><td>55</td><td>2026.07.08 04:38</td><td>s/l</td><td>18</td><td>1.48</td><td>62960.32</td><td>62960.32</td><td>65081.20</td><td>-627.79</td><td>15309.18</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>56</td><td>2026.07.08 04:39</td><td>sell</td><td>19</td><td>2.64</td><td>62924.81</td><td>63280.52</td><td>61501.98</td><td colspan=2></td></tr>
+<tr align=right><td>57</td><td>2026.07.08 09:21</td><td>modify</td><td>19</td><td>2.64</td><td>62924.81</td><td>62924.81</td><td>61501.98</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>58</td><td>2026.07.08 11:03</td><td>s/l</td><td>19</td><td>2.64</td><td>62924.81</td><td>62924.81</td><td>61501.98</td><td>0.00</td><td>15309.18</td></tr>
+<tr align=right><td>59</td><td>2026.07.08 11:04</td><td>sell</td><td>20</td><td>3.10</td><td>62886.97</td><td>63190.80</td><td>61671.65</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>60</td><td>2026.07.08 11:18</td><td>modify</td><td>20</td><td>3.10</td><td>62886.97</td><td>62886.97</td><td>61671.65</td><td colspan=2></td></tr>
+<tr align=right><td>61</td><td>2026.07.08 11:22</td><td>close</td><td>20</td><td>3.10</td><td>62294.89</td><td>62886.97</td><td>61671.65</td><td>1835.45</td><td>17144.63</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>62</td><td>2026.07.08 11:22</td><td>sell</td><td>21</td><td>3.15</td><td>62278.71</td><td>62577.11</td><td>61085.12</td><td colspan=2></td></tr>
+<tr align=right><td>63</td><td>2026.07.08 11:38</td><td>modify</td><td>21</td><td>3.15</td><td>62278.71</td><td>62278.71</td><td>61085.12</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>64</td><td>2026.07.08 11:48</td><td>s/l</td><td>21</td><td>3.15</td><td>62278.71</td><td>62278.71</td><td>61085.12</td><td>0.00</td><td>17144.63</td></tr>
+<tr align=right><td>65</td><td>2026.07.09 00:00</td><td>sell</td><td>22</td><td>2.03</td><td>62094.70</td><td>62414.30</td><td>60816.32</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>66</td><td>2026.07.09 04:10</td><td>s/l</td><td>22</td><td>2.03</td><td>62414.30</td><td>62414.30</td><td>60816.32</td><td>-648.79</td><td>16495.84</td></tr>
+<tr align=right><td>67</td><td>2026.07.09 04:11</td><td>sell</td><td>23</td><td>2.56</td><td>62464.87</td><td>62718.75</td><td>61449.36</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>68</td><td>2026.07.09 04:41</td><td>modify</td><td>23</td><td>2.56</td><td>62464.87</td><td>62464.87</td><td>61449.36</td><td colspan=2></td></tr>
+<tr align=right><td>69</td><td>2026.07.09 04:41</td><td>close</td><td>23</td><td>2.56</td><td>62088.97</td><td>62464.87</td><td>61449.36</td><td>962.30</td><td>17458.14</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>70</td><td>2026.07.09 04:41</td><td>sell</td><td>24</td><td>2.05</td><td>62072.79</td><td>62388.98</td><td>60808.02</td><td colspan=2></td></tr>
+<tr align=right><td>71</td><td>2026.07.09 05:50</td><td>modify</td><td>24</td><td>2.05</td><td>62072.79</td><td>62072.79</td><td>60808.02</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>72</td><td>2026.07.09 07:06</td><td>s/l</td><td>24</td><td>2.05</td><td>62072.79</td><td>62072.79</td><td>60808.02</td><td>0.00</td><td>17458.14</td></tr>
+<tr align=right><td>73</td><td>2026.07.10 00:00</td><td>buy</td><td>25</td><td>2.00</td><td>63322.26</td><td>62991.74</td><td>64644.33</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>74</td><td>2026.07.10 03:34</td><td>s/l</td><td>25</td><td>2.00</td><td>62991.74</td><td>62991.74</td><td>64644.33</td><td>-661.04</td><td>16797.10</td></tr>
+<tr align=right><td>75</td><td>2026.07.10 03:35</td><td>buy</td><td>26</td><td>2.60</td><td>62974.37</td><td>62720.44</td><td>63990.10</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>76</td><td>2026.07.10 04:20</td><td>modify</td><td>26</td><td>2.60</td><td>62974.37</td><td>62974.37</td><td>63990.10</td><td colspan=2></td></tr>
+<tr align=right><td>77</td><td>2026.07.10 04:21</td><td>close</td><td>26</td><td>2.60</td><td>63358.75</td><td>62974.37</td><td>63990.10</td><td>999.39</td><td>17796.49</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>78</td><td>2026.07.10 04:21</td><td>buy</td><td>27</td><td>2.29</td><td>63374.93</td><td>63086.06</td><td>64530.41</td><td colspan=2></td></tr>
+<tr align=right><td>79</td><td>2026.07.10 04:49</td><td>modify</td><td>27</td><td>2.29</td><td>63374.93</td><td>63374.93</td><td>64530.41</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>80</td><td>2026.07.10 05:50</td><td>modify</td><td>27</td><td>2.29</td><td>63374.93</td><td>63663.80</td><td>64530.41</td><td colspan=2></td></tr>
+<tr align=right><td>81</td><td>2026.07.10 11:17</td><td>modify</td><td>27</td><td>2.29</td><td>63374.93</td><td>63952.67</td><td>64530.41</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>82</td><td>2026.07.10 15:14</td><td>t/p</td><td>27</td><td>2.29</td><td>64530.41</td><td>63952.67</td><td>64530.41</td><td>2646.05</td><td>20442.54</td></tr>
+<tr align=right><td>83</td><td>2026.07.11 00:00</td><td>buy</td><td>28</td><td>2.79</td><td>63850.13</td><td>63572.90</td><td>64959.03</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>84</td><td>2026.07.11 01:32</td><td>modify</td><td>28</td><td>2.79</td><td>63850.13</td><td>63850.13</td><td>64959.03</td><td colspan=2></td></tr>
+<tr align=right><td>85</td><td>2026.07.11 17:27</td><td>modify</td><td>28</td><td>2.79</td><td>63850.13</td><td>64127.36</td><td>64959.03</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>86</td><td>2026.07.11 18:38</td><td>s/l</td><td>28</td><td>2.79</td><td>64127.36</td><td>64127.36</td><td>64959.03</td><td>773.47</td><td>21216.01</td></tr>
+<tr align=right><td>87</td><td>2026.07.12 00:00</td><td>buy</td><td>29</td><td>6.34</td><td>64393.86</td><td>64267.16</td><td>64900.64</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>88</td><td>2026.07.12 01:22</td><td>s/l</td><td>29</td><td>6.34</td><td>64267.16</td><td>64267.16</td><td>64900.64</td><td>-803.28</td><td>20412.73</td></tr>
+<tr align=right><td>89</td><td>2026.07.12 01:23</td><td>buy</td><td>30</td><td>6.88</td><td>64256.30</td><td>64139.42</td><td>64723.81</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>90</td><td>2026.07.12 01:52</td><td>s/l</td><td>30</td><td>6.88</td><td>64139.42</td><td>64139.42</td><td>64723.81</td><td>-804.13</td><td>19608.60</td></tr>
+<tr align=right><td>91</td><td>2026.07.12 01:53</td><td>buy</td><td>31</td><td>8.23</td><td>64170.17</td><td>64023.59</td><td>64756.49</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>92</td><td>2026.07.12 02:22</td><td>s/l</td><td>31</td><td>8.23</td><td>64023.59</td><td>64023.59</td><td>64756.49</td><td>-1206.35</td><td>18402.25</td></tr>
+<tr align=right><td>93</td><td>2026.07.12 02:23</td><td>buy</td><td>32</td><td>11.42</td><td>63973.52</td><td>63815.12</td><td>64607.12</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>94</td><td>2026.07.12 02:28</td><td>s/l</td><td>32</td><td>11.42</td><td>63815.12</td><td>63815.12</td><td>64607.12</td><td>-1808.93</td><td>16593.32</td></tr>
+<tr align=right><td>95</td><td>2026.07.12 02:29</td><td>buy</td><td>33</td><td>17.13</td><td>63942.30</td><td>63783.90</td><td>64575.90</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>96</td><td>2026.07.12 03:01</td><td>s/l</td><td>33</td><td>17.13</td><td>63783.90</td><td>63783.90</td><td>64575.90</td><td>-2713.39</td><td>13879.93</td></tr>
+<tr align=right><td>97</td><td>2026.07.12 03:02</td><td>buy</td><td>34</td><td>16.96</td><td>63918.79</td><td>63678.80</td><td>64878.76</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>98</td><td>2026.07.12 06:34</td><td>modify</td><td>34</td><td>16.96</td><td>63918.79</td><td>63918.79</td><td>64878.76</td><td colspan=2></td></tr>
+<tr align=right><td>99</td><td>2026.07.12 08:17</td><td>s/l</td><td>34</td><td>16.96</td><td>63918.79</td><td>63918.79</td><td>64878.76</td><td>0.00</td><td>13879.93</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>100</td><td>2026.07.12 08:18</td><td>buy</td><td>35</td><td>3.25</td><td>63925.54</td><td>63763.66</td><td>64573.08</td><td colspan=2></td></tr>
+<tr align=right><td>101</td><td>2026.07.12 09:11</td><td>s/l</td><td>35</td><td>3.25</td><td>63763.66</td><td>63763.66</td><td>64573.08</td><td>-526.11</td><td>13353.82</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>102</td><td>2026.07.12 09:12</td><td>buy</td><td>36</td><td>3.44</td><td>63768.34</td><td>63615.55</td><td>64379.50</td><td colspan=2></td></tr>
+<tr align=right><td>103</td><td>2026.07.12 11:03</td><td>modify</td><td>36</td><td>3.44</td><td>63768.34</td><td>63768.34</td><td>64379.50</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>104</td><td>2026.07.12 11:44</td><td>close</td><td>36</td><td>3.44</td><td>63998.92</td><td>63768.34</td><td>64379.50</td><td>793.20</td><td>14147.02</td></tr>
+<tr align=right><td>105</td><td>2026.07.12 11:44</td><td>buy</td><td>37</td><td>2.96</td><td>64015.10</td><td>63837.61</td><td>64725.04</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>106</td><td>2026.07.12 11:46</td><td>buy</td><td>38</td><td>2.96</td><td>64010.75</td><td>63829.70</td><td>64734.94</td><td colspan=2></td></tr>
+<tr align=right><td>107</td><td>2026.07.12 12:16</td><td>s/l</td><td>37</td><td>2.96</td><td>63837.61</td><td>63837.61</td><td>64725.04</td><td>-525.37</td><td>13621.65</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>108</td><td>2026.07.12 12:16</td><td>s/l</td><td>38</td><td>2.96</td><td>63829.70</td><td>63829.70</td><td>64734.94</td><td>-535.91</td><td>13085.74</td></tr>
+<tr align=right><td>109</td><td>2026.07.12 12:17</td><td>buy</td><td>39</td><td>2.82</td><td>63845.85</td><td>63655.74</td><td>64606.30</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>110</td><td>2026.07.12 15:11</td><td>modify</td><td>39</td><td>2.82</td><td>63845.85</td><td>63845.85</td><td>64606.30</td><td colspan=2></td></tr>
+<tr align=right><td>111</td><td>2026.07.12 17:47</td><td>close</td><td>39</td><td>2.82</td><td>64191.03</td><td>63845.85</td><td>64606.30</td><td>973.41</td><td>14059.15</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>112</td><td>2026.07.12 17:47</td><td>buy</td><td>40</td><td>3.54</td><td>64207.21</td><td>64055.96</td><td>64812.21</td><td colspan=2></td></tr>
+<tr align=right><td>113</td><td>2026.07.12 17:49</td><td>buy</td><td>41</td><td>3.52</td><td>64154.97</td><td>64003.72</td><td>64759.97</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>114</td><td>2026.07.12 19:14</td><td>s/l</td><td>40</td><td>3.54</td><td>64055.96</td><td>64055.96</td><td>64812.21</td><td>-535.43</td><td>13523.72</td></tr>
+<tr align=right><td>115</td><td>2026.07.13 00:47</td><td>s/l</td><td>41</td><td>3.52</td><td>64003.72</td><td>64003.72</td><td>64759.97</td><td>-562.21</td><td>12961.51</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>116</td><td>2026.07.13 00:48</td><td>buy</td><td>42</td><td>4.23</td><td>63946.88</td><td>63820.96</td><td>64450.58</td><td colspan=2></td></tr>
+<tr align=right><td>117</td><td>2026.07.13 01:01</td><td>s/l</td><td>42</td><td>4.23</td><td>63820.96</td><td>63820.96</td><td>64450.58</td><td>-532.64</td><td>12428.87</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>118</td><td>2026.07.13 01:02</td><td>buy</td><td>43</td><td>5.76</td><td>63825.04</td><td>63686.40</td><td>64379.61</td><td colspan=2></td></tr>
+<tr align=right><td>119</td><td>2026.07.13 01:05</td><td>s/l</td><td>43</td><td>5.76</td><td>63686.40</td><td>63686.40</td><td>64379.61</td><td>-798.57</td><td>11630.30</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>120</td><td>2026.07.13 01:06</td><td>sell</td><td>44</td><td>8.65</td><td>63704.70</td><td>63843.34</td><td>63150.13</td><td colspan=2></td></tr>
+<tr align=right><td>121</td><td>2026.07.13 01:11</td><td>s/l</td><td>44</td><td>8.65</td><td>63843.34</td><td>63843.34</td><td>63150.13</td><td>-1199.24</td><td>10431.06</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>122</td><td>2026.07.13 01:12</td><td>buy</td><td>45</td><td>12.97</td><td>63836.90</td><td>63698.26</td><td>64391.47</td><td colspan=2></td></tr>
+<tr align=right><td>123</td><td>2026.07.13 01:19</td><td>s/l</td><td>45</td><td>12.97</td><td>63698.26</td><td>63698.26</td><td>64391.47</td><td>-1798.16</td><td>8632.90</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>124</td><td>2026.07.13 01:20</td><td>sell</td><td>46</td><td>16.60</td><td>63690.40</td><td>63852.93</td><td>63040.30</td><td colspan=2></td></tr>
+<tr align=right><td>125</td><td>2026.07.13 01:31</td><td>s/l</td><td>46</td><td>16.60</td><td>63852.93</td><td>63852.93</td><td>63040.30</td><td>-2698.00</td><td>5934.90</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>126</td><td>2026.07.13 01:32</td><td>buy</td><td>47</td><td>1.23</td><td>63831.16</td><td>63649.22</td><td>64558.92</td><td colspan=2></td></tr>
+<tr align=right><td>127</td><td>2026.07.13 03:07</td><td>modify</td><td>47</td><td>1.23</td><td>63831.16</td><td>63831.16</td><td>64558.92</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>128</td><td>2026.07.13 03:11</td><td>modify</td><td>47</td><td>1.23</td><td>63831.16</td><td>64013.10</td><td>64558.92</td><td colspan=2></td></tr>
+<tr align=right><td>129</td><td>2026.07.13 03:38</td><td>s/l</td><td>47</td><td>1.23</td><td>64013.10</td><td>64013.10</td><td>64558.92</td><td>223.79</td><td>6158.69</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>130</td><td>2026.07.13 03:39</td><td>buy</td><td>48</td><td>0.68</td><td>63922.72</td><td>63581.14</td><td>65289.03</td><td colspan=2></td></tr>
+<tr align=right><td>131</td><td>2026.07.13 03:41</td><td>s/l</td><td>48</td><td>0.68</td><td>63581.14</td><td>63581.14</td><td>65289.03</td><td>-232.27</td><td>5926.42</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>132</td><td>2026.07.13 03:42</td><td>sell</td><td>49</td><td>0.68</td><td>63668.71</td><td>64010.29</td><td>62302.40</td><td colspan=2></td></tr>
+<tr align=right><td>133</td><td>2026.07.13 03:46</td><td>s/l</td><td>49</td><td>0.68</td><td>64010.29</td><td>64010.29</td><td>62302.40</td><td>-232.27</td><td>5694.15</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>134</td><td>2026.07.13 03:47</td><td>buy</td><td>50</td><td>0.81</td><td>64003.90</td><td>63576.21</td><td>65714.67</td><td colspan=2></td></tr>
+<tr align=right><td>135</td><td>2026.07.13 04:34</td><td>s/l</td><td>50</td><td>0.81</td><td>63576.21</td><td>63576.21</td><td>65714.67</td><td>-346.43</td><td>5347.72</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>136</td><td>2026.07.13 04:35</td><td>sell</td><td>51</td><td>0.99</td><td>63580.98</td><td>64109.67</td><td>61466.20</td><td colspan=2></td></tr>
+<tr align=right><td>137</td><td>2026.07.13 06:10</td><td>modify</td><td>51</td><td>0.99</td><td>63580.98</td><td>63580.98</td><td>61466.20</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>138</td><td>2026.07.13 16:17</td><td>modify</td><td>51</td><td>0.99</td><td>63580.98</td><td>63052.29</td><td>61466.20</td><td colspan=2></td></tr>
+<tr align=right><td>139</td><td>2026.07.13 16:42</td><td>close</td><td>51</td><td>0.99</td><td>62335.05</td><td>63052.29</td><td>61466.20</td><td>1233.47</td><td>6581.19</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>140</td><td>2026.07.13 16:42</td><td>sell</td><td>52</td><td>1.84</td><td>62318.87</td><td>62603.67</td><td>61179.66</td><td colspan=2></td></tr>
+<tr align=right><td>141</td><td>2026.07.13 16:44</td><td>sell</td><td>53</td><td>0.87</td><td>62282.71</td><td>62567.51</td><td>61143.50</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>142</td><td>2026.07.13 17:27</td><td>s/l</td><td>52</td><td>1.84</td><td>62603.67</td><td>62603.67</td><td>61179.66</td><td>-524.03</td><td>6057.16</td></tr>
+<tr align=right><td>143</td><td>2026.07.13 17:27</td><td>s/l</td><td>53</td><td>0.87</td><td>62567.51</td><td>62567.51</td><td>61143.50</td><td>-247.78</td><td>5809.38</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>144</td><td>2026.07.13 17:28</td><td>sell</td><td>54</td><td>0.68</td><td>62586.70</td><td>62949.46</td><td>61135.64</td><td colspan=2></td></tr>
+<tr align=right><td>145</td><td>2026.07.13 18:18</td><td>s/l</td><td>54</td><td>0.68</td><td>62949.46</td><td>62949.46</td><td>61135.64</td><td>-246.68</td><td>5562.70</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>146</td><td>2026.07.13 18:19</td><td>sell</td><td>55</td><td>0.83</td><td>62895.45</td><td>63344.14</td><td>61100.70</td><td colspan=2></td></tr>
+<tr align=right><td>147</td><td>2026.07.13 19:19</td><td>modify</td><td>55</td><td>0.83</td><td>62895.45</td><td>62895.45</td><td>61100.70</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>148</td><td>2026.07.13 20:37</td><td>close</td><td>55</td><td>0.83</td><td>62016.88</td><td>62895.45</td><td>61100.70</td><td>729.21</td><td>6291.91</td></tr>
+<tr align=right><td>149</td><td>2026.07.13 20:37</td><td>sell</td><td>56</td><td>0.90</td><td>62000.70</td><td>62415.67</td><td>60340.83</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>150</td><td>2026.07.13 20:39</td><td>sell</td><td>57</td><td>0.57</td><td>62028.61</td><td>62443.58</td><td>60368.74</td><td colspan=2></td></tr>
+<tr align=right><td>151</td><td>2026.07.14 03:11</td><td>s/l</td><td>56</td><td>0.90</td><td>62415.67</td><td>62415.67</td><td>60340.83</td><td>-380.86</td><td>5911.05</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>152</td><td>2026.07.14 03:11</td><td>s/l</td><td>57</td><td>0.57</td><td>62443.58</td><td>62443.58</td><td>60368.74</td><td>-241.21</td><td>5669.84</td></tr>
+<tr align=right><td>153</td><td>2026.07.14 03:12</td><td>sell</td><td>58</td><td>0.74</td><td>62396.71</td><td>62715.74</td><td>61120.60</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>154</td><td>2026.07.14 07:33</td><td>s/l</td><td>58</td><td>0.74</td><td>62715.74</td><td>62715.74</td><td>61120.60</td><td>-236.08</td><td>5433.76</td></tr>
+<tr align=right><td>155</td><td>2026.07.14 07:34</td><td>sell</td><td>59</td><td>1.30</td><td>62716.24</td><td>62991.13</td><td>61616.69</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>156</td><td>2026.07.14 15:24</td><td>s/l</td><td>59</td><td>1.30</td><td>62991.13</td><td>62991.13</td><td>61616.69</td><td>-357.36</td><td>5076.40</td></tr>
+<tr align=right><td>157</td><td>2026.07.14 15:25</td><td>sell</td><td>60</td><td>2.59</td><td>63051.96</td><td>63258.45</td><td>62225.98</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>158</td><td>2026.07.14 15:31</td><td>s/l</td><td>60</td><td>2.59</td><td>63258.45</td><td>63258.45</td><td>62225.98</td><td>-534.81</td><td>4541.59</td></tr>
+<tr align=right><td>159</td><td>2026.07.14 15:32</td><td>buy</td><td>61</td><td>3.45</td><td>63382.94</td><td>63149.93</td><td>64315.00</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>160</td><td>2026.07.14 15:46</td><td>modify</td><td>61</td><td>3.45</td><td>63382.94</td><td>63382.94</td><td>64315.00</td><td colspan=2></td></tr>
+<tr align=right><td>161</td><td>2026.07.14 15:54</td><td>modify</td><td>61</td><td>3.45</td><td>63382.94</td><td>63615.95</td><td>64315.00</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>162</td><td>2026.07.14 16:00</td><td>close</td><td>61</td><td>3.45</td><td>63952.70</td><td>63615.95</td><td>64315.00</td><td>1965.67</td><td>6507.26</td></tr>
+<tr align=right><td>163</td><td>2026.07.14 16:00</td><td>buy</td><td>62</td><td>2.14</td><td>63968.88</td><td>63593.31</td><td>65471.17</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>164</td><td>2026.07.14 17:05</td><td>s/l</td><td>62</td><td>2.14</td><td>63593.31</td><td>63593.31</td><td>65471.17</td><td>-803.72</td><td>5703.54</td></tr>
+<tr align=right><td>165</td><td>2026.07.15 00:00</td><td>buy</td><td>63</td><td>0.92</td><td>64580.79</td><td>64346.84</td><td>65516.58</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>166</td><td>2026.07.15 00:42</td><td>modify</td><td>63</td><td>0.92</td><td>64580.79</td><td>64580.79</td><td>65516.58</td><td colspan=2></td></tr>
+<tr align=right><td>167</td><td>2026.07.15 01:04</td><td>s/l</td><td>63</td><td>0.92</td><td>64580.79</td><td>64580.79</td><td>65516.58</td><td>0.00</td><td>5703.54</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>168</td><td>2026.07.15 01:05</td><td>buy</td><td>64</td><td>0.91</td><td>64622.85</td><td>64387.74</td><td>65563.29</td><td colspan=2></td></tr>
+<tr align=right><td>169</td><td>2026.07.15 01:21</td><td>modify</td><td>64</td><td>0.91</td><td>64622.85</td><td>64622.85</td><td>65563.29</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>170</td><td>2026.07.15 05:19</td><td>s/l</td><td>64</td><td>0.91</td><td>64622.85</td><td>64622.85</td><td>65563.29</td><td>0.00</td><td>5703.54</td></tr>
+<tr align=right><td>171</td><td>2026.07.15 05:20</td><td>buy</td><td>65</td><td>0.86</td><td>64611.65</td><td>64361.47</td><td>65612.35</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>172</td><td>2026.07.15 08:59</td><td>modify</td><td>65</td><td>0.86</td><td>64611.65</td><td>64611.65</td><td>65612.35</td><td colspan=2></td></tr>
+<tr align=right><td>173</td><td>2026.07.15 09:34</td><td>modify</td><td>65</td><td>0.86</td><td>64611.65</td><td>64861.83</td><td>65612.35</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>174</td><td>2026.07.15 09:58</td><td>s/l</td><td>65</td><td>0.86</td><td>64861.83</td><td>64861.83</td><td>65612.35</td><td>215.15</td><td>5918.69</td></tr>
+<tr align=right><td>175</td><td>2026.07.16 00:00</td><td>buy</td><td>66</td><td>0.88</td><td>64979.50</td><td>64725.73</td><td>65994.56</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>176</td><td>2026.07.16 02:43</td><td>s/l</td><td>66</td><td>0.88</td><td>64725.73</td><td>64725.73</td><td>65994.56</td><td>-223.32</td><td>5695.37</td></tr>
+<tr align=right><td>177</td><td>2026.07.16 02:44</td><td>buy</td><td>67</td><td>1.28</td><td>64738.88</td><td>64564.38</td><td>65436.89</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>178</td><td>2026.07.16 03:27</td><td>s/l</td><td>67</td><td>1.28</td><td>64564.38</td><td>64564.38</td><td>65436.89</td><td>-223.36</td><td>5472.01</td></tr>
+<tr align=right><td>179</td><td>2026.07.16 03:28</td><td>buy</td><td>68</td><td>1.71</td><td>64590.88</td><td>64394.77</td><td>65375.32</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>180</td><td>2026.07.16 04:19</td><td>s/l</td><td>68</td><td>1.71</td><td>64394.77</td><td>64394.77</td><td>65375.32</td><td>-335.35</td><td>5136.66</td></tr>
+<tr align=right><td>181</td><td>2026.07.16 04:20</td><td>buy</td><td>69</td><td>2.17</td><td>64428.48</td><td>64196.80</td><td>65355.18</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>182</td><td>2026.07.16 04:40</td><td>modify</td><td>69</td><td>2.17</td><td>64428.48</td><td>64428.48</td><td>65355.18</td><td colspan=2></td></tr>
+<tr align=right><td>183</td><td>2026.07.16 08:24</td><td>modify</td><td>69</td><td>2.17</td><td>64428.48</td><td>64660.16</td><td>65355.18</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>184</td><td>2026.07.16 08:34</td><td>close</td><td>69</td><td>2.17</td><td>64984.70</td><td>64660.16</td><td>65355.18</td><td>1207.00</td><td>6343.66</td></tr>
+<tr align=right><td>185</td><td>2026.07.16 08:34</td><td>buy</td><td>70</td><td>2.28</td><td>65000.88</td><td>64779.68</td><td>65885.70</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>186</td><td>2026.07.16 09:36</td><td>s/l</td><td>70</td><td>2.28</td><td>64779.68</td><td>64779.68</td><td>65885.70</td><td>-504.34</td><td>5839.32</td></tr>
+<tr align=right><td>187</td><td>2026.07.17 00:00</td><td>sell</td><td>71</td><td>0.90</td><td>64106.95</td><td>64351.12</td><td>63130.27</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>188</td><td>2026.07.17 02:22</td><td>modify</td><td>71</td><td>0.90</td><td>64106.95</td><td>64106.95</td><td>63130.27</td><td colspan=2></td></tr>
+<tr align=right><td>189</td><td>2026.07.17 04:52</td><td>modify</td><td>71</td><td>0.90</td><td>64106.95</td><td>63862.78</td><td>63130.27</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>190</td><td>2026.07.17 07:20</td><td>modify</td><td>71</td><td>0.90</td><td>64106.95</td><td>63618.61</td><td>63130.27</td><td colspan=2></td></tr>
+<tr align=right><td>191</td><td>2026.07.17 08:37</td><td>t/p</td><td>71</td><td>0.90</td><td>63130.27</td><td>63618.61</td><td>63130.27</td><td>879.01</td><td>6718.33</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>192</td><td>2026.07.18 00:00</td><td>buy</td><td>72</td><td>0.81</td><td>64126.40</td><td>63814.66</td><td>65373.38</td><td colspan=2></td></tr>
+<tr align=right><td>193</td><td>2026.07.18 20:45</td><td>modify</td><td>72</td><td>0.81</td><td>64126.40</td><td>64126.40</td><td>65373.38</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>194</td><td>2026.07.19 00:15</td><td>modify</td><td>72</td><td>0.81</td><td>64126.40</td><td>64438.14</td><td>65373.38</td><td colspan=2></td></tr>
+<tr align=right><td>195</td><td>2026.07.19 14:57</td><td>s/l</td><td>72</td><td>0.81</td><td>64438.14</td><td>64438.14</td><td>65373.38</td><td>252.51</td><td>6970.84</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>196</td><td>2026.07.20 00:00</td><td>buy</td><td>73</td><td>1.45</td><td>64544.88</td><td>64363.33</td><td>65271.09</td><td colspan=2></td></tr>
+<tr align=right><td>197</td><td>2026.07.20 00:41</td><td>s/l</td><td>73</td><td>1.45</td><td>64363.33</td><td>64363.33</td><td>65271.09</td><td>-263.25</td><td>6707.59</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>198</td><td>2026.07.20 00:42</td><td>buy</td><td>74</td><td>1.51</td><td>64384.02</td><td>64209.03</td><td>65083.96</td><td colspan=2></td></tr>
+<tr align=right><td>199</td><td>2026.07.20 01:13</td><td>modify</td><td>74</td><td>1.51</td><td>64384.02</td><td>64384.02</td><td>65083.96</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>200</td><td>2026.07.20 01:14</td><td>close</td><td>74</td><td>1.51</td><td>64633.60</td><td>64384.02</td><td>65083.96</td><td>376.87</td><td>7084.46</td></tr>
+<tr align=right><td>201</td><td>2026.07.20 01:14</td><td>buy</td><td>75</td><td>1.73</td><td>64649.78</td><td>64497.69</td><td>65258.15</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>202</td><td>2026.07.20 01:19</td><td>modify</td><td>75</td><td>1.73</td><td>64649.78</td><td>64649.78</td><td>65258.15</td><td colspan=2></td></tr>
+<tr align=right><td>203</td><td>2026.07.20 02:01</td><td>s/l</td><td>75</td><td>1.73</td><td>64649.78</td><td>64649.78</td><td>65258.15</td><td>0.00</td><td>7084.46</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>204</td><td>2026.07.21 00:00</td><td>buy</td><td>76</td><td>0.80</td><td>65375.91</td><td>65041.43</td><td>66713.85</td><td colspan=2></td></tr>
+<tr align=right><td>205</td><td>2026.07.21 07:08</td><td>modify</td><td>76</td><td>0.80</td><td>65375.91</td><td>65375.91</td><td>66713.85</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>206</td><td>2026.07.21 10:43</td><td>modify</td><td>76</td><td>0.80</td><td>65375.91</td><td>65710.39</td><td>66713.85</td><td colspan=2></td></tr>
+<tr align=right><td>207</td><td>2026.07.21 13:16</td><td>modify</td><td>76</td><td>0.80</td><td>65375.91</td><td>66044.87</td><td>66713.85</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>208</td><td>2026.07.21 16:52</td><td>t/p</td><td>76</td><td>0.80</td><td>66713.85</td><td>66044.87</td><td>66713.85</td><td>1070.35</td><td>8154.81</td></tr>
+<tr align=right><td>209</td><td>2026.07.22 00:00</td><td>buy</td><td>77</td><td>1.09</td><td>66414.09</td><td>66131.68</td><td>67543.72</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>210</td><td>2026.07.22 03:22</td><td>modify</td><td>77</td><td>1.09</td><td>66414.09</td><td>66414.09</td><td>67543.72</td><td colspan=2></td></tr>
+<tr align=right><td>211</td><td>2026.07.22 04:23</td><td>s/l</td><td>77</td><td>1.09</td><td>66414.09</td><td>66414.09</td><td>67543.72</td><td>0.00</td><td>8154.81</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>212</td><td>2026.07.22 04:24</td><td>buy</td><td>78</td><td>1.39</td><td>66360.56</td><td>66138.44</td><td>67249.05</td><td colspan=2></td></tr>
+<tr align=right><td>213</td><td>2026.07.22 08:19</td><td>s/l</td><td>78</td><td>1.39</td><td>66138.44</td><td>66138.44</td><td>67249.05</td><td>-308.75</td><td>7846.06</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>214</td><td>2026.07.22 08:20</td><td>buy</td><td>79</td><td>1.22</td><td>66176.52</td><td>65923.13</td><td>67190.08</td><td colspan=2></td></tr>
+<tr align=right><td>215</td><td>2026.07.22 09:08</td><td>s/l</td><td>79</td><td>1.22</td><td>65923.13</td><td>65923.13</td><td>67190.08</td><td>-309.14</td><td>7536.92</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>216</td><td>2026.07.22 09:09</td><td>buy</td><td>80</td><td>1.75</td><td>65926.29</td><td>65662.54</td><td>66981.28</td><td colspan=2></td></tr>
+<tr align=right><td>217</td><td>2026.07.22 15:50</td><td>s/l</td><td>80</td><td>1.75</td><td>65662.54</td><td>65662.54</td><td>66981.28</td><td>-461.56</td><td>7075.36</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>218</td><td>2026.07.22 15:51</td><td>buy</td><td>81</td><td>3.19</td><td>65714.84</td><td>65497.02</td><td>66586.10</td><td colspan=2></td></tr>
+<tr align=right><td>219</td><td>2026.07.22 16:47</td><td>modify</td><td>81</td><td>3.19</td><td>65714.84</td><td>65714.84</td><td>66586.10</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>220</td><td>2026.07.22 17:06</td><td>modify</td><td>81</td><td>3.19</td><td>65714.84</td><td>65932.66</td><td>66586.10</td><td colspan=2></td></tr>
+<tr align=right><td>221</td><td>2026.07.22 17:09</td><td>s/l</td><td>81</td><td>3.19</td><td>65932.66</td><td>65932.66</td><td>66586.10</td><td>694.85</td><td>7770.21</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>222</td><td>2026.07.22 17:10</td><td>buy</td><td>82</td><td>2.46</td><td>66008.88</td><td>65726.20</td><td>67139.59</td><td colspan=2></td></tr>
+<tr align=right><td>223</td><td>2026.07.22 17:18</td><td>s/l</td><td>82</td><td>2.46</td><td>65726.20</td><td>65726.20</td><td>67139.59</td><td>-695.39</td><td>7074.82</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>224</td><td>2026.07.22 17:19</td><td>buy</td><td>83</td><td>2.18</td><td>65774.29</td><td>65456.02</td><td>67047.35</td><td colspan=2></td></tr>
+<tr align=right><td>225</td><td>2026.07.22 18:27</td><td>modify</td><td>83</td><td>2.18</td><td>65774.29</td><td>65774.29</td><td>67047.35</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>226</td><td>2026.07.22 21:33</td><td>s/l</td><td>83</td><td>2.18</td><td>65774.29</td><td>65774.29</td><td>67047.35</td><td>0.00</td><td>7074.82</td></tr>
+<tr align=right><td>227</td><td>2026.07.22 21:34</td><td>buy</td><td>84</td><td>1.84</td><td>65794.88</td><td>65417.96</td><td>67302.57</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>228</td><td>2026.07.23 03:07</td><td>modify</td><td>84</td><td>1.84</td><td>65794.88</td><td>65794.88</td><td>67302.57</td><td colspan=2></td></tr>
+<tr align=right><td>229</td><td>2026.07.23 04:38</td><td>s/l</td><td>84</td><td>1.84</td><td>65794.88</td><td>65794.88</td><td>67302.57</td><td>-16.00</td><td>7058.82</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>230</td><td>2026.07.23 04:39</td><td>buy</td><td>85</td><td>2.53</td><td>65763.89</td><td>65489.74</td><td>66860.50</td><td colspan=2></td></tr>
+<tr align=right><td>231</td><td>2026.07.23 10:12</td><td>s/l</td><td>85</td><td>2.53</td><td>65489.74</td><td>65489.74</td><td>66860.50</td><td>-693.60</td><td>6365.22</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>232</td><td>2026.07.23 10:13</td><td>sell</td><td>86</td><td>6.01</td><td>65385.89</td><td>65559.31</td><td>64692.22</td><td colspan=2></td></tr>
+<tr align=right><td>233</td><td>2026.07.23 11:12</td><td>s/l</td><td>86</td><td>6.01</td><td>65559.31</td><td>65559.31</td><td>64692.22</td><td>-1042.25</td><td>5322.97</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>234</td><td>2026.07.23 11:14</td><td>buy</td><td>87</td><td>6.89</td><td>65558.89</td><td>65331.74</td><td>66467.50</td><td colspan=2></td></tr>
+<tr align=right><td>235</td><td>2026.07.23 15:34</td><td>s/l</td><td>87</td><td>6.89</td><td>65331.74</td><td>65331.74</td><td>66467.50</td><td>-1565.06</td><td>3757.91</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>236</td><td>2026.07.23 15:35</td><td>sell</td><td>88</td><td>0.75</td><td>65281.27</td><td>65469.76</td><td>64527.32</td><td colspan=2></td></tr>
+<tr align=right><td>237</td><td>2026.07.23 15:47</td><td>modify</td><td>88</td><td>0.75</td><td>65281.27</td><td>65281.27</td><td>64527.32</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>238</td><td>2026.07.23 16:52</td><td>modify</td><td>88</td><td>0.75</td><td>65281.27</td><td>65092.78</td><td>64527.32</td><td colspan=2></td></tr>
+<tr align=right><td>239</td><td>2026.07.23 16:55</td><td>s/l</td><td>88</td><td>0.75</td><td>65092.78</td><td>65092.78</td><td>64527.32</td><td>141.37</td><td>3899.28</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>240</td><td>2026.07.23 16:56</td><td>sell</td><td>89</td><td>0.51</td><td>65076.70</td><td>65363.45</td><td>63929.70</td><td colspan=2></td></tr>
+<tr align=right><td>241</td><td>2026.07.23 18:12</td><td>modify</td><td>89</td><td>0.51</td><td>65076.70</td><td>65076.70</td><td>63929.70</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>242</td><td>2026.07.23 23:17</td><td>s/l</td><td>89</td><td>0.51</td><td>65076.70</td><td>65076.70</td><td>63929.70</td><td>0.00</td><td>3899.28</td></tr>
+<tr align=right><td>243</td><td>2026.07.23 23:18</td><td>sell</td><td>90</td><td>0.52</td><td>65092.72</td><td>65376.51</td><td>63957.54</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>244</td><td>2026.07.24 03:39</td><td>modify</td><td>90</td><td>0.52</td><td>65092.72</td><td>65092.72</td><td>63957.54</td><td colspan=2></td></tr>
+<tr align=right><td>245</td><td>2026.07.24 04:05</td><td>s/l</td><td>90</td><td>0.52</td><td>65092.72</td><td>65092.72</td><td>63957.54</td><td>-4.47</td><td>3894.81</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>246</td><td>2026.07.24 04:06</td><td>sell</td><td>91</td><td>0.66</td><td>65077.06</td><td>65300.09</td><td>64184.94</td><td colspan=2></td></tr>
+<tr align=right><td>247</td><td>2026.07.24 04:12</td><td>close</td><td>91</td><td>0.66</td><td>65054.89</td><td>65300.09</td><td>64184.94</td><td>14.63</td><td>3909.44</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>248</td><td>2026.07.24 04:12</td><td>sell</td><td>92</td><td>0.66</td><td>65038.71</td><td>65261.74</td><td>64146.59</td><td colspan=2></td></tr>
+<tr align=right><td>249</td><td>2026.07.24 04:14</td><td>sell</td><td>93</td><td>0.66</td><td>65051.31</td><td>65274.34</td><td>64159.19</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>250</td><td>2026.07.24 06:08</td><td>s/l</td><td>92</td><td>0.66</td><td>65261.74</td><td>65261.74</td><td>64146.59</td><td>-147.20</td><td>3762.24</td></tr>
+<tr align=right><td>251</td><td>2026.07.24 06:08</td><td>s/l</td><td>93</td><td>0.66</td><td>65274.34</td><td>65274.34</td><td>64159.19</td><td>-147.20</td><td>3615.04</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>252</td><td>2026.07.24 06:09</td><td>sell</td><td>94</td><td>0.53</td><td>65294.70</td><td>65573.06</td><td>64181.25</td><td colspan=2></td></tr>
+<tr align=right><td>253</td><td>2026.07.24 10:03</td><td>s/l</td><td>94</td><td>0.53</td><td>65573.06</td><td>65573.06</td><td>64181.25</td><td>-147.53</td><td>3467.51</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>254</td><td>2026.07.24 10:04</td><td>buy</td><td>95</td><td>1.15</td><td>65590.09</td><td>65398.11</td><td>66358.00</td><td colspan=2></td></tr>
+<tr align=right><td>255</td><td>2026.07.24 10:17</td><td>modify</td><td>95</td><td>1.15</td><td>65590.09</td><td>65590.09</td><td>66358.00</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>256</td><td>2026.07.24 10:35</td><td>s/l</td><td>95</td><td>1.15</td><td>65590.09</td><td>65590.09</td><td>66358.00</td><td>0.00</td><td>3467.51</td></tr>
+<tr align=right><td>257</td><td>2026.07.24 10:36</td><td>buy</td><td>96</td><td>0.95</td><td>65528.88</td><td>65296.91</td><td>66456.75</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>258</td><td>2026.07.24 12:00</td><td>s/l</td><td>96</td><td>0.95</td><td>65296.91</td><td>65296.91</td><td>66456.75</td><td>-220.37</td><td>3247.14</td></tr>
+<tr align=right><td>259</td><td>2026.07.24 12:01</td><td>sell</td><td>97</td><td>1.15</td><td>65298.86</td><td>65587.21</td><td>64145.48</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>260</td><td>2026.07.24 12:16</td><td>modify</td><td>97</td><td>1.15</td><td>65298.86</td><td>65298.86</td><td>64145.48</td><td colspan=2></td></tr>
+<tr align=right><td>261</td><td>2026.07.24 16:04</td><td>modify</td><td>97</td><td>1.15</td><td>65298.86</td><td>65010.51</td><td>64145.48</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>262</td><td>2026.07.24 16:06</td><td>close</td><td>97</td><td>1.15</td><td>64596.91</td><td>65010.51</td><td>64145.48</td><td>807.24</td><td>4054.38</td></tr>
+<tr align=right><td>263</td><td>2026.07.24 16:06</td><td>sell</td><td>98</td><td>1.40</td><td>64580.73</td><td>64818.94</td><td>63627.91</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>264</td><td>2026.07.24 16:31</td><td>modify</td><td>98</td><td>1.40</td><td>64580.73</td><td>64580.73</td><td>63627.91</td><td colspan=2></td></tr>
+<tr align=right><td>265</td><td>2026.07.24 16:53</td><td>modify</td><td>98</td><td>1.40</td><td>64580.73</td><td>64342.52</td><td>63627.91</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>266</td><td>2026.07.24 17:19</td><td>modify</td><td>98</td><td>1.40</td><td>64580.73</td><td>64104.31</td><td>63627.91</td><td colspan=2></td></tr>
+<tr align=right><td>267</td><td>2026.07.24 18:12</td><td>s/l</td><td>98</td><td>1.40</td><td>64104.31</td><td>64104.31</td><td>63627.91</td><td>666.99</td><td>4721.37</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>268</td><td>2026.07.25 00:00</td><td>sell</td><td>99</td><td>1.03</td><td>64162.80</td><td>64336.10</td><td>63469.61</td><td colspan=2></td></tr>
+<tr align=right><td>269</td><td>2026.07.25 09:31</td><td>modify</td><td>99</td><td>1.03</td><td>64162.80</td><td>64162.80</td><td>63469.61</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>270</td><td>2026.07.25 16:41</td><td>s/l</td><td>99</td><td>1.03</td><td>64162.80</td><td>64162.80</td><td>63469.61</td><td>0.00</td><td>4721.37</td></tr>
+<tr align=right><td>271</td><td>2026.07.25 16:42</td><td>sell</td><td>100</td><td>2.45</td><td>64177.06</td><td>64250.10</td><td>63884.92</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>272</td><td>2026.07.25 16:46</td><td>s/l</td><td>100</td><td>2.45</td><td>64250.10</td><td>64250.10</td><td>63884.92</td><td>-178.95</td><td>4542.42</td></tr>
+<tr align=right><td>273</td><td>2026.07.25 16:47</td><td>sell</td><td>101</td><td>2.27</td><td>64244.71</td><td>64323.36</td><td>63930.12</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>274</td><td>2026.07.25 16:57</td><td>modify</td><td>101</td><td>2.27</td><td>64244.71</td><td>64244.71</td><td>63930.12</td><td colspan=2></td></tr>
+<tr align=right><td>275</td><td>2026.07.25 18:13</td><td>s/l</td><td>101</td><td>2.27</td><td>64244.71</td><td>64244.71</td><td>63930.12</td><td>0.00</td><td>4542.42</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>276</td><td>2026.07.25 18:14</td><td>sell</td><td>102</td><td>1.89</td><td>64251.15</td><td>64345.69</td><td>63872.98</td><td colspan=2></td></tr>
+<tr align=right><td>277</td><td>2026.07.25 19:24</td><td>modify</td><td>102</td><td>1.89</td><td>64251.15</td><td>64251.15</td><td>63872.98</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>278</td><td>2026.07.25 20:24</td><td>s/l</td><td>102</td><td>1.89</td><td>64251.15</td><td>64251.15</td><td>63872.98</td><td>0.00</td><td>4542.42</td></tr>
+<tr align=right><td>279</td><td>2026.07.25 20:25</td><td>sell</td><td>103</td><td>1.47</td><td>64244.71</td><td>64366.15</td><td>63758.94</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>280</td><td>2026.07.25 21:03</td><td>s/l</td><td>103</td><td>1.47</td><td>64366.15</td><td>64366.15</td><td>63758.94</td><td>-178.52</td><td>4363.90</td></tr>
+<tr align=right><td>281</td><td>2026.07.25 21:04</td><td>sell</td><td>104</td><td>2.12</td><td>64350.85</td><td>64476.95</td><td>63846.44</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>282</td><td>2026.07.26 03:26</td><td>s/l</td><td>104</td><td>2.12</td><td>64476.95</td><td>64476.95</td><td>63846.44</td><td>-267.33</td><td>4096.57</td></tr>
+<tr align=right><td>283</td><td>2026.07.26 03:27</td><td>sell</td><td>105</td><td>3.68</td><td>64452.03</td><td>64561.32</td><td>64014.89</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>284</td><td>2026.07.26 06:14</td><td>s/l</td><td>105</td><td>3.68</td><td>64561.32</td><td>64561.32</td><td>64014.89</td><td>-402.19</td><td>3694.38</td></tr>
+<tr align=right><td>285</td><td>2026.07.26 06:15</td><td>sell</td><td>106</td><td>5.14</td><td>64568.71</td><td>64686.18</td><td>64098.83</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>286</td><td>2026.07.26 08:33</td><td>modify</td><td>106</td><td>5.14</td><td>64568.71</td><td>64568.71</td><td>64098.83</td><td colspan=2></td></tr>
+<tr align=right><td>287</td><td>2026.07.26 09:21</td><td>modify</td><td>106</td><td>5.14</td><td>64568.71</td><td>64451.24</td><td>64098.83</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>288</td><td>2026.07.26 09:56</td><td>s/l</td><td>106</td><td>5.14</td><td>64451.24</td><td>64451.24</td><td>64098.83</td><td>603.80</td><td>4298.18</td></tr>
+<tr align=right><td>289</td><td>2026.07.26 09:57</td><td>sell</td><td>107</td><td>5.23</td><td>64428.70</td><td>64544.17</td><td>63966.84</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>290</td><td>2026.07.26 15:03</td><td>s/l</td><td>107</td><td>5.23</td><td>64544.17</td><td>64544.17</td><td>63966.84</td><td>-603.91</td><td>3694.27</td></tr>
+<tr align=right><td>291</td><td>2026.07.26 15:04</td><td>sell</td><td>108</td><td>4.68</td><td>64542.05</td><td>64671.10</td><td>64025.85</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>292</td><td>2026.07.26 15:08</td><td>s/l</td><td>108</td><td>4.68</td><td>64671.10</td><td>64671.10</td><td>64025.85</td><td>-603.95</td><td>3090.32</td></tr>
+<tr align=right><td>293</td><td>2026.07.26 15:09</td><td>sell</td><td>109</td><td>7.02</td><td>64628.59</td><td>64757.64</td><td>64112.39</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>294</td><td>2026.07.26 15:46</td><td>modify</td><td>109</td><td>7.02</td><td>64628.59</td><td>64628.59</td><td>64112.39</td><td colspan=2></td></tr>
+<tr align=right><td>295</td><td>2026.07.26 17:06</td><td>s/l</td><td>109</td><td>7.02</td><td>64628.59</td><td>64628.59</td><td>64112.39</td><td>0.00</td><td>3090.32</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>296</td><td>2026.07.26 17:07</td><td>sell</td><td>110</td><td>0.81</td><td>64624.99</td><td>64768.14</td><td>64052.40</td><td colspan=2></td></tr>
+<tr align=right><td>297</td><td>2026.07.26 17:08</td><td>s/l</td><td>110</td><td>0.81</td><td>64768.14</td><td>64768.14</td><td>64052.40</td><td>-115.95</td><td>2974.37</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>298</td><td>2026.07.26 17:08</td><td>buy</td><td>111</td><td>0.81</td><td>64754.89</td><td>64611.74</td><td>65327.48</td><td colspan=2></td></tr>
+<tr align=right><td>299</td><td>2026.07.26 19:33</td><td>modify</td><td>111</td><td>0.81</td><td>64754.89</td><td>64754.89</td><td>65327.48</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>300</td><td>2026.07.26 19:54</td><td>s/l</td><td>111</td><td>0.81</td><td>64754.89</td><td>64754.89</td><td>65327.48</td><td>0.00</td><td>2974.37</td></tr>
+<tr align=right><td>301</td><td>2026.07.26 19:55</td><td>buy</td><td>112</td><td>0.53</td><td>64759.23</td><td>64548.98</td><td>65600.24</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>302</td><td>2026.07.27 01:01</td><td>modify</td><td>112</td><td>0.53</td><td>64759.23</td><td>64759.23</td><td>65600.24</td><td colspan=2></td></tr>
+<tr align=right><td>303</td><td>2026.07.27 01:10</td><td>modify</td><td>112</td><td>0.53</td><td>64759.23</td><td>64969.48</td><td>65600.24</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>304</td><td>2026.07.27 01:34</td><td>modify</td><td>112</td><td>0.53</td><td>64759.23</td><td>65179.73</td><td>65600.24</td><td colspan=2></td></tr>
+<tr align=right><td>305</td><td>2026.07.27 03:19</td><td>s/l</td><td>112</td><td>0.53</td><td>65179.73</td><td>65179.73</td><td>65600.24</td><td>218.35</td><td>3192.72</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>306</td><td>2026.07.28 00:00</td><td>buy</td><td>113</td><td>0.55</td><td>64967.24</td><td>64750.41</td><td>65834.56</td><td colspan=2></td></tr>
+<tr align=right><td>307</td><td>2026.07.28 01:02</td><td>s/l</td><td>113</td><td>0.55</td><td>64750.41</td><td>64750.41</td><td>65834.56</td><td>-119.26</td><td>3073.46</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>308</td><td>2026.07.28 01:03</td><td>sell</td><td>114</td><td>0.58</td><td>64663.78</td><td>64869.04</td><td>63842.73</td><td colspan=2></td></tr>
+<tr align=right><td>309</td><td>2026.07.28 01:41</td><td>modify</td><td>114</td><td>0.58</td><td>64663.78</td><td>64458.52</td><td>63842.73</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>310</td><td>2026.07.28 01:41</td><td>close</td><td>114</td><td>0.58</td><td>64235.76</td><td>64458.52</td><td>63842.73</td><td>248.25</td><td>3321.71</td></tr>
+<tr align=right><td>311</td><td>2026.07.28 01:41</td><td>sell</td><td>115</td><td>0.57</td><td>64219.58</td><td>64430.27</td><td>63376.83</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>312</td><td>2026.07.28 01:54</td><td>modify</td><td>115</td><td>0.57</td><td>64219.58</td><td>64219.58</td><td>63376.83</td><td colspan=2></td></tr>
+<tr align=right><td>313</td><td>2026.07.28 02:01</td><td>modify</td><td>115</td><td>0.57</td><td>64219.58</td><td>64008.89</td><td>63376.83</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>314</td><td>2026.07.28 03:11</td><td>modify</td><td>115</td><td>0.57</td><td>64219.58</td><td>63798.20</td><td>63376.83</td><td colspan=2></td></tr>
+<tr align=right><td>315</td><td>2026.07.28 03:21</td><td>s/l</td><td>115</td><td>0.57</td><td>63798.20</td><td>63798.20</td><td>63376.83</td><td>240.19</td><td>3561.90</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>316</td><td>2026.07.29 00:00</td><td>sell</td><td>116</td><td>0.54</td><td>63910.26</td><td>64157.67</td><td>62920.62</td><td colspan=2></td></tr>
+<tr align=right><td>317</td><td>2026.07.29 02:09</td><td>modify</td><td>116</td><td>0.54</td><td>63910.26</td><td>63910.26</td><td>62920.62</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>318</td><td>2026.07.29 02:47</td><td>s/l</td><td>116</td><td>0.54</td><td>63910.26</td><td>63910.26</td><td>62920.62</td><td>0.00</td><td>3561.90</td></tr>
+<tr align=right><td>319</td><td>2026.07.29 02:48</td><td>sell</td><td>117</td><td>0.64</td><td>63920.70</td><td>64131.25</td><td>63078.48</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>320</td><td>2026.07.29 03:06</td><td>s/l</td><td>117</td><td>0.64</td><td>64131.25</td><td>64131.25</td><td>63078.48</td><td>-134.75</td><td>3427.15</td></tr>
+<tr align=right><td>321</td><td>2026.07.29 03:07</td><td>sell</td><td>118</td><td>0.63</td><td>64051.39</td><td>64264.22</td><td>63200.08</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>322</td><td>2026.07.29 04:12</td><td>modify</td><td>118</td><td>0.63</td><td>64051.39</td><td>64051.39</td><td>63200.08</td><td colspan=2></td></tr>
+<tr align=right><td>323</td><td>2026.07.29 04:57</td><td>close</td><td>118</td><td>0.63</td><td>63738.88</td><td>64051.39</td><td>63200.08</td><td>196.88</td><td>3624.03</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>324</td><td>2026.07.29 04:57</td><td>sell</td><td>119</td><td>0.40</td><td>63722.70</td><td>64055.04</td><td>62393.32</td><td colspan=2></td></tr>
+<tr align=right><td>325</td><td>2026.07.29 05:31</td><td>s/l</td><td>119</td><td>0.40</td><td>64055.04</td><td>64055.04</td><td>62393.32</td><td>-132.94</td><td>3491.09</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>326</td><td>2026.07.30 00:00</td><td>sell</td><td>120</td><td>0.19</td><td>63512.71</td><td>64207.79</td><td>60732.38</td><td colspan=2></td></tr>
+<tr align=right><td>327</td><td>2026.07.30 04:47</td><td>s/l</td><td>120</td><td>0.19</td><td>64207.79</td><td>64207.79</td><td>60732.38</td><td>-132.07</td><td>3359.02</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>328</td><td>2026.07.30 04:48</td><td>sell</td><td>121</td><td>0.42</td><td>64205.14</td><td>64514.62</td><td>62967.20</td><td colspan=2></td></tr>
+<tr align=right><td>329</td><td>2026.07.30 12:26</td><td>s/l</td><td>121</td><td>0.42</td><td>64514.62</td><td>64514.62</td><td>62967.20</td><td>-129.98</td><td>3229.04</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>330</td><td>2026.07.30 12:27</td><td>buy</td><td>122</td><td>0.78</td><td>64492.02</td><td>64238.93</td><td>65504.37</td><td colspan=2></td></tr>
+<tr align=right><td>331</td><td>2026.07.30 14:51</td><td>modify</td><td>122</td><td>0.78</td><td>64492.02</td><td>64492.02</td><td>65504.37</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>332</td><td>2026.07.30 15:15</td><td>close</td><td>122</td><td>0.78</td><td>64977.68</td><td>64492.02</td><td>65504.37</td><td>378.81</td><td>3607.85</td></tr>
+<tr align=right><td>333</td><td>2026.07.30 15:15</td><td>buy</td><td>123</td><td>0.86</td><td>64993.86</td><td>64764.51</td><td>65911.28</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>334</td><td>2026.07.30 16:33</td><td>s/l</td><td>123</td><td>0.86</td><td>64764.51</td><td>64764.51</td><td>65911.28</td><td>-197.24</td><td>3410.61</td></tr>
+<tr align=right><td>335</td><td>2026.07.31 00:00</td><td>buy</td><td>124</td><td>0.61</td><td>64787.02</td><td>64578.15</td><td>65622.51</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>336</td><td>2026.07.31 02:34</td><td>modify</td><td>124</td><td>0.61</td><td>64787.02</td><td>64787.02</td><td>65622.51</td><td colspan=2></td></tr>
+<tr align=right><td>337</td><td>2026.07.31 02:45</td><td>s/l</td><td>124</td><td>0.61</td><td>64787.02</td><td>64787.02</td><td>65622.51</td><td>0.00</td><td>3410.61</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>338</td><td>2026.07.31 02:46</td><td>buy</td><td>125</td><td>0.54</td><td>64853.35</td><td>64614.53</td><td>65808.62</td><td colspan=2></td></tr>
+<tr align=right><td>339</td><td>2026.07.31 04:09</td><td>modify</td><td>125</td><td>0.54</td><td>64853.35</td><td>64853.35</td><td>65808.62</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>340</td><td>2026.07.31 04:10</td><td>modify</td><td>125</td><td>0.54</td><td>64853.35</td><td>65092.17</td><td>65808.62</td><td colspan=2></td></tr>
+<tr align=right><td>341</td><td>2026.07.31 04:17</td><td>s/l</td><td>125</td><td>0.54</td><td>65092.17</td><td>65092.17</td><td>65808.62</td><td>128.96</td><td>3539.57</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>342</td><td>2026.08.01 00:00</td><td>sell</td><td>126</td><td>0.59</td><td>62946.39</td><td>63170.49</td><td>62049.98</td><td colspan=2></td></tr>
+<tr align=right><td>343</td><td>2026.08.01 20:51</td><td>modify</td><td>126</td><td>0.59</td><td>62946.39</td><td>62946.39</td><td>62049.98</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>344</td><td>2026.08.01 21:31</td><td>modify</td><td>126</td><td>0.59</td><td>62946.39</td><td>62722.29</td><td>62049.98</td><td colspan=2></td></tr>
+<tr align=right><td>345</td><td>2026.08.02 00:02</td><td>s/l</td><td>126</td><td>0.59</td><td>62722.29</td><td>62722.29</td><td>62049.98</td><td>132.22</td><td>3671.79</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>346</td><td>2026.08.03 00:00</td><td>sell</td><td>127</td><td>0.86</td><td>63487.22</td><td>63647.78</td><td>62844.98</td><td colspan=2></td></tr>
+<tr align=right><td>347</td><td>2026.08.03 00:43</td><td>s/l</td><td>127</td><td>0.86</td><td>63647.78</td><td>63647.78</td><td>62844.98</td><td>-138.08</td><td>3533.71</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>348</td><td>2026.08.03 00:44</td><td>buy</td><td>128</td><td>0.82</td><td>63715.98</td><td>63547.29</td><td>64390.75</td><td colspan=2></td></tr>
+<tr align=right><td>349</td><td>2026.08.03 00:59</td><td>s/l</td><td>128</td><td>0.82</td><td>63547.29</td><td>63547.29</td><td>64390.75</td><td>-138.33</td><td>3395.38</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>350</td><td>2026.08.03 01:00</td><td>buy</td><td>129</td><td>0.90</td><td>63586.89</td><td>63355.98</td><td>64510.52</td><td colspan=2></td></tr>
+<tr align=right><td>351</td><td>2026.08.03 02:09</td><td>s/l</td><td>129</td><td>0.90</td><td>63355.98</td><td>63355.98</td><td>64510.52</td><td>-207.82</td><td>3187.56</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>352</td><td>2026.08.03 02:10</td><td>sell</td><td>130</td><td>1.16</td><td>63382.70</td><td>63651.54</td><td>62307.34</td><td colspan=2></td></tr>
+<tr align=right><td>353</td><td>2026.08.03 05:29</td><td>modify</td><td>130</td><td>1.16</td><td>63382.70</td><td>63382.70</td><td>62307.34</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>354</td><td>2026.08.03 06:47</td><td>modify</td><td>130</td><td>1.16</td><td>63382.70</td><td>63113.86</td><td>62307.34</td><td colspan=2></td></tr>
+<tr align=right><td>355</td><td>2026.08.03 08:06</td><td>close</td><td>130</td><td>1.16</td><td>62766.82</td><td>63113.86</td><td>62307.34</td><td>714.42</td><td>3901.98</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>356</td><td>2026.08.03 08:06</td><td>sell</td><td>131</td><td>1.39</td><td>62750.64</td><td>62975.84</td><td>61849.86</td><td colspan=2></td></tr>
+<tr align=right><td>357</td><td>2026.08.03 11:19</td><td>modify</td><td>131</td><td>1.39</td><td>62750.64</td><td>62750.64</td><td>61849.86</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>358</td><td>2026.08.03 12:47</td><td>s/l</td><td>131</td><td>1.39</td><td>62750.64</td><td>62750.64</td><td>61849.86</td><td>0.00</td><td>3901.98</td></tr>
+<tr align=right><td>359</td><td>2026.08.04 00:00</td><td>buy</td><td>132</td><td>0.57</td><td>63786.87</td><td>63531.72</td><td>64807.45</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>360</td><td>2026.08.04 01:03</td><td>s/l</td><td>132</td><td>0.57</td><td>63531.72</td><td>63531.72</td><td>64807.45</td><td>-145.44</td><td>3756.54</td></tr>
+<tr align=right><td>361</td><td>2026.08.04 01:04</td><td>buy</td><td>133</td><td>0.63</td><td>63496.44</td><td>63263.21</td><td>64429.34</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>362</td><td>2026.08.04 04:41</td><td>modify</td><td>133</td><td>0.63</td><td>63496.44</td><td>63496.44</td><td>64429.34</td><td colspan=2></td></tr>
+<tr align=right><td>363</td><td>2026.08.04 04:41</td><td>close</td><td>133</td><td>0.63</td><td>63862.71</td><td>63496.44</td><td>64429.34</td><td>230.75</td><td>3987.29</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>364</td><td>2026.08.04 04:41</td><td>buy</td><td>134</td><td>0.60</td><td>63878.89</td><td>63633.62</td><td>64859.96</td><td colspan=2></td></tr>
+<tr align=right><td>365</td><td>2026.08.04 07:47</td><td>modify</td><td>134</td><td>0.60</td><td>63878.89</td><td>63878.89</td><td>64859.96</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>366</td><td>2026.08.04 08:13</td><td>s/l</td><td>134</td><td>0.60</td><td>63878.89</td><td>63878.89</td><td>64859.96</td><td>0.00</td><td>3987.29</td></tr>
+<tr align=right><td>367</td><td>2026.08.05 00:00</td><td>buy</td><td>135</td><td>0.47</td><td>64349.58</td><td>64032.13</td><td>65619.40</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>368</td><td>2026.08.05 03:06</td><td>s/l</td><td>135</td><td>0.47</td><td>64032.13</td><td>64032.13</td><td>65619.40</td><td>-149.20</td><td>3838.09</td></tr>
+<tr align=right><td>369</td><td>2026.08.05 03:07</td><td>buy</td><td>136</td><td>0.52</td><td>64048.88</td><td>63761.51</td><td>65198.37</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>370</td><td>2026.08.05 05:02</td><td>modify</td><td>136</td><td>0.52</td><td>64048.88</td><td>64048.88</td><td>65198.37</td><td colspan=2></td></tr>
+<tr align=right><td>371</td><td>2026.08.05 05:12</td><td>close</td><td>136</td><td>0.52</td><td>64483.67</td><td>64048.88</td><td>65198.37</td><td>226.09</td><td>4064.18</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>372</td><td>2026.08.05 05:12</td><td>buy</td><td>137</td><td>0.51</td><td>64499.85</td><td>64204.82</td><td>65679.96</td><td colspan=2></td></tr>
+<tr align=right><td>373</td><td>2026.08.05 06:20</td><td>s/l</td><td>137</td><td>0.51</td><td>64204.82</td><td>64204.82</td><td>65679.96</td><td>-150.47</td><td>3913.71</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>374</td><td>2026.08.06 00:00</td><td>buy</td><td>138</td><td>0.64</td><td>64831.78</td><td>64601.39</td><td>65753.35</td><td colspan=2></td></tr>
+<tr align=right><td>375</td><td>2026.08.06 02:01</td><td>s/l</td><td>138</td><td>0.64</td><td>64601.39</td><td>64601.39</td><td>65753.35</td><td>-147.45</td><td>3766.26</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>376</td><td>2026.08.06 02:02</td><td>buy</td><td>139</td><td>0.73</td><td>64606.47</td><td>64403.21</td><td>65419.50</td><td colspan=2></td></tr>
+<tr align=right><td>377</td><td>2026.08.06 08:06</td><td>modify</td><td>139</td><td>0.73</td><td>64606.47</td><td>64606.47</td><td>65419.50</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>378</td><td>2026.08.06 08:08</td><td>close</td><td>139</td><td>0.73</td><td>64901.99</td><td>64606.47</td><td>65419.50</td><td>215.73</td><td>3981.99</td></tr>
+<tr align=right><td>379</td><td>2026.08.06 08:08</td><td>buy</td><td>140</td><td>0.82</td><td>64918.17</td><td>64737.67</td><td>65640.16</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>380</td><td>2026.08.06 12:29</td><td>s/l</td><td>140</td><td>0.82</td><td>64737.67</td><td>64737.67</td><td>65640.16</td><td>-148.01</td><td>3833.98</td></tr>
+<tr align=right><td>381</td><td>2026.08.07 00:00</td><td>buy</td><td>141</td><td>0.87</td><td>64448.35</td><td>64282.03</td><td>65113.63</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>382</td><td>2026.08.07 02:20</td><td>s/l</td><td>141</td><td>0.87</td><td>64282.03</td><td>64282.03</td><td>65113.63</td><td>-144.70</td><td>3689.28</td></tr>
+<tr align=right><td>383</td><td>2026.08.07 02:21</td><td>buy</td><td>142</td><td>1.20</td><td>64288.87</td><td>64168.64</td><td>64769.80</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>384</td><td>2026.08.07 04:04</td><td>modify</td><td>142</td><td>1.20</td><td>64288.87</td><td>64288.87</td><td>64769.80</td><td colspan=2></td></tr>
+<tr align=right><td>385</td><td>2026.08.07 05:12</td><td>s/l</td><td>142</td><td>1.20</td><td>64288.87</td><td>64288.87</td><td>64769.80</td><td>0.00</td><td>3689.28</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>386</td><td>2026.08.07 05:13</td><td>buy</td><td>143</td><td>0.78</td><td>64373.60</td><td>64188.99</td><td>65112.03</td><td colspan=2></td></tr>
+<tr align=right><td>387</td><td>2026.08.07 07:53</td><td>s/l</td><td>143</td><td>0.78</td><td>64188.99</td><td>64188.99</td><td>65112.03</td><td>-144.00</td><td>3545.28</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>388</td><td>2026.08.07 07:54</td><td>sell</td><td>144</td><td>0.97</td><td>64176.35</td><td>64400.11</td><td>63281.30</td><td colspan=2></td></tr>
+<tr align=right><td>389</td><td>2026.08.07 08:53</td><td>s/l</td><td>144</td><td>0.97</td><td>64400.11</td><td>64400.11</td><td>63281.30</td><td>-217.05</td><td>3328.23</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>390</td><td>2026.08.07 08:54</td><td>buy</td><td>145</td><td>1.67</td><td>64382.72</td><td>64187.23</td><td>65164.69</td><td colspan=2></td></tr>
+<tr align=right><td>391</td><td>2026.08.07 11:43</td><td>modify</td><td>145</td><td>1.67</td><td>64382.72</td><td>64382.72</td><td>65164.69</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>392</td><td>2026.08.07 12:22</td><td>modify</td><td>145</td><td>1.67</td><td>64382.72</td><td>64578.21</td><td>65164.69</td><td colspan=2></td></tr>
+<tr align=right><td>393</td><td>2026.08.07 12:26</td><td>close</td><td>145</td><td>1.67</td><td>64865.51</td><td>64578.21</td><td>65164.69</td><td>806.26</td><td>4134.49</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>394</td><td>2026.08.07 12:26</td><td>buy</td><td>146</td><td>1.60</td><td>64881.69</td><td>64678.00</td><td>65696.43</td><td colspan=2></td></tr>
+<tr align=right><td>395</td><td>2026.08.07 14:23</td><td>modify</td><td>146</td><td>1.60</td><td>64881.69</td><td>64881.69</td><td>65696.43</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>396</td><td>2026.08.07 15:51</td><td>modify</td><td>146</td><td>1.60</td><td>64881.69</td><td>65085.38</td><td>65696.43</td><td colspan=2></td></tr>
+<tr align=right><td>397</td><td>2026.08.07 16:57</td><td>s/l</td><td>146</td><td>1.60</td><td>65085.38</td><td>65085.38</td><td>65696.43</td><td>325.90</td><td>4460.39</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>398</td><td>2026.08.08 00:00</td><td>buy</td><td>147</td><td>0.93</td><td>64980.86</td><td>64799.31</td><td>65707.07</td><td colspan=2></td></tr>
+<tr align=right><td>399</td><td>2026.08.08 03:21</td><td>s/l</td><td>147</td><td>0.93</td><td>64799.31</td><td>64799.31</td><td>65707.07</td><td>-168.84</td><td>4291.55</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>400</td><td>2026.08.08 03:22</td><td>buy</td><td>148</td><td>1.80</td><td>64850.64</td><td>64756.73</td><td>65226.28</td><td colspan=2></td></tr>
+<tr align=right><td>401</td><td>2026.08.08 04:11</td><td>modify</td><td>148</td><td>1.80</td><td>64850.64</td><td>64850.64</td><td>65226.28</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>402</td><td>2026.08.08 06:20</td><td>close</td><td>148</td><td>1.80</td><td>64988.04</td><td>64850.64</td><td>65226.28</td><td>247.32</td><td>4538.87</td></tr>
+<tr align=right><td>403</td><td>2026.08.08 06:20</td><td>buy</td><td>149</td><td>2.15</td><td>65004.22</td><td>64925.90</td><td>65317.49</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>404</td><td>2026.08.08 15:08</td><td>s/l</td><td>149</td><td>2.15</td><td>64925.90</td><td>64925.90</td><td>65317.49</td><td>-168.39</td><td>4370.48</td></tr>
+<tr align=right><td>405</td><td>2026.08.09 00:03</td><td>buy</td><td>150</td><td>3.24</td><td>65089.41</td><td>65038.31</td><td>65293.82</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>406</td><td>2026.08.09 00:16</td><td>s/l</td><td>150</td><td>3.24</td><td>65038.31</td><td>65038.31</td><td>65293.82</td><td>-165.56</td><td>4204.92</td></tr>
+<tr align=right><td>407</td><td>2026.08.09 00:17</td><td>buy</td><td>151</td><td>3.30</td><td>65050.31</td><td>65000.19</td><td>65250.80</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>408</td><td>2026.08.09 00:58</td><td>s/l</td><td>151</td><td>3.30</td><td>65000.19</td><td>65000.19</td><td>65250.80</td><td>-165.40</td><td>4039.52</td></tr>
+<tr align=right><td>409</td><td>2026.08.09 00:59</td><td>buy</td><td>152</td><td>4.74</td><td>65020.28</td><td>64967.89</td><td>65229.82</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>410</td><td>2026.08.09 01:32</td><td>s/l</td><td>152</td><td>4.74</td><td>64967.89</td><td>64967.89</td><td>65229.82</td><td>-248.33</td><td>3791.19</td></tr>
+<tr align=right><td>411</td><td>2026.08.09 01:33</td><td>buy</td><td>153</td><td>6.78</td><td>64993.88</td><td>64938.97</td><td>65213.54</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>412</td><td>2026.08.09 02:07</td><td>s/l</td><td>153</td><td>6.78</td><td>64938.97</td><td>64938.97</td><td>65213.54</td><td>-372.29</td><td>3418.90</td></tr>
+<tr align=right><td>413</td><td>2026.08.09 02:09</td><td>buy</td><td>154</td><td>9.23</td><td>64953.67</td><td>64893.08</td><td>65196.04</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>414</td><td>2026.08.09 04:26</td><td>s/l</td><td>154</td><td>9.23</td><td>64893.08</td><td>64893.08</td><td>65196.04</td><td>-559.25</td><td>2859.65</td></tr>
+<tr align=right><td>415</td><td>2026.08.09 04:27</td><td>buy</td><td>155</td><td>15.31</td><td>64887.39</td><td>64832.62</td><td>65106.46</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>416</td><td>2026.08.09 05:07</td><td>s/l</td><td>155</td><td>15.31</td><td>64832.62</td><td>64832.62</td><td>65106.46</td><td>-838.53</td><td>2021.12</td></tr>
+<tr align=right><td>417</td><td>2026.08.09 05:09</td><td>buy</td><td>156</td><td>1.14</td><td>64837.02</td><td>64770.15</td><td>65104.51</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>418</td><td>2026.08.09 06:14</td><td>s/l</td><td>156</td><td>1.14</td><td>64770.15</td><td>64770.15</td><td>65104.51</td><td>-76.23</td><td>1944.89</td></tr>
+<tr align=right><td>419</td><td>2026.08.09 06:15</td><td>buy</td><td>157</td><td>0.95</td><td>64753.25</td><td>64672.59</td><td>65075.90</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>420</td><td>2026.08.09 09:24</td><td>modify</td><td>157</td><td>0.95</td><td>64753.25</td><td>64753.25</td><td>65075.90</td><td colspan=2></td></tr>
+<tr align=right><td>421</td><td>2026.08.09 11:05</td><td>modify</td><td>157</td><td>0.95</td><td>64753.25</td><td>64833.91</td><td>65075.90</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>422</td><td>2026.08.09 11:05</td><td>close</td><td>157</td><td>0.95</td><td>64923.09</td><td>64833.91</td><td>65075.90</td><td>161.35</td><td>2106.24</td></tr>
+<tr align=right><td>423</td><td>2026.08.09 11:05</td><td>buy</td><td>158</td><td>2.34</td><td>64939.27</td><td>64906.59</td><td>65069.97</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>424</td><td>2026.08.09 11:07</td><td>s/l</td><td>158</td><td>2.34</td><td>64906.59</td><td>64906.59</td><td>65069.97</td><td>-76.47</td><td>2029.77</td></tr>
+<tr align=right><td>425</td><td>2026.08.09 11:07</td><td>buy</td><td>159</td><td>2.35</td><td>64922.22</td><td>64889.54</td><td>65052.92</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>426</td><td>2026.08.09 12:18</td><td>s/l</td><td>159</td><td>2.35</td><td>64889.54</td><td>64889.54</td><td>65052.92</td><td>-76.80</td><td>1952.97</td></tr>
+<tr align=right><td>427</td><td>2026.08.09 12:20</td><td>buy</td><td>160</td><td>1.55</td><td>64840.15</td><td>64790.53</td><td>65038.64</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>428</td><td>2026.08.09 13:02</td><td>modify</td><td>160</td><td>1.55</td><td>64840.15</td><td>64840.15</td><td>65038.64</td><td colspan=2></td></tr>
+<tr align=right><td>429</td><td>2026.08.09 13:13</td><td>close</td><td>160</td><td>1.55</td><td>64914.56</td><td>64840.15</td><td>65038.64</td><td>115.34</td><td>2068.31</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>430</td><td>2026.08.09 13:13</td><td>buy</td><td>161</td><td>1.09</td><td>64930.74</td><td>64860.15</td><td>65213.11</td><td colspan=2></td></tr>
+<tr align=right><td>431</td><td>2026.08.09 13:18</td><td>buy</td><td>162</td><td>0.97</td><td>64960.08</td><td>64879.73</td><td>65281.47</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>432</td><td>2026.08.09 16:06</td><td>modify</td><td>161</td><td>1.09</td><td>64930.74</td><td>64930.74</td><td>65213.11</td><td colspan=2></td></tr>
+<tr align=right><td>433</td><td>2026.08.09 16:19</td><td>modify</td><td>162</td><td>0.97</td><td>64960.08</td><td>64960.08</td><td>65281.47</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>434</td><td>2026.08.09 16:30</td><td>modify</td><td>161</td><td>1.09</td><td>64930.74</td><td>65001.33</td><td>65213.11</td><td colspan=2></td></tr>
+<tr align=right><td>435</td><td>2026.08.09 16:33</td><td>modify</td><td>162</td><td>0.97</td><td>64960.08</td><td>65040.43</td><td>65281.47</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>436</td><td>2026.08.09 16:40</td><td>modify</td><td>161</td><td>1.09</td><td>64930.74</td><td>65071.92</td><td>65213.11</td><td colspan=2></td></tr>
+<tr align=right><td>437</td><td>2026.08.09 16:41</td><td>t/p</td><td>161</td><td>1.09</td><td>65213.11</td><td>65071.92</td><td>65213.11</td><td>307.78</td><td>2376.09</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>438</td><td>2026.08.09 16:41</td><td>modify</td><td>162</td><td>0.97</td><td>64960.08</td><td>65120.78</td><td>65281.47</td><td colspan=2></td></tr>
+<tr align=right><td>439</td><td>2026.08.09 17:59</td><td>t/p</td><td>162</td><td>0.97</td><td>65281.47</td><td>65120.78</td><td>65281.47</td><td>311.75</td><td>2687.84</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>440</td><td>2026.08.09 18:00</td><td>buy</td><td>163</td><td>0.87</td><td>65268.89</td><td>65152.74</td><td>65733.50</td><td colspan=2></td></tr>
+<tr align=right><td>441</td><td>2026.08.09 23:05</td><td>s/l</td><td>163</td><td>0.87</td><td>65152.74</td><td>65152.74</td><td>65733.50</td><td>-101.05</td><td>2586.79</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>442</td><td>2026.08.09 23:07</td><td>buy</td><td>164</td><td>2.66</td><td>65163.86</td><td>65125.66</td><td>65316.66</td><td colspan=2></td></tr>
+<tr align=right><td>443</td><td>2026.08.09 23:11</td><td>s/l</td><td>164</td><td>2.66</td><td>65125.66</td><td>65125.66</td><td>65316.66</td><td>-101.61</td><td>2485.18</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>444</td><td>2026.08.09 23:12</td><td>buy</td><td>165</td><td>4.00</td><td>65118.19</td><td>65079.99</td><td>65270.99</td><td colspan=2></td></tr>
+<tr align=right><td>445</td><td>2026.08.09 23:14</td><td>s/l</td><td>165</td><td>4.00</td><td>65079.99</td><td>65079.99</td><td>65270.99</td><td>-152.80</td><td>2332.38</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>446</td><td>2026.08.09 23:15</td><td>buy</td><td>166</td><td>4.71</td><td>65082.20</td><td>65033.60</td><td>65276.58</td><td colspan=2></td></tr>
+<tr align=right><td>447</td><td>2026.08.09 23:31</td><td>modify</td><td>166</td><td>4.71</td><td>65082.20</td><td>65082.20</td><td>65276.58</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>448</td><td>2026.08.10 00:37</td><td>modify</td><td>166</td><td>4.71</td><td>65082.20</td><td>65130.80</td><td>65276.58</td><td colspan=2></td></tr>
+<tr align=right><td>449</td><td>2026.08.10 00:40</td><td>modify</td><td>166</td><td>4.71</td><td>65082.20</td><td>65179.40</td><td>65276.58</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>450</td><td>2026.08.10 00:40</td><td>close</td><td>166</td><td>4.71</td><td>65229.22</td><td>65179.40</td><td>65276.58</td><td>651.98</td><td>2984.36</td></tr>
+<tr align=right><td>451</td><td>2026.08.10 00:40</td><td>buy</td><td>167</td><td>3.92</td><td>65245.40</td><td>65187.02</td><td>65478.94</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>452</td><td>2026.08.10 00:42</td><td>s/l</td><td>167</td><td>3.92</td><td>65187.02</td><td>65187.02</td><td>65478.94</td><td>-228.85</td><td>2755.51</td></tr>
+<tr align=right><td>453</td><td>2026.08.11 00:00</td><td>sell</td><td>168</td><td>0.53</td><td>64151.15</td><td>64345.18</td><td>63375.01</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>454</td><td>2026.08.11 01:35</td><td>modify</td><td>168</td><td>0.53</td><td>64151.15</td><td>64151.15</td><td>63375.01</td><td colspan=2></td></tr>
+<tr align=right><td>455</td><td>2026.08.11 06:19</td><td>s/l</td><td>168</td><td>0.53</td><td>64151.15</td><td>64151.15</td><td>63375.01</td><td>0.00</td><td>2755.51</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>456</td><td>2026.08.11 06:20</td><td>sell</td><td>169</td><td>0.77</td><td>64128.71</td><td>64263.92</td><td>63587.88</td><td colspan=2></td></tr>
+<tr align=right><td>457</td><td>2026.08.11 08:21</td><td>modify</td><td>169</td><td>0.77</td><td>64128.71</td><td>64128.71</td><td>63587.88</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>458</td><td>2026.08.11 11:55</td><td>s/l</td><td>169</td><td>0.77</td><td>64128.71</td><td>64128.71</td><td>63587.88</td><td>0.00</td><td>2755.51</td></tr>
+<tr align=right><td>459</td><td>2026.08.11 11:56</td><td>sell</td><td>170</td><td>0.69</td><td>64135.70</td><td>64285.42</td><td>63536.81</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>460</td><td>2026.08.11 12:53</td><td>s/l</td><td>170</td><td>0.69</td><td>64285.42</td><td>64285.42</td><td>63536.81</td><td>-103.31</td><td>2652.20</td></tr>
+<tr align=right><td>461</td><td>2026.08.11 12:54</td><td>sell</td><td>171</td><td>0.73</td><td>64252.69</td><td>64395.75</td><td>63680.47</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>462</td><td>2026.08.11 14:12</td><td>s/l</td><td>171</td><td>0.73</td><td>64395.75</td><td>64395.75</td><td>63680.47</td><td>-104.43</td><td>2547.77</td></tr>
+<tr align=right><td>463</td><td>2026.08.11 14:13</td><td>sell</td><td>172</td><td>1.13</td><td>64351.18</td><td>64489.78</td><td>63796.77</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>464</td><td>2026.08.11 15:11</td><td>s/l</td><td>172</td><td>1.13</td><td>64489.78</td><td>64489.78</td><td>63796.77</td><td>-156.62</td><td>2391.15</td></tr>
+<tr align=right><td>465</td><td>2026.08.11 15:12</td><td>sell</td><td>173</td><td>1.81</td><td>64453.26</td><td>64582.69</td><td>63935.53</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>466</td><td>2026.08.11 15:26</td><td>modify</td><td>173</td><td>1.81</td><td>64453.26</td><td>64453.26</td><td>63935.53</td><td colspan=2></td></tr>
+<tr align=right><td>467</td><td>2026.08.11 16:27</td><td>modify</td><td>173</td><td>1.81</td><td>64453.26</td><td>64323.83</td><td>63935.53</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>468</td><td>2026.08.11 16:32</td><td>close</td><td>173</td><td>1.81</td><td>64156.60</td><td>64323.83</td><td>63935.53</td><td>536.95</td><td>2928.10</td></tr>
+<tr align=right><td>469</td><td>2026.08.11 16:32</td><td>sell</td><td>174</td><td>1.31</td><td>64140.42</td><td>64319.32</td><td>63424.81</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>470</td><td>2026.08.11 17:25</td><td>modify</td><td>174</td><td>1.31</td><td>64140.42</td><td>64140.42</td><td>63424.81</td><td colspan=2></td></tr>
+<tr align=right><td>471</td><td>2026.08.11 17:55</td><td>modify</td><td>174</td><td>1.31</td><td>64140.42</td><td>63961.52</td><td>63424.81</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>472</td><td>2026.08.11 18:38</td><td>modify</td><td>174</td><td>1.31</td><td>64140.42</td><td>63782.62</td><td>63424.81</td><td colspan=2></td></tr>
+<tr align=right><td>473</td><td>2026.08.11 21:34</td><td>t/p</td><td>174</td><td>1.31</td><td>63424.81</td><td>63782.62</td><td>63424.81</td><td>937.45</td><td>3865.55</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>474</td><td>2026.08.12 00:00</td><td>sell</td><td>175</td><td>0.62</td><td>63732.71</td><td>63967.22</td><td>62794.66</td><td colspan=2></td></tr>
+<tr align=right><td>475</td><td>2026.08.12 12:20</td><td>s/l</td><td>175</td><td>0.62</td><td>63967.22</td><td>63967.22</td><td>62794.66</td><td>-145.40</td><td>3720.15</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>476</td><td>2026.08.12 12:21</td><td>sell</td><td>176</td><td>0.86</td><td>63957.51</td><td>64127.39</td><td>63277.98</td><td colspan=2></td></tr>
+<tr align=right><td>477</td><td>2026.08.12 12:51</td><td>s/l</td><td>176</td><td>0.86</td><td>64127.39</td><td>64127.39</td><td>63277.98</td><td>-146.10</td><td>3574.05</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>478</td><td>2026.08.12 12:52</td><td>sell</td><td>177</td><td>1.22</td><td>64050.69</td><td>64229.49</td><td>63335.48</td><td colspan=2></td></tr>
+<tr align=right><td>479</td><td>2026.08.12 14:50</td><td>s/l</td><td>177</td><td>1.22</td><td>64229.49</td><td>64229.49</td><td>63335.48</td><td>-218.14</td><td>3355.91</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>480</td><td>2026.08.12 14:51</td><td>sell</td><td>178</td><td>1.96</td><td>64237.98</td><td>64405.71</td><td>63567.08</td><td colspan=2></td></tr>
+<tr align=right><td>481</td><td>2026.08.12 15:30</td><td>s/l</td><td>178</td><td>1.96</td><td>64405.71</td><td>64405.71</td><td>63567.08</td><td>-328.75</td><td>3027.16</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>482</td><td>2026.08.12 15:31</td><td>sell</td><td>179</td><td>2.55</td><td>64182.73</td><td>64376.48</td><td>63407.74</td><td colspan=2></td></tr>
+<tr align=right><td>483</td><td>2026.08.12 16:14</td><td>modify</td><td>179</td><td>2.55</td><td>64182.73</td><td>64182.73</td><td>63407.74</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>484</td><td>2026.08.12 17:02</td><td>modify</td><td>179</td><td>2.55</td><td>64182.73</td><td>63988.98</td><td>63407.74</td><td colspan=2></td></tr>
+<tr align=right><td>485</td><td>2026.08.12 17:03</td><td>close</td><td>179</td><td>2.55</td><td>63674.46</td><td>63988.98</td><td>63407.74</td><td>1296.09</td><td>4323.25</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>486</td><td>2026.08.12 17:03</td><td>sell</td><td>180</td><td>1.67</td><td>63658.28</td><td>63953.93</td><td>62475.69</td><td colspan=2></td></tr>
+<tr align=right><td>487</td><td>2026.08.12 18:01</td><td>modify</td><td>180</td><td>1.67</td><td>63658.28</td><td>63658.28</td><td>62475.69</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>488</td><td>2026.08.13 00:00</td><td>sell</td><td>181</td><td>0.94</td><td>63595.04</td><td>63768.40</td><td>62901.58</td><td colspan=2></td></tr>
+<tr align=right><td>489</td><td>2026.08.13 00:02</td><td>s/l</td><td>180</td><td>1.67</td><td>63658.28</td><td>63658.28</td><td>62475.69</td><td>-14.02</td><td>4309.23</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>490</td><td>2026.08.13 01:34</td><td>modify</td><td>181</td><td>0.94</td><td>63595.04</td><td>63595.04</td><td>62901.58</td><td colspan=2></td></tr>
+<tr align=right><td>491</td><td>2026.08.13 03:10</td><td>s/l</td><td>181</td><td>0.94</td><td>63595.04</td><td>63595.04</td><td>62901.58</td><td>0.00</td><td>4309.23</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>492</td><td>2026.08.13 03:11</td><td>sell</td><td>182</td><td>0.93</td><td>63579.39</td><td>63754.71</td><td>62878.09</td><td colspan=2></td></tr>
+<tr align=right><td>493</td><td>2026.08.13 04:46</td><td>modify</td><td>182</td><td>0.93</td><td>63579.39</td><td>63579.39</td><td>62878.09</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>494</td><td>2026.08.13 05:56</td><td>s/l</td><td>182</td><td>0.93</td><td>63579.39</td><td>63579.39</td><td>62878.09</td><td>0.00</td><td>4309.23</td></tr>
+<tr align=right><td>495</td><td>2026.08.13 05:57</td><td>sell</td><td>183</td><td>0.72</td><td>63553.72</td><td>63777.97</td><td>62656.72</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>496</td><td>2026.08.13 07:48</td><td>s/l</td><td>183</td><td>0.72</td><td>63777.97</td><td>63777.97</td><td>62656.72</td><td>-161.46</td><td>4147.77</td></tr>
+<tr align=right><td>497</td><td>2026.08.13 07:49</td><td>sell</td><td>184</td><td>0.80</td><td>63717.46</td><td>63919.83</td><td>62907.96</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>498</td><td>2026.08.13 08:16</td><td>s/l</td><td>184</td><td>0.80</td><td>63919.83</td><td>63919.83</td><td>62907.96</td><td>-161.90</td><td>3985.87</td></tr>
+<tr align=right><td>499</td><td>2026.08.13 08:17</td><td>sell</td><td>185</td><td>1.27</td><td>63930.79</td><td>64123.62</td><td>63159.45</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>500</td><td>2026.08.13 12:05</td><td>modify</td><td>185</td><td>1.27</td><td>63930.79</td><td>63930.79</td><td>63159.45</td><td colspan=2></td></tr>
+<tr align=right><td>501</td><td>2026.08.13 14:23</td><td>modify</td><td>185</td><td>1.27</td><td>63930.79</td><td>63737.96</td><td>63159.45</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>502</td><td>2026.08.13 14:23</td><td>close</td><td>185</td><td>1.27</td><td>63533.05</td><td>63737.96</td><td>63159.45</td><td>505.13</td><td>4491.00</td></tr>
+<tr align=right><td>503</td><td>2026.08.13 14:23</td><td>sell</td><td>186</td><td>1.67</td><td>63516.87</td><td>63663.48</td><td>62930.41</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>504</td><td>2026.08.13 15:31</td><td>s/l</td><td>186</td><td>1.67</td><td>63663.48</td><td>63663.48</td><td>62930.41</td><td>-244.84</td><td>4246.16</td></tr>
+<tr align=right><td>505</td><td>2026.08.14 00:00</td><td>sell</td><td>187</td><td>0.74</td><td>63407.42</td><td>63622.60</td><td>62546.70</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>506</td><td>2026.08.14 01:09</td><td>s/l</td><td>187</td><td>0.74</td><td>63622.60</td><td>63622.60</td><td>62546.70</td><td>-159.23</td><td>4086.93</td></tr>
+<tr align=right><td>507</td><td>2026.08.14 01:10</td><td>sell</td><td>188</td><td>1.01</td><td>63554.17</td><td>63713.43</td><td>62917.13</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>508</td><td>2026.08.14 06:38</td><td>modify</td><td>188</td><td>1.01</td><td>63554.17</td><td>63554.17</td><td>62917.13</td><td colspan=2></td></tr>
+<tr align=right><td>509</td><td>2026.08.14 06:59</td><td>close</td><td>188</td><td>1.01</td><td>63318.63</td><td>63554.17</td><td>62917.13</td><td>237.90</td><td>4324.83</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>510</td><td>2026.08.14 06:59</td><td>sell</td><td>189</td><td>0.80</td><td>63302.45</td><td>63501.65</td><td>62505.67</td><td colspan=2></td></tr>
+<tr align=right><td>511</td><td>2026.08.14 09:53</td><td>modify</td><td>189</td><td>0.80</td><td>63302.45</td><td>63302.45</td><td>62505.67</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>512</td><td>2026.08.14 11:21</td><td>modify</td><td>189</td><td>0.80</td><td>63302.45</td><td>63103.25</td><td>62505.67</td><td colspan=2></td></tr>
+<tr align=right><td>513</td><td>2026.08.14 16:07</td><td>modify</td><td>189</td><td>0.80</td><td>63302.45</td><td>62904.05</td><td>62505.67</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>514</td><td>2026.08.14 18:35</td><td>s/l</td><td>189</td><td>0.80</td><td>62904.05</td><td>62904.05</td><td>62505.67</td><td>318.72</td><td>4643.55</td></tr>
+<tr align=right><td>515</td><td>2026.08.15 00:00</td><td>sell</td><td>190</td><td>1.05</td><td>62901.23</td><td>63067.62</td><td>62235.66</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>516</td><td>2026.08.15 02:50</td><td>s/l</td><td>190</td><td>1.05</td><td>63067.62</td><td>63067.62</td><td>62235.66</td><td>-174.71</td><td>4468.84</td></tr>
+<tr align=right><td>517</td><td>2026.08.15 02:51</td><td>sell</td><td>191</td><td>1.50</td><td>63017.36</td><td>63134.28</td><td>62549.69</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>518</td><td>2026.08.15 05:35</td><td>s/l</td><td>191</td><td>1.50</td><td>63134.28</td><td>63134.28</td><td>62549.69</td><td>-175.38</td><td>4293.46</td></tr>
+<tr align=right><td>519</td><td>2026.08.15 05:36</td><td>sell</td><td>192</td><td>2.64</td><td>63116.70</td><td>63216.69</td><td>62716.75</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>520</td><td>2026.08.15 11:55</td><td>modify</td><td>192</td><td>2.64</td><td>63116.70</td><td>63116.70</td><td>62716.75</td><td colspan=2></td></tr>
+<tr align=right><td>521</td><td>2026.08.15 18:36</td><td>s/l</td><td>192</td><td>2.64</td><td>63116.70</td><td>63116.70</td><td>62716.75</td><td>0.00</td><td>4293.46</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>522</td><td>2026.08.15 18:37</td><td>sell</td><td>193</td><td>3.85</td><td>63111.42</td><td>63179.95</td><td>62837.31</td><td colspan=2></td></tr>
+<tr align=right><td>523</td><td>2026.08.16 01:50</td><td>s/l</td><td>193</td><td>3.85</td><td>63179.95</td><td>63179.95</td><td>62837.31</td><td>-263.84</td><td>4029.62</td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>524</td><td>2026.08.16 01:51</td><td>sell</td><td>194</td><td>9.70</td><td>63146.31</td><td>63187.15</td><td>62982.96</td><td colspan=2></td></tr>
+<tr align=right><td>525</td><td>2026.08.16 02:53</td><td>modify</td><td>194</td><td>9.70</td><td>63146.31</td><td>63146.31</td><td>62982.96</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>526</td><td>2026.08.16 04:14</td><td>modify</td><td>194</td><td>9.70</td><td>63146.31</td><td>63105.47</td><td>62982.96</td><td colspan=2></td></tr>
+<tr align=right><td>527</td><td>2026.08.16 04:40</td><td>modify</td><td>194</td><td>9.70</td><td>63146.31</td><td>63064.63</td><td>62982.96</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>528</td><td>2026.08.16 04:40</td><td>close</td><td>194</td><td>9.70</td><td>63022.16</td><td>63064.63</td><td>62982.96</td><td>1204.26</td><td>5233.88</td></tr>
+<tr align=right><td>529</td><td>2026.08.16 04:40</td><td>sell</td><td>195</td><td>10.15</td><td>63005.98</td><td>63044.98</td><td>62849.98</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>530</td><td>2026.08.16 04:43</td><td>s/l</td><td>195</td><td>10.15</td><td>63044.98</td><td>63044.98</td><td>62849.98</td><td>-395.85</td><td>4838.03</td></tr>
+<tr align=right><td>531</td><td>2026.08.17 00:00</td><td>sell</td><td>196</td><td>2.06</td><td>63059.68</td><td>63148.37</td><td>62704.91</td><td colspan=2></td></tr>
+<tr bgcolor="#E0E0E0" align=right><td>532</td><td>2026.08.17 00:41</td><td>modify</td><td>196</td><td>2.06</td><td>63059.68</td><td>62970.99</td><td>62704.91</td><td colspan=2></td></tr>
+<tr align=right><td>533</td><td>2026.08.17 00:50</td><td>s/l</td><td>196</td><td>2.06</td><td>62970.99</td><td>62970.99</td><td>62704.91</td><td>182.70</td><td>5020.73</td></tr>
 
 </table>
 </div></body></html>
