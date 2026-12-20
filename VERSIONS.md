@@ -6,7 +6,6 @@ Jede Version liegt in [`Versionen/`](Versionen) und als Tag `vNN`. Ausführlich 
 |---|---|
 | V.52 | 20.12.2026: Kopf wie im ORB-Manager (Titel allein oben mittig mit Linien, Knöpfe darunter), größere Überschrift-Kästen mit Luft |
 | V.51 | 20.12.2026: Dashboard mit Kästen (Titel und Überschriften mittig), Titel eingeklappt sichtbar, keine Leerzeile unter STAGES |
-| V.51 | 20.12.2026 (GEBAUT, 0 Fehler / 0 Warnungen) |
 | V.50 | gebaut 25.09.2026 (Nutzer: "mach erstmal den Filter ... bau das bitte ein"), Punkte 220-221 |
 | V.49 | 19.09.2026 (Kerzenserien, Gruen/Rot-Anteil, eigene Pause nach Gewinn/Verlust) |
 | V.48 | 19.09.2026 (Richtungsfilter, Abschnitte 5-14) |
