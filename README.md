@@ -4,12 +4,14 @@ Expert Advisor mit **Risiko-Leiter**: Kapital, Stufenzahl und Chance-Risiko-Verh
 
 **Bestenliste aller Backtests mit Kontokurven: [vrilyassluxion.github.io/WealthWarriors-MT4-EA](https://vrilyassluxion.github.io/WealthWarriors-MT4-EA/)**
 
+![Dashboard V.52](Bilder/ww52_auf.png)
+
 ## Was liegt wo?
 
 | Ordner | Inhalt |
 |---|---|
-| [`EA/`](EA) | aktuelle Version V.51 (`.mq4` Quellcode, `.ex4` fertig) |
-| [`Versionen/`](Versionen) | alle Versionen V.1 bis V.51, auch als [Tags](../../tags), Änderungen in [VERSIONS.md](VERSIONS.md) |
+| [`EA/`](EA) | aktuelle Version V.52 (`.mq4` Quellcode, `.ex4` fertig) |
+| [`Versionen/`](Versionen) | alle Versionen V.1 bis V.52, auch als [Tags](../../tags), Änderungen in [VERSIONS.md](VERSIONS.md) |
 | [`Sets/`](Sets) | 1944 Set-Dateien, eine je Backtest, dazu eine Übersicht als CSV |
 | [`Sets/Empfehlung/`](Sets/Empfehlung) | die vier empfohlenen Sets für das Demokonto |
 | [`Backtests/Berichte/`](Backtests/Berichte) | die Original-Berichte aus dem MT4-Strategietester |
