@@ -4794,3 +4794,7 @@ Beste-Sets\-26.09.2026-02.59-LANGZEIT-FILTER14- (14 vollstaendige V.50-Sets, in 
 - 224 behoben: Titel bleibt eingeklappt immer sichtbar und sitzt mittig.
 - 225 behoben: keine Leerzeile mehr unter zugeklapptem STAGES.
 - 222, 223 (Risiko/Leiterlaenge je Marktphase) offen. 226 (freier Leiterfaktor) nach Schritt 18 nicht empfohlen.
+
+## V.52 — 20.12.2026 (GEBAUT, 0 Fehler / 0 Warnungen)
+- Kopf wie im ORB-Manager: Titel allein in der ersten Reihe, mittig im Kasten, Linien links und rechts; Kopfknoepfe mittig darunter (auch eingeklappt).
+- Ueberschrift-Kaesten groesser (Kasten_SchriftGroesse 9, Kasten_Polster 6) mit Luft darueber und darunter (Kasten_Luft 5 px). Titel im Kasten-Stil Kasten_TitelGroesse 12. Abstand Kopf: Kasten_KopfAbstand.

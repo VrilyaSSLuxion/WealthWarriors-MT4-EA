@@ -1,5 +1,5 @@
 //+------------------------------------------------------------------+
-//|                          -WealthWarriors-EA-V.51-20.12.2026-.mq4 |
+//|                          -WealthWarriors-EA-V.52-20.12.2026-.mq4 |
 //|  Risiko-Stufen-System (Leiter) nach dem Wealth Warriors           |
 //|  Trade Manager V3.0.12. Kapital + Stufenzahl + R:R erzeugen die   |
 //|  Leiter; der EA handelt sie ab und zeigt alles im Dashboard.      |
@@ -13,9 +13,9 @@
 //|      an = a1 * f^(n-1)           jede weitere Stufe              |
 //|  Die Summe aller N Stufen ergibt genau das eingesetzte Kapital.  |
 //+------------------------------------------------------------------+
-#property copyright "-VrilyaSS-WealthWarriors-EA-V.51-"
-#property version   "51.00"
-#property description "-WealthWarriors-EA-V.51-20.12.2026-"
+#property copyright "-VrilyaSS-WealthWarriors-EA-V.52-"
+#property version   "52.00"
+#property description "-WealthWarriors-EA-V.52-20.12.2026-"
 #property description "Risiko-Leiter mit Stufen, Profit-Waechter und Dashboard"
 #property strict
 
@@ -2539,7 +2539,11 @@ extern bool   Dashboard_Kaesten  = true;         // [DASHBOARD] V.51: Titel und 
 extern color  Farbe_Kasten       = clrGold;      // [COLOR] V.51: Rahmen der Kaesten um Titel und Ueberschriften
 extern color  Farbe_KastenBG     = C'10,10,10'; // [COLOR] V.51: Hintergrund in den Kaesten
 extern color  Farbe_KastenText   = clrGold;      // [COLOR] V.51: Schrift der Ueberschriften im Kasten (der Titel behaelt Farbe_Titel)
-extern int    Kasten_Polster     = 4;            // [DASHBOARD] V.51: Luft in Pixeln links und rechts zwischen Text und Kastenrahmen
+extern int    Kasten_TitelGroesse = 12;          // [DASHBOARD] V.52: Schriftgroesse des Titels im Kasten-Stil (Dashboard_TitelGroesse gilt fuer den alten Stil)
+extern int    Kasten_SchriftGroesse = 9;         // [DASHBOARD] V.52: Schriftgroesse der Ueberschriften im Kasten (SETTINGS, RISK ...). 0 = Dashboard_UeberschriftGroesse
+extern int    Kasten_Luft        = 5;            // [DASHBOARD] V.52: Luft in Pixeln UEBER und UNTER jedem Ueberschrift-Kasten
+extern int    Kasten_KopfAbstand = 6;            // [DASHBOARD] V.52: Abstand in Pixeln zwischen Titel, Knopfreihe und erster Zeile
+extern int    Kasten_Polster     = 6;            // [DASHBOARD] V.51: Luft in Pixeln links und rechts zwischen Text und Kastenrahmen
 extern int    Dashboard_UeberschriftGroesse = 0; // [DASHBOARD] Schriftgroesse der Ueberschriften in den Trennlinien (SETTINGS, RISK, LADDER ...). 0 = wie die Panelschrift (Dashboard_Groesse)
 extern double Dashboard_ZeichenB  = 0;           // [DASHBOARD] Breite eines Zeichens in Pixeln, auch mit Komma, z.B. 6.5. 0 = der EA misst die Schrift (empfohlen)
 extern int    Dashboard_LinieEndeKorr = 0;       // [DASHBOARD] Ende der Trennlinien von Hand verschieben, in PIXELN: + = laenger, - = kuerzer. Die Linie besteht aus Strichen und waechst nur um ganze Striche (rund 6-7 px)
@@ -3018,11 +3022,11 @@ extern bool Warnung_Sitzung = true;          // [STATISTICS] Melden, wenn die le
 #define WW_MAX_SLOTS    10
 #define WW_PRE          "WW_"      // Namensraum aller Chart-Objekte
 #define WW_MAX_HIST     512        // Ringpuffer fuer die Trade-Historie
-#define WW_VERSION      "V.51"
+#define WW_VERSION      "V.52"
 #define WW_DATUM        "20.12.2026"
 //--- Nur die Ziffern, fuer das enge Kommentarfeld: "18" statt "V.18".
-#define WW_VNR          "51"
-#define WW_TITEL        "-WEALTH-WARRIORS-EA-V.51-"
+#define WW_VNR          "52"
+#define WW_TITEL        "-WEALTH-WARRIORS-EA-V.52-"
 //--- Nummer des Zustandsformats. Steigt, sobald Felder dazukommen.
 //--- Passt die gespeicherte Nummer nicht, wird die Statistik sauber neu
 //--- begonnen statt halb geerbt - sonst stehen Geldwerte aus einer
@@ -12501,6 +12505,8 @@ private:
    int    m_spalte2;     // Beginn der zweiten Spalte ab X(), 0 = noch nicht bestimmt
    int    m_maxRechts;   // V.42: rechtes Ende der breitesten Zeile, fuer Dashboard_BreiteAuto
    int    m_kopfBreite;  // V.43: Breite der Kopfleiste, damit sie nicht in den Titel laeuft
+   int    m_sepZ[64];    // V.52: Zeilen mit Ueberschrift-Kasten, fuer die Luft darueber/darunter
+   int    m_sepAnz;
    int    m_maxEnde1;    // rechtes Ende des breitesten sichtbaren Wertes links
    int    m_tiefe;       // Schutz gegen endloses Neuzeichnen
    int    m_wertX;       // V.35: gemessener Abstand Beschriftung -> Wert, Spalte 1
@@ -12535,7 +12541,40 @@ private:
      {
       int y = Dashboard_Y + zeile * LH();
       if(zeile >= ZeileNachStufen()) y -= Versatz();
+      //--- V.52: Im Kasten-Stil braucht der Kopf (Titel + Knopfreihen) mehr
+      //--- als die zwei Rasterzeilen, und jeder Ueberschrift-Kasten bekommt
+      //--- Luft darueber und darunter.
+      if(Dashboard_Kaesten)
+        {
+         if(zeile >= 1) y += KopfZusatz();
+         int l = Kasten_Luft; if(l < 0) l = 0;
+         int nS = m_sepAnz; if(nS < 0) nS = 0; if(nS > 64) nS = 64;
+         for(int i = 0; i < nS; i++)
+           {
+            if(m_sepZ[i] < zeile)       y += 2 * l;
+            else if(m_sepZ[i] == zeile) y += l;
+           }
+        }
       return y;
+     }
+   //--- V.52: Hoehen im Kopf des Kasten-Stils.
+   int TitelKastenH() { return TextHG(WW_TITEL, TitelGroesse()) + 4; }
+   int KopfReihenH()
+     {
+      if(!Kopf_Zeigen) return 0;
+      int r = Kopf_Reihen; if(r < 1) r = 1; if(r > 3) r = 3;
+      int bh = Kopf_KnopfH; if(bh < 10) bh = 10;
+      return r * (bh + 2);
+     }
+   int KopfAbst() { int a = Kasten_KopfAbstand; if(a < 0) a = 0; return a; }
+   //--- Oberkante der Knopfreihe im Kasten-Stil.
+   int KopfY() { int r = Kopf_RandOben; if(r < 0) r = 0; return PanelOben() + r + TitelKastenH() + KopfAbst(); }
+   //--- Wieviel tiefer als im Raster die Zeile 1 beginnen muss.
+   int KopfZusatz()
+     {
+      int noetig = KopfY() + KopfReihenH() + KopfAbst() - Dashboard_Y;
+      int z = noetig - 2 * LH();
+      return (z > 0 ? z : 0);
      }
 
    //--- Ein Textfeld anlegen oder auffrischen.
@@ -12644,6 +12683,12 @@ private:
         }
       else if(Dashboard_Kaesten)
         {
+         //--- V.52: Zeile merken - Y() gibt ihr Luft darueber und darunter.
+         //--- Y(zeile) dieser Zeile enthaelt die Luft darueber schon, weil
+         //--- sie vor dem Zeichnen eingetragen wird.
+         bool neu = true;
+         for(int sq = 0; sq < m_sepAnz; sq++) if(m_sepZ[sq] == zeile) neu = false;
+         if(neu && m_sepAnz < 64) { m_sepZ[m_sepAnz] = zeile; m_sepAnz++; y = Y(zeile); }
          //--- V.51: Ueberschrift mittig im Kasten, links und rechts davon
          //--- die Striche - wie im ORB-Manager.
          int gK  = UeberschriftGroesse();
@@ -12714,7 +12759,7 @@ private:
       int sx = X() + PanelBreite() - 2 * RandI() - bw;
       //--- V.44: Bei mehreren Knopfreihen liegt die Kopfleiste ueber den
       //--- ersten Zeilen. Der Schalter des Kopfblocks rueckt davor.
-      if(block == 0 && Kopf_Zeigen && Kopf_Reihen > 1 && m_kopfBreite > 0)
+      if(block == 0 && Kopf_Zeigen && Kopf_Reihen > 1 && m_kopfBreite > 0 && !Dashboard_Kaesten)
          sx -= m_kopfBreite + 6;
       Btn("Z" + IntegerToString(block), sx,
           Y(zeile) - 1, bw, bh, (zu ? "+" : "-"), hg, tf);
@@ -12884,6 +12929,11 @@ private:
       if(!Dashboard_Kaesten)
         {
          ObjectDelete(0, WW_PRE + "TITLEK");
+         for(int kT = 0; kT < 4; kT++)
+           {
+            ObjectDelete(0, WW_PRE + "TITLEL" + IntegerToString(kT));
+            ObjectDelete(0, WW_PRE + "TITLER" + IntegerToString(kT));
+           }
          int yA = (g_minimiert ? PanelOben() + (PanelHoehe() - TextHG(WW_TITEL, g)) / 2 : Y(0));
          Lab("TITLE", X(), yA, WW_TITEL, Farbe_Titel, g);
          m_sichtbar = merk;
@@ -12894,20 +12944,17 @@ private:
       int th = TextHG(WW_TITEL, g);
       int kb = tb + 2 * pol + 2;
       int kh = th + 2;
-      //--- Mittig im Panel. Liefe der Kasten in die Kopfleiste, rueckt er
-      //--- nach links, bis 6 px Luft davor bleiben.
+      //--- V.52: Der Titel hat seine eigene Reihe ganz oben, mittig, mit
+      //--- Linien links und rechts. Die Kopfknoepfe stehen darunter.
       int kx = PanelMitte() - kb / 2;
-      if(Kopf_Zeigen && m_kopfBreite > 0)
-        {
-         int kopfL = X() + PanelBreite() - 2 * RandI() - m_kopfBreite;
-         if(kx + kb > kopfL - 6) kx = kopfL - 6 - kb;
-        }
       if(kx < PanelLinks() + 2) kx = PanelLinks() + 2;
-      int ky;
-      if(g_minimiert) ky = PanelOben() + (PanelHoehe() - kh) / 2;
-      else            ky = PanelOben() + 3;
+      int rO = Kopf_RandOben; if(rO < 0) rO = 0;
+      int ky = PanelOben() + rO;
       Kasten("TITLEK", "TITLE", kx, ky, kb, kh);
       Lab("TITLE", kx + pol + 1, ky + 1, WW_TITEL, Farbe_Titel, g);
+      int yL = ky + kh / 2 - TextHG("-", Dashboard_Groesse) / 2;
+      StrichStrecke("TITLEL", X(), kx - 4, yL);
+      StrichStrecke("TITLER", kx + kb + 4, X() + PanelBreite() - 2 * RandI(), yL);
       m_sichtbar = merk;
      }
 
@@ -12986,11 +13033,12 @@ private:
    //--- V.39: Modus der zweiten Spalte und Groesse des Titels.
    bool Spalte2Auto()  { return (Dashboard_Spalte2Modus != S2M_PIXEL); }
    bool Spalte2Alle()  { return (Dashboard_Spalte2Modus == S2M_FEST_ALLE); }
-   int  TitelGroesse() { int g = Dashboard_TitelGroesse; if(g < 6) g = 6; if(g > 36) g = 36; return g; }
+   int  TitelGroesse() { int g = (Dashboard_Kaesten && Kasten_TitelGroesse > 0 ? Kasten_TitelGroesse : Dashboard_TitelGroesse); if(g < 6) g = 6; if(g > 36) g = 36; return g; }
    //--- V.41: Schrift der Ueberschriften in den Trennlinien. 0 = Panelschrift.
    int  UeberschriftGroesse()
      {
       int g = (Dashboard_UeberschriftGroesse > 0 ? Dashboard_UeberschriftGroesse : Dashboard_Groesse);
+      if(Dashboard_Kaesten && Kasten_SchriftGroesse > 0) g = Kasten_SchriftGroesse;   // V.52
       if(g < 5) g = 5; if(g > 36) g = 36;
       return g;
      }
@@ -13663,7 +13711,7 @@ private:
      }
 
 public:
-   CDashboard() { m_stufenZeilen = 0; m_zStufen = 41; m_zAktion = 60; m_sichtbar = true; }
+   CDashboard() { m_stufenZeilen = 0; m_zStufen = 41; m_zAktion = 60; m_sichtbar = true; m_sepAnz = 0; m_kopfBreite = 0; }
 
    //--- Erste Zeile, in der eine Trennlinie stehen darf, ohne dass
    //--- ihr Schalter unter die Kopfknoepfe geraet.
@@ -13769,6 +13817,7 @@ public:
            {
             int sollM = (int)MathCeil(TextPxG(WW_TITEL, TitelGroesse()))
                         + 14 + m_kopfBreite + 2 * RandI();
+            if(Dashboard_Kaesten) sollM = m_kopfBreite + 2 * RandI() + 8;   // V.52: untereinander
             if(sollM > PanelBreite())
               {
                g_breiteAuto = sollM;
@@ -13891,6 +13940,7 @@ public:
       int x = rechts - gesamt;
       int rand = Kopf_RandOben; if(rand < 0) rand = 0;
       int y = PanelOben() + rand;
+      if(Dashboard_Kaesten) y = KopfY();   // V.52: eigene Reihe unter dem Titel
 
       //--- V.44: ON | A | EMA | VW | SIG | L | RR | L2BE | A2BE | L-TP | A-TP
       //---        | L-SL | L-TP-frei | X | S | [-]
@@ -13918,6 +13968,7 @@ public:
          for(int c = idx; c < bis; c++) breiteR += Wahl(eb[sicht[c]], bw) + 2;
          if(breiteR > maxBreite) maxBreite = breiteR;
          int xR = rechts - breiteR;
+         if(Dashboard_Kaesten) xR = PanelMitte() - breiteR / 2;   // V.52: mittig
          int hoeheR = bh;
          for(int c2 = idx; c2 < bis; c2++)
            {
@@ -13953,7 +14004,7 @@ public:
          string nm = ObjectName(0, i);
          if(StringFind(nm, WW_PRE) != 0) continue;
          string rest = StringSubstr(nm, StringLen(WW_PRE));
-         if(rest == "BG" || rest == "TITLE" || rest == "TITLEK") continue;
+         if(rest == "BG" || StringFind(rest, "TITLE") == 0) continue;   // V.52: auch TITLEK/TITLEL/TITLER
          if(StringFind(rest, "K_")   == 0)     continue;
          if(StringFind(rest, "EMA_") == 0)     continue;
          if(StringFind(rest, "VWP_") == 0)     continue;
@@ -14322,6 +14373,7 @@ public:
      {
       //--- Eingeklappt bleibt nur die Titelzeile mit der Kopfleiste.
       //--- Eingeklappt: Knopfhoehe plus oben und unten derselbe Rand.
+      if(g_minimiert && Dashboard_Kaesten) return KopfY() + KopfReihenH() + Kopf_RandOben - PanelOben();   // V.52
       if(g_minimiert) return Kopf_KnopfH + 2 * Kopf_RandOben;
       if(!Dashboard_AutoHoehe) return Dashboard_Hoehe;
       int h = UnterKante() - (Dashboard_Y - 4) + 12;
@@ -14355,6 +14407,7 @@ public:
 
       int z = 0;
       m_sichtbar = true;
+      m_sepAnz   = 0;   // V.52: Kasten-Zeilen neu sammeln
       m_maxEnde1 = 0;
       m_alW2     = 0;
       m_alW3     = 0;
@@ -14937,6 +14990,7 @@ public:
            {
             int sollK = (int)MathCeil(TextPxG(WW_TITEL, TitelGroesse()))
                         + 14 + m_kopfBreite + 2 * RandI();
+            if(Dashboard_Kaesten) sollK = m_kopfBreite + 2 * RandI() + 8;   // V.52: untereinander
             if(sollK > sollB) sollB = sollK;
            }
          if(sollB > PanelBreite())
@@ -15816,6 +15870,11 @@ string HilfeEinrichtung()
    s = s + "Farbe_KastenText, Kasten_Polster). false = Stil bis V.50.|";
    s = s + "Der Titel bleibt eingeklappt immer sichtbar und sitzt mittig.|";
    s = s + "Unter zugeklapptem STAGES keine Leerzeile mehr.|";
+   s = s + "|23. NEU IN V.52: KOPF WIE IM ORB-MANAGER|";
+   s = s + "Titel allein in der ersten Reihe, mittig, Linien links und|";
+   s = s + "rechts. Darunter mittig die Kopfknoepfe. Ueberschriften|";
+   s = s + "groesser und mit Luft: Kasten_TitelGroesse,|";
+   s = s + "Kasten_SchriftGroesse, Kasten_Luft, Kasten_KopfAbstand.|";
    return s;
   }
 
